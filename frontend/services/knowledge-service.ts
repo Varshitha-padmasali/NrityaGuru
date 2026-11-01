@@ -1,4 +1,4 @@
-/** Knowledge base + AI tutor calls. All Gemini access happens on the backend. */
+/** Knowledge-base and AI requests; provider credentials and calls stay on the backend. */
 import { apiRequest } from "@/lib/api-client";
 import { endpoints } from "@/lib/api-endpoints";
 import { isExplainResponse, isHealth, isMudraDetail, isMudraList, isRetrieveResponse, isSequenceResponse } from "@/lib/validators";

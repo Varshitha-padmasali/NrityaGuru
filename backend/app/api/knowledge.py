@@ -48,7 +48,7 @@ def retrieve_knowledge(
             if mudra is None:
                 continue
             record = mudra_to_out(mudra)
-            evidence_status = frontend_verification_status(mudra.verification_status)
+            evidence_status = frontend_verification_status(ref.verification_status)
             rationale = ref.evidence_notes[0] if ref.evidence_notes else f"Matched by {ref.match_type.value.replace('_', ' ')}."
             if evidence_status == "needs_review":
                 rationale = f"{rationale} Source-cited information; teacher verification is pending."
@@ -62,7 +62,7 @@ def retrieve_knowledge(
                 "meaning": mudra.meaning,
                 "image_url": record.reference_image_path,
                 "rationale": rationale,
-                "source": frontend_source(ref.source or ref.mapping_source),
+                "source": frontend_source(ref.mapping_source or ref.source),
                 "verification_status": evidence_status,
             })
         concepts.append({

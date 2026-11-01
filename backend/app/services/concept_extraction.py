@@ -26,12 +26,18 @@ METHOD = "deterministic_lexicon_v1"
 MAX_CONCEPTS = 30
 
 STOPWORDS = frozenset(
-    """a an the and or but if then so of in on at to from by with for about into over under
+    """a an the and or but because if then so of in on at to from by with for about into over under
     up down out off as is are was were be been being am do does did done have has had having
-    it its this that these those he she they we you i me him her them us my your his their our
-    who whom what which when where why how not no yes very just also too than there here can
+    when where why how not no yes very just also too than there here can
     could will would shall should may might must let like all some any each every both more
     most other such only own same""".split()
+)
+
+# The imported word/mudra datasets contain explicit pronoun mappings; keep
+# these tokens available for knowledge-base lookup rather than dropping them.
+ENGLISH_PRONOUNS = frozenset(
+    "i me my mine we us our ours you your yours he him his she her hers it its "
+    "they them their theirs this that these those who whom what which".split()
 )
 
 # lemma -> inflected forms. Small on purpose; extend as needed.
@@ -127,6 +133,9 @@ def _is_title_case(text: str) -> bool:
 
 def _classify(token: Token, norm: str) -> tuple[ConceptType, str, list[str], str]:
     """Return (type, normalized, lookup_keys, reason)."""
+    if norm in ENGLISH_PRONOUNS:
+        normalized = _singular(norm)
+        return ConceptType.OTHER, normalized, _unique([normalized, norm]), "pronoun_lexicon"
     lemma = VERB_FORM_TO_LEMMA.get(norm)
     if lemma is not None:
         return ConceptType.ACTION, lemma, _unique([lemma, norm]), "verb_lexicon"
@@ -147,7 +156,7 @@ def extract_concepts(text: str) -> ExtractionResult:
     merged: dict[str, ExtractedConcept] = {}
     for token in tokenize(text):
         norm = normalize_token(token.text)
-        if len(norm) < 2 or norm in STOPWORDS:
+        if (len(norm) < 2 and norm != "i") or norm in STOPWORDS:
             continue
         ctype, normalized, keys, reason = _classify(token, norm)
         span = Span(start=token.start, end=token.end)

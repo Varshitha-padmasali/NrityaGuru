@@ -30,8 +30,18 @@ services:
       NRITYAGURU_HAND_TASK: /artifacts/hand_landmarker.task
       NRITYAGURU_MLP_BUNDLE: /artifacts/mudra_mlp.joblib
       EVALUATION_RUNTIME_VERIFIED: ${EVALUATION_RUNTIME_VERIFIED:-false}
+      NLLB_MODEL_PATH: /models/huggingface/hub/models--facebook--nllb-200-distilled-600M
     volumes:
       - ${NRITYAGURU_ARTIFACT_DIR:-./artifacts}:/artifacts:ro
+      - ${HUGGINGFACE_HUB_CACHE:-${HOME}/.cache/huggingface/hub}:/models/huggingface/hub:ro
+      # Keep the development API on the same source as the frontend instead of
+      # silently serving an older baked-in landmark response contract.
+      - ./backend/app/api/landmarks.py:/app/backend/app/api/landmarks.py:ro
+      - ./backend/app/schemas/landmarks.py:/app/backend/app/schemas/landmarks.py:ro
+      - ./vision:/app/vision:ro
+      - ./backend/data/seed:/app/backend/data/seed:ro
+      - ./backend/data/assets/mudras/avahitta.png:/app/backend/data/assets/mudras/avahitta.png:ro
+      - ./backend/data/assets/mudras/samputa.png:/app/backend/data/assets/mudras/samputa.png:ro
     ports:
       - "8000:8000"
     depends_on:

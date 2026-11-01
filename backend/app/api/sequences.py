@@ -2,7 +2,7 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
-from app.api.deps import check_unverified_allowed, enforce_tutor_rate_limit, get_sequence_generator
+from app.api.deps import check_unverified_allowed, enforce_tutor_rate_limit, get_local_translator, get_sequence_generator
 from app.core.config import Settings, get_settings
 from app.db.database import get_db
 from app.schemas.multilingual_sequence import (
@@ -10,6 +10,7 @@ from app.schemas.multilingual_sequence import (
     MultilingualSequenceResponse,
 )
 from app.services.gemini_client import TextGenerator
+from app.services.local_translation import LocalTranslator
 from app.services.multilingual_sequence import generate_multilingual_sequence
 
 router = APIRouter(prefix="/api/knowledge", tags=["knowledge sequence"])
@@ -25,6 +26,7 @@ def create_sequence(
     db: Session = Depends(get_db),
     settings: Settings = Depends(get_settings),
     generator: TextGenerator | None = Depends(get_sequence_generator),
+    translator: LocalTranslator = Depends(get_local_translator),
 ) -> MultilingualSequenceResponse:
     include_unverified = body.include_unverified or (
         settings.app_env != "production" and settings.allow_unverified_records
@@ -35,6 +37,7 @@ def create_sequence(
         body.text,
         mode=body.mode,
         generator=generator,
+        translator=translator,
         include_unverified=include_unverified,
         catalogue_mode=body.catalogue_mode,
     )

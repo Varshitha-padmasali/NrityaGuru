@@ -263,6 +263,17 @@ def _to_reference(cand: _Candidate, assets_dir: Path) -> RetrievedReference:
         has_instructions=bool(rec.practice_instructions),
         match_type=cand.match_type,
     )
+    if status == VerificationStatus.UNVERIFIED and any(
+        interpretation.endswith("_csv") for interpretation in cand.interpretation_types
+    ):
+        limitations = [
+            item for item in limitations
+            if item != "This record has no supporting source and is not verified."
+        ]
+        limitations.insert(
+            0,
+            "Imported from a user-supplied CSV; this word-to-mudra association has not been independently validated.",
+        )
     if cand.mapping_ids and cand.mapping_source is None:
         limitations.append("The concept mapping has no source recorded.")
 
@@ -310,7 +321,11 @@ def retrieve_for_text(
         )
         references = sorted(
             (_to_reference(c, assets_dir) for c in candidates),
-            key=lambda r: (MATCH_PRIORITY[r.match_type], r.name),
+            key=lambda r: (
+                {VerificationStatus.VERIFIED: 0, VerificationStatus.SOURCE_CITED: 1, VerificationStatus.UNVERIFIED: 2}[r.verification_status],
+                MATCH_PRIORITY[r.match_type],
+                r.name,
+            ),
         )
         if not references:
             results.append(

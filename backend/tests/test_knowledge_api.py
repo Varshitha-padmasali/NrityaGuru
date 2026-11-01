@@ -51,6 +51,17 @@ def test_retrieve_with_unverified_returns_labelled_reference(db_session, make_cl
     assert ref["limitations"]
 
 
+def test_csv_imported_mapping_shows_its_csv_provenance(db_session, make_client):
+    load_seed(db_session)
+    response = make_client().post("/api/knowledge/retrieve", json={"text": "worship"})
+    assert response.status_code == 200
+    matches = response.json()["concepts"][0]["matches"]
+    imported = next(item for item in matches if item["canonical_id"] == "mudra_anjali")
+    assert imported["verification_status"] == "unverified"
+    assert imported["source"] == "User-supplied Bharatanatyam word-to-mudra CSV files"
+    assert "Imported from user-supplied" in imported["rationale"]
+
+
 def test_unverified_request_forbidden_when_server_disallows(db_session, make_client):
     load_seed(db_session)
     r = make_client(allow_unverified=False).post(

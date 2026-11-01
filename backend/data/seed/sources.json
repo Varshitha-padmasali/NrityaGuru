@@ -42,5 +42,16 @@
     "access_date": "2026-10-26",
     "license_or_usage_notes": "Internal project source supplied by the user. The workbook attributes demonstrations; the underlying demonstration pages and reuse rights were not independently verified.",
     "reliability_notes": "Used as the supplied source for primary English meanings and listed usages. This records workbook provenance and does not imply teacher verification or independent validation."
+  },
+  {
+    "id": "src_user_bharatanatyam_word_mudra_csv",
+    "source_name": "User-supplied Bharatanatyam word-to-mudra CSV files",
+    "source_url": null,
+    "source_type": "user_supplied_dataset",
+    "author_or_organization": "Supplied by the NrityaGuru project owner",
+    "publication_date": null,
+    "access_date": "2026-10-31",
+    "license_or_usage_notes": "Provided for internal project ingestion; reuse and redistribution rights were not independently specified.",
+    "reliability_notes": "Contains word-to-mudra, verb-to-mudra, adjective, and pronoun pairs transcribed from user-supplied CSVs and the Bharatanatyam_Adjectives_Pronouns_Word_Mudra_Database_1000.xlsx workbook. The dataset methodology and underlying sources were not supplied or independently checked. Mappings are source-cited to the CSVs but must not be treated as teacher-verified or canonical usage."
   }
 ]

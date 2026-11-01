@@ -9,6 +9,8 @@ export type VerificationStatus = "verified" | "unverified" | "needs_review";
 /** GET /api/mudras (list item) and embedded mudra references. */
 export interface MudraSummary {
   id: number;
+  /** Stable backend catalogue key used for evaluator selection. */
+  canonical_id?: string;
   name: string;
   hasta_type: HastaType | null;
   meaning: string | null;
@@ -95,7 +97,7 @@ export interface SequenceStep {
   source_citations: SequenceCitation[];
   verification_status: string;
   image_url: string | null;
-  selection_type: "teacher_verified" | "source_supported" | "ai_inferred";
+  selection_type: "teacher_verified" | "source_supported" | "knowledge_base_unverified" | "ai_inferred";
   confidence: number;
   confidence_meaning: string;
   uncertainty_notes: string[];
@@ -106,11 +108,23 @@ export interface UnmappedSequenceConcept {
   concept: string;
   reason: string;
 }
+export interface SequenceEvent {
+  order: number;
+  phrase: string;
+  translated_phrase: string | null;
+  event_type: string;
+  concepts: string[];
+  lookup_terms: string[];
+  negated: boolean;
+  tense: string;
+  relations: string[];
+  context: string;
+}
 export interface SequenceResponse {
   original_input: string;
   detected_language: { code: string; name: string; confidence: number | null; detection_method: string };
   sentence_translations: SequenceTranslation[];
-  events: Array<{ order: number; phrase: string; event_type: string; concepts: string[]; lookup_terms: string[]; negated: boolean; tense: string; relations: string[]; context: string }>;
+  events: SequenceEvent[];
   ordered_sequence: SequenceStep[];
   unmapped_concepts: UnmappedSequenceConcept[];
   interpretation_caveats: string[];

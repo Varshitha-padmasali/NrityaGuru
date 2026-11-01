@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/Card";
 import { buttonClasses } from "@/components/ui/Button";
 import { IconCamera } from "@/components/ui/Icons";
 import { MudraImage } from "@/components/mudras/MudraImage";
+import { LandmarkUpload } from "@/components/practice/LandmarkUpload";
 
 /** Lists only the references the backend says can actually be evaluated. */
 export function ReferenceList() {
@@ -19,8 +20,9 @@ export function ReferenceList() {
     return (
       <EmptyState
         icon={<IconCamera width={32} height={32} />}
-        title="No practice references yet"
-        description="A mudra can be practised here once it has a recorded reference and the evaluation model supports it."
+        title="Extract hand landmarks from a video"
+        description="Upload a short video to detect hands and inspect their 21 landmark coordinates."
+        action={<LandmarkUpload />}
       />
     );
   }

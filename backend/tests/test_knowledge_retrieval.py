@@ -57,8 +57,11 @@ def test_audit_sentence_examples_use_only_explicit_seeded_evidence(db_session, t
     for concept, mudra_id in supported.items():
         assert _concept(response, concept).references[0].record_id == mudra_id
     if text.startswith("Krishna"):
-        assert _concept(response, "krishna").status == ConceptSupportStatus.UNSUPPORTED
-        assert _concept(response, "garden").status == ConceptSupportStatus.UNSUPPORTED
+        for concept in ("krishna", "garden"):
+            retrieved = _concept(response, concept)
+            assert retrieved.status == ConceptSupportStatus.SUPPORTED
+            assert retrieved.references[0].verification_status == V.UNVERIFIED
+            assert retrieved.references[0].mapping_source.id == "src_user_bharatanatyam_word_mudra_csv"
 
 
 def test_explicit_mapping_returns_reference_with_provenance(db_session):
@@ -79,7 +82,31 @@ def test_explicit_mapping_returns_reference_with_provenance(db_session):
 def test_plural_concept_found_through_singular_key(db_session):
     load_seed(db_session)
     resp = retrieve_for_text(db_session, "clouds", include_unverified=True)
-    assert _concept(resp, "cloud").references[0].mapping_ids == ["map_cloud_pataka"]
+    mappings = _concept(resp, "cloud").references[0].mapping_ids
+    assert "map_cloud_pataka" in mappings
+    assert any(map_id.startswith("map_csv_") for map_id in mappings)
+
+
+def test_new_csv_word_mapping_is_found_in_a_sentence(db_session):
+    load_seed(db_session)
+    resp = retrieve_for_text(db_session, "Radha plays the flute in the garden", include_unverified=True)
+    for concept, expected_mudra in (
+        ("radha", "mudra_hamsasya"),
+        ("play", "mudra_hamsasya"),
+        ("flute", "mudra_hamsasya"),
+        ("garden", "mudra_allapadma"),
+    ):
+        assert _concept(resp, concept).references[0].record_id == expected_mudra
+        assert _concept(resp, concept).references[0].mapping_source.id == "src_user_bharatanatyam_word_mudra_csv"
+
+
+def test_pronoun_from_new_workbook_is_found_in_a_sentence(db_session):
+    load_seed(db_session)
+    resp = retrieve_for_text(db_session, "He dances", include_unverified=True)
+    pronoun = _concept(resp, "he")
+    assert pronoun.status == ConceptSupportStatus.SUPPORTED
+    assert pronoun.references[0].record_id == "mudra_suchi"
+    assert pronoun.references[0].mapping_source.id == "src_user_bharatanatyam_word_mudra_csv"
 
 
 def test_listed_usage_without_mapping(db_session):
@@ -93,12 +120,12 @@ def test_listed_usage_without_mapping(db_session):
 
 def test_keyword_matching_needs_opt_in(db_session):
     load_seed(db_session)
-    without = retrieve_for_text(db_session, "hill", include_unverified=True)
-    assert _concept(without, "hill").status == ConceptSupportStatus.UNSUPPORTED
+    without = retrieve_for_text(db_session, "poison", include_unverified=True)
+    assert _concept(without, "poison").status == ConceptSupportStatus.UNSUPPORTED
     with_kw = retrieve_for_text(
-        db_session, "hill", include_unverified=True, include_keyword_matches=True
+        db_session, "poison", include_unverified=True, include_keyword_matches=True
     )
-    ref = _concept(with_kw, "hill").references[0]
+    ref = _concept(with_kw, "poison").references[0]
     assert ref.match_type == MatchType.USAGE_KEYWORD
     assert any("weaker" in n for n in ref.limitations)
 

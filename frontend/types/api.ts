@@ -51,7 +51,7 @@ export function describeError(error: unknown): string {
       case "unavailable":
         return error.detail ?? "This service is temporarily unavailable. Please try again shortly.";
       case "malformed":
-        return "The server sent a response the app didn't understand. This is a bug — please report it.";
+        return error.detail ?? "The server sent a response the app didn't understand. Please try again or contact support if it continues.";
       case "aborted":
         return "The request was cancelled.";
       default:

@@ -17,14 +17,53 @@ from app.repositories import knowledge_repository as repo
 def test_real_seed_files_are_valid():
     bundle = read_seed()
     validate_seed(bundle)  # raises if anything is inconsistent
-    assert len(bundle.sources) == 4
+    assert len(bundle.sources) == 5
     assert len(bundle.mudras) == 52
     assert len({mudra.id for mudra in bundle.mudras}) == 52
     assert len({mudra.name.casefold() for mudra in bundle.mudras}) == 52
     assert len(bundle.movements) == 0  # nothing verified yet; none invented
-    assert len(bundle.mappings) == 398
-    assert len({mapping.id for mapping in bundle.mappings}) == 398
+    assert len(bundle.mappings) == 3444
+    assert len({mapping.id for mapping in bundle.mappings}) == 3444
+    cc_mappings = [
+        mapping for mapping in bundle.mappings
+        if mapping.id.startswith("map_csv_") and "cc.csv" in (mapping.evidence_notes or "")
+    ]
+    assert len(cc_mappings) == 165
+    workbook_mappings = [
+        mapping for mapping in bundle.mappings
+        if "Bharatanatyam_Adjectives_Pronouns_Word_Mudra_Database_1000.xlsx" in (mapping.evidence_notes or "")
+    ]
+    assert len(workbook_mappings) == 956
     assert all(mapping.source_id for mapping in bundle.mappings)
+    imported = [mapping for mapping in bundle.mappings if mapping.id.startswith("map_csv_")]
+    assert len(imported) == 3046
+    assert all(mapping.verification_status.value == "unverified" for mapping in imported)
+
+
+def test_csv_word_and_verb_rows_resolve_to_existing_catalogue_mudras():
+    bundle = read_seed()
+    by_pair = {(mapping.concept, mapping.mudra_id): mapping for mapping in bundle.mappings}
+    assert by_pair[("god", "mudra_pataka")].source_id == "src_user_bharatanatyam_word_mudra_csv"
+    assert by_pair[("worship", "mudra_anjali")].source_id == "src_user_bharatanatyam_word_mudra_csv"
+    spelling_variant = next(
+        mapping for mapping in bundle.mappings
+        if mapping.id.startswith("map_csv_")
+        and "CSV mudra label: Mrigashirsha" in (mapping.evidence_notes or "")
+    )
+    assert spelling_variant.mudra_id == "mudra_mrigasirsha"
+    assert spelling_variant.verification_status.value == "unverified"
+
+
+def test_adjective_and_pronoun_workbook_rows_resolve_to_existing_catalogue_mudras():
+    bundle = read_seed()
+    workbook = "Bharatanatyam_Adjectives_Pronouns_Word_Mudra_Database_1000.xlsx"
+    glorious = next(
+        mapping for mapping in bundle.mappings
+        if mapping.concept == "glorious" and workbook in (mapping.evidence_notes or "")
+    )
+    assert glorious.mudra_id == "mudra_pataka"
+    assert glorious.source_id == "src_user_bharatanatyam_word_mudra_csv"
+    assert glorious.verification_status.value == "unverified"
 
 
 def test_52_record_catalogue_audit_coverage_is_explicit():
@@ -36,7 +75,7 @@ def test_52_record_catalogue_audit_coverage_is_explicit():
     assert sum(bool(m.usage) for m in bundle.mudras) == 52
     assert sum(bool(m.description) for m in bundle.mudras) == 51
     assert sum(bool(m.practice_instructions) for m in bundle.mudras) == 0
-    assert sum(bool(m.reference_image_path) for m in bundle.mudras) == 50
+    assert sum(bool(m.reference_image_path) for m in bundle.mudras) == 52
     assert {mapping.mudra_id for mapping in bundle.mappings} >= {
         "mudra_pataka", "mudra_tripataka", "mudra_ardhapataka", "mudra_allapadma"
     }

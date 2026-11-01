@@ -28,6 +28,7 @@ class MultilingualSequenceRequest(BaseModel):
 class SelectionType(str, Enum):
     TEACHER_VERIFIED = "teacher_verified"
     SOURCE_SUPPORTED = "source_supported"
+    KNOWLEDGE_BASE_UNVERIFIED = "knowledge_base_unverified"
     AI_INFERRED = "ai_inferred"
 
 
@@ -41,6 +42,7 @@ class LanguageInfo(BaseModel):
 class SemanticEvent(BaseModel):
     order: int = Field(ge=1)
     phrase: str
+    translated_phrase: str | None = None
     event_type: str
     concepts: list[str] = Field(default_factory=list)
     lookup_terms: list[str] = Field(default_factory=list)
@@ -56,6 +58,16 @@ class SentenceTranslation(BaseModel):
     english_translation: str | None = None
     translated: bool = False
     note: str | None = None
+
+
+class WordAlignment(BaseModel):
+    position: int = Field(ge=1)
+    sentence_position: int = Field(ge=1)
+    original_word: str
+    english_meaning: str | None = None
+    grammatical_role: str | None = None
+    aligned_confidently: bool
+    used_for_mudra_prediction: bool
 
 
 class SequenceCitation(BaseModel):
@@ -101,6 +113,7 @@ class MultilingualSequenceResponse(BaseModel):
     original_input: str
     detected_language: LanguageInfo
     sentence_translations: list[SentenceTranslation] = Field(default_factory=list)
+    word_alignments: list[WordAlignment] = Field(default_factory=list)
     events: list[SemanticEvent] = Field(default_factory=list)
     ordered_sequence: list[MultilingualSequenceStep] = Field(default_factory=list)
     unmapped_concepts: list[UnmappedSequenceConcept] = Field(default_factory=list)

@@ -8,5 +8,9 @@ scikit-learn==1.5.2
 joblib==1.4.2
 opencv-contrib-python==4.11.0.86
 mediapipe==0.10.21
+# Keep MediaPipe's optional JAX dependencies bounded. Unbounded resolution can
+# select much newer JAX releases and backtrack across many incompatible wheels.
+jax<0.5
+jaxlib<0.5
 pydantic>=2.7,<3
 pytest>=8,<9

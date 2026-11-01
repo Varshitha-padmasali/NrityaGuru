@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/Card";
-import { ReferenceList } from "@/components/practice/ReferenceList";
+import { LandmarkUpload } from "@/components/practice/LandmarkUpload";
 
 export const metadata: Metadata = { title: "Practice" };
 
 export default function PracticeIndexPage() {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div className="mx-auto max-w-6xl space-y-8 px-4 py-12 sm:px-6">
       <PageHeader
         eyebrow="Practice"
-        title="Choose what to practise"
-        description="These are the mudras and sequences NrityaGuru can currently compare against a recorded reference."
+        title="Practice"
+        description="Upload a video, inspect its hand landmarks, and evaluate your Bharatanatyam performance."
       />
-      <ReferenceList />
+      <LandmarkUpload />
     </div>
   );
 }

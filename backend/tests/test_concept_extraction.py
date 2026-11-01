@@ -27,6 +27,15 @@ def test_spec_example_sentence():
     assert r.warnings == []
 
 
+def test_imported_pronouns_are_retained_for_knowledge_lookup():
+    result = extract_concepts("He sees her and I see them.")
+    assert [concept.normalized for concept in result.concepts] == ["he", "see", "her", "i", "them"]
+    for pronoun in ("he", "her", "i", "them"):
+        concept = _by_norm(result)[pronoun]
+        assert concept.reason == "pronoun_lexicon"
+        assert concept.lookup_keys
+
+
 def test_original_text_preserved_exactly():
     text = "  Krishna   dances \n\n"
     r = extract_concepts(text)
@@ -49,8 +58,9 @@ def test_repeated_word_merged_with_all_mentions():
 
 def test_irregular_verb_form():
     r = extract_concepts("She sang beautifully.")
-    assert r.concepts[0].normalized == "sing"
-    assert r.concepts[0].concept_type == ConceptType.ACTION
+    assert [concept.normalized for concept in r.concepts] == ["she", "sing", "beautifully"]
+    assert _by_norm(r)["sing"].concept_type == ConceptType.ACTION
+    assert _by_norm(r)["she"].reason == "pronoun_lexicon"
 
 
 def test_possessive_entity():

@@ -104,6 +104,20 @@ Validation: 3–500 characters after trimming (return 422 otherwise).
 
 ## 6. Practice sessions
 
+### Standalone hand landmarks
+
+`POST /api/vision/landmarks` — `multipart/form-data`
+
+| field | type | notes |
+|---|---|---|
+| `video` | file | MP4, WebM, or QuickTime; maximum 20 MB and subject to the backend duration, frame, and resolution limits. |
+
+The response contains video metadata, sampled frame timestamps, detected left/right hands, confidence,
+and each detected hand's 21 normalized `{index, x, y, z}` landmark points. Frames are sampled at up to
+five per second. The video is processed from a temporary file and is not persisted. This endpoint uses
+the MediaPipe Tasks hand model configured by `NRITYAGURU_HAND_TASK`; it does not require a practice
+reference or trained mudra classifier.
+
 `POST /api/practice/sessions`
 ```json
 { "reference_id": 101 }
@@ -117,7 +131,7 @@ Validation: 3–500 characters after trimming (return 422 otherwise).
 `POST /api/practice/sessions/{session_id}/video` — `multipart/form-data`
 | field | type | notes |
 |---|---|---|
-| `video` | file | `video/webm` (Chrome/Edge/Firefox) or `video/mp4` (Safari). Max 10 MB, max ~8 s. |
+| `video` | file | `video/webm` (Chrome/Edge/Firefox) or `video/mp4` (Safari). Max 20 MB, max ~8 s. |
 | `reference_id` | string (int) | must match the session's reference |
 
 → `200` — `PracticeSession` with `status: "uploaded"`. `413` if too large, `422` if wrong type.

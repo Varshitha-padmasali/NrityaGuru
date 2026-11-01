@@ -39,6 +39,12 @@ export function parseFastApiDetail(body: unknown): string | null {
   if (!body || typeof body !== "object") return null;
   const detail = (body as { detail?: unknown }).detail;
   if (typeof detail === "string") return detail;
+  if (detail && typeof detail === "object") {
+    const message = (detail as { message?: unknown }).message;
+    if (typeof message === "string") return message;
+  }
+  const topLevelMessage = (body as { message?: unknown }).message;
+  if (typeof topLevelMessage === "string") return topLevelMessage;
   if (Array.isArray(detail)) {
     const messages = detail
       .map((d) => {
@@ -51,6 +57,13 @@ export function parseFastApiDetail(body: unknown): string | null {
     return messages.length ? messages.join("; ") : null;
   }
   return null;
+}
+
+function safeTextError(body: unknown): string | null {
+  if (typeof body !== "string") return null;
+  const text = body.trim();
+  if (!text || text.length > 200 || /<[^>]+>|traceback|exception|stack trace/i.test(text)) return null;
+  return text;
 }
 
 async function readBody(response: Response): Promise<unknown> {
@@ -90,7 +103,7 @@ function checkShape<T>(body: unknown, validate: Validator<T> | undefined, path: 
   if (validate && !validate(body)) {
     // Logged for developers; users see a short message via describeError().
     console.error(`[api] Malformed response from ${path}`, body);
-    throw new ApiError("malformed", `Malformed response from ${path}`);
+    throw new ApiError("malformed", `Malformed response from ${path}`, undefined, parseFastApiDetail(body));
   }
   return body as T;
 }
@@ -122,7 +135,7 @@ export async function apiRequest<T>(path: string, options: RequestOptions<T> = {
 
   const body = await readBody(response);
   if (!response.ok) {
-    throw new ApiError(kindForStatus(response.status), `HTTP ${response.status} from ${path}`, response.status, parseFastApiDetail(body));
+    throw new ApiError(kindForStatus(response.status), `HTTP ${response.status} from ${path}`, response.status, parseFastApiDetail(body) ?? safeTextError(body));
   }
   return checkShape(body, options.validate, path);
 }
@@ -168,13 +181,17 @@ export function uploadWithProgress<T>(path: string, formData: FormData, options:
         body = xhr.responseText;
       }
       if (xhr.status < 200 || xhr.status >= 300) {
-        reject(new ApiError(kindForStatus(xhr.status), `HTTP ${xhr.status} from ${path}`, xhr.status, parseFastApiDetail(body)));
+        const detail = parseFastApiDetail(body) ?? safeTextError(body);
+        reject(new ApiError(kindForStatus(xhr.status), `HTTP ${xhr.status} from ${path}`, xhr.status, detail));
         return;
       }
       try {
         resolve(checkShape(body, options.validate, path));
       } catch (e) {
-        reject(e);
+        const textError = safeTextError(body);
+        if (e instanceof ApiError && e.kind === "malformed" && textError) {
+          reject(new ApiError("malformed", e.message, xhr.status, textError));
+        } else reject(e);
       }
     };
     xhr.onerror = () => reject(new ApiError("network", `Could not reach ${config.apiBaseUrl}`));

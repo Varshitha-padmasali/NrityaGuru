@@ -47,7 +47,16 @@ NOT guaranteed: that the wording is faithful. That needs human review (Part 6 ev
 | fabricated or misplaced id | invalid_citation |
 | unsupported claim | ungrounded_output |
 
-No automatic retry (it costs quota and time; the fallback is useful). Upstream error text is never kept or logged.
+Transient 503/504, timeout, and temporary network errors receive bounded full-jitter exponential
+backoff (one retry on the primary by default), then the configured fallback model is attempted
+once. `Retry-After` is honored when it is at most five seconds; longer waits stop automatic retries
+so the API request does not stall. A 429 is not retried against the same model and waits at least
+one second before trying a configured fallback. Permanent 4xx errors and empty responses are not
+retried. Provider request timeout defaults to 15 seconds. Logs include the configured model and
+error class/code only; upstream error text, prompts, responses, and keys are never logged.
+
+Tune `GEMINI_TIMEOUT_SECONDS`, `GEMINI_MAX_RETRIES` (0 or 1), and
+`GEMINI_RETRY_BASE_SECONDS` in `backend/.env` if the deployment needs different retry behavior.
 
 ## Citation ids
 Allowed ids are the retrieved `record_id`s plus the `source.id` / `mapping_source.id` of those records.

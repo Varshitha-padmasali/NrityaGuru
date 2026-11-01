@@ -23,6 +23,7 @@ Read
 ## How it fits together
 ```
 Next.js frontend (separate) --HTTP--> FastAPI (this module)
+   lyric  -> local translation when needed -> PostgreSQL concept matches -> one Gemini batch for unresolved concepts
    text   -> concept extraction -> retrieval (PostgreSQL) -> Gemini tutor -> validated answer (+ retrieved records)
    session id -> trusted store -> evidence assessment -> Gemini feedback -> validated feedback (stored, reusable)
 Evaluation module (separate) --writes--> PostgreSQL (practice_sessions, evaluation_results)
@@ -64,7 +65,9 @@ The seed mudras are `source_cited`, not `verified`. Source-cited records are ava
 | LOG_LEVEL | INFO | DEBUG / INFO / WARNING / ERROR |
 | GEMINI_API_KEY | unset | secret; backend only, never sent to the browser |
 | GEMINI_MODEL | gemini-3.8-flash | model id (recommended for new projects by Google's Oct 2026 release notes; check https://ai.google.dev/gemini-api/docs/deprecations) |
-| GEMINI_TIMEOUT_SECONDS | 30 | per request, 0 < value <= 120 |
+| GEMINI_TIMEOUT_SECONDS | 15 | per provider request, 0 < value <= 120 |
+| GEMINI_MAX_RETRIES | 1 | transient retries on the primary model; fallback is attempted once |
+| GEMINI_RETRY_BASE_SECONDS | 0.5 | full-jitter exponential backoff base, 0 < value <= 5 |
 | GEMINI_THINKING_LEVEL | unset | optional LOW / MEDIUM / HIGH (MINIMAL is rejected by the model) |
 | TUTOR_RATE_LIMIT_PER_MINUTE | 20 | per client IP, shared by tutor and feedback endpoints |
 | DATABASE_URL | unset | secret; e.g. postgresql+psycopg://user:password@localhost:5432/nrityaguru |
@@ -75,6 +78,7 @@ The seed mudras are `source_cited`, not `verified`. Source-cited records are ava
 | REFERENCE_REVIEWER_IDENTITY | unset | configured reviewer identity; must match teacher-verified intake metadata |
 | NRITYAGURU_HAND_TASK | unset | path to compatible MediaPipe hand task asset |
 | NRITYAGURU_MLP_BUNDLE | unset | path to locally trained, catalogue-bound MLP bundle |
+| NLLB_MODEL_PATH | unset | local-only facebook/nllb-200-distilled-600M cache path (Compose mounts the host HF cache read-only) |
 For production: `ALLOW_UNVERIFIED_RECORDS=false`, `USE_MOCK_EVALUATION=false`, a strong database password, your real frontend origin.
 
 ## Running the tests
@@ -84,8 +88,12 @@ pytest -q                          # everything except the live test
 python -m scripts.static_checks    # 11 static checks (also run inside pytest)
 pytest -m live                     # optional: one real Gemini call, mock data only
 ```
-Latest verified summary: **539 passed, 1 deselected**; the deselected test is the live Gemini test.
-(the whole SDK test file is skipped as one module). If your numbers differ, see `docs/implementation_status.md`.
+Latest repository verification: **574 passed, 1 skipped, 1 deselected** in this environment. Local
+NLLB translation was verified with multi-sentence Telugu and sample Kannada, Tamil, and Hindi
+inputs. Live Gemini predictions were not available because the Google project returned HTTP 429;
+check the project's AI Studio quota and billing. See
+[`integration_report_2026-10-31.md`](docs/integration_report_2026-10-31.md) for the full current
+test results and integration audit.
 
 ## API
 The API includes health/readiness, knowledge catalogue and retrieval, multilingual lyric-to-mudra

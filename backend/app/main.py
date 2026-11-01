@@ -6,20 +6,20 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
-from app.api import feedback, health, knowledge, practice, sequences, tutor
+from app.api import feedback, health, knowledge, landmarks, practice, sequences, tutor
 from app.core.config import Settings, get_settings
 from app.core.errors import register_exception_handlers
 from app.core.logging import configure_logging
 from app.db.seed import DEFAULT_ASSETS_DIR
 
 logger = logging.getLogger(__name__)
-MAX_UPLOAD_REQUEST_BYTES = 101 * 1024 * 1024
+MAX_UPLOAD_REQUEST_BYTES = 21 * 1024 * 1024
 
 
 class PracticeUploadSizeLimit:
     """Reject oversized multipart bodies before Starlette spools file parts to disk."""
 
-    def __init__(self, app, max_request_bytes: int = MAX_UPLOAD_REQUEST_BYTES, upload_limit_mb: int = 100):
+    def __init__(self, app, max_request_bytes: int = MAX_UPLOAD_REQUEST_BYTES, upload_limit_mb: int = 20):
         self.app = app
         self.max_request_bytes = max_request_bytes
         self.upload_limit_mb = upload_limit_mb
@@ -28,7 +28,8 @@ class PracticeUploadSizeLimit:
     async def __call__(self, scope, receive, send):
         path = scope.get("path", "")
         if scope.get("type") != "http" or scope.get("method") != "POST" or not (
-            path.startswith("/api/practice/sessions/") and path.endswith("/video")
+            (path.startswith("/api/practice/sessions/") and path.endswith("/video"))
+            or path == "/api/vision/landmarks"
         ):
             await self.app(scope, receive, send)
             return
@@ -107,6 +108,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(tutor.router)
     app.include_router(feedback.router)
     app.include_router(practice.router)
+    app.include_router(landmarks.router)
 
     logger.info("Started %s (env=%s)", settings.app_name, settings.app_env)
     return app

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { apiRequest, parseFastApiDetail } from "@/lib/api-client";
-import { isRetrieveResponse } from "@/lib/validators";
+import { isRetrieveResponse, isSequenceResponse, isVideoLandmarksResponse } from "@/lib/validators";
 import { retrieveKnowledge, validateLearningQuery } from "@/services/knowledge-service";
 import { evaluateAndWait } from "@/services/evaluation-service";
 import { ApiError, describeError } from "@/types/api";
@@ -89,6 +89,65 @@ describe("validateLearningQuery", () => {
     expect(validateLearningQuery("ab")).toMatch(/at least 3/);
     expect(validateLearningQuery("a".repeat(501))).toMatch(/under 500/);
     expect(validateLearningQuery("A peacock dances")).toBeNull();
+  });
+});
+
+describe("sequence response contract", () => {
+  const emptySequence = {
+    original_input: "River.",
+    detected_language: { code: "en", name: "English", confidence: 1, detection_method: "test" },
+    sentence_translations: [], events: [], ordered_sequence: [], unmapped_concepts: [],
+    interpretation_caveats: [], gemini_used: false, mode: "knowledge_base", catalogue_mode: "all", disclaimer: "Learning aid.",
+  };
+
+  it("accepts an empty meaningful-concept sequence", () => {
+    expect(isSequenceResponse(emptySequence)).toBe(true);
+  });
+
+  it("accepts ordered mudra steps", () => {
+    const step = { position: 1, event_order: 1, original_text: "The river flows.", language: "en", phrase: "river", related_phrases: ["river"], event_orders: [1], concepts: ["river"], mudra_id: "mudra_pataka", mudra_name: "Pataka", alternate_names: [], hand_position_description: null, selection_reason: "Source-backed match.", additional_selection_reasons: [], context: "The river flows.", source_citations: [], verification_status: "source_cited", image_url: null, selection_type: "source_supported", confidence: 0.8, confidence_meaning: "Evidence tier.", uncertainty_notes: [] };
+    const event = { order: 1, phrase: "river", translated_phrase: null, event_type: "object", concepts: ["river"], lookup_terms: ["river"], negated: false, tense: "unspecified", relations: [], context: "" };
+    expect(isSequenceResponse({ ...emptySequence, events: [event], ordered_sequence: [step] })).toBe(true);
+    expect(isSequenceResponse({ ...emptySequence, events: [event], ordered_sequence: [{ ...step, selection_type: "knowledge_base_unverified", verification_status: "unverified" }] })).toBe(true);
+    expect(isSequenceResponse({ ...emptySequence, ordered_sequence: [{ ...step, mudra_id: null }] })).toBe(false);
+    expect(isSequenceResponse({ ...emptySequence, ordered_sequence: [{ ...step, selection_type: "unknown" }] })).toBe(false);
+  });
+});
+
+describe("video landmark response contract", () => {
+  const point = (index: number) => ({ index, x: 0.25, y: 0.5, z: -0.01 });
+  const validLandmarks = {
+    success: true,
+    fps: 30, duration_seconds: 1, width: 640, height: 480,
+    decoded_frames: 30, sampled_frames: 5, frames_with_hands: 1, hand_detection_rate: 0.2,
+    frames: [{
+      frame_index: 0, timestamp_ms: 0,
+      hands: [{ side: "Right", confidence: 0.9, landmarks: Array.from({ length: 21 }, (_, i) => point(i)) }],
+    }],
+  };
+
+  it("accepts per-frame 21-point hands and rejects incomplete hands", () => {
+    expect(isVideoLandmarksResponse(validLandmarks)).toBe(true);
+    expect(isVideoLandmarksResponse({
+      ...validLandmarks,
+      frames: [{ ...validLandmarks.frames[0], hands: [{ ...validLandmarks.frames[0].hands[0], landmarks: [point(0)] }] }],
+    })).toBe(false);
+  });
+});
+
+describe("video API error details", () => {
+  it("reads machine-readable FastAPI detail objects", () => {
+    expect(parseFastApiDetail({ detail: { code: "invalid_video", message: "The uploaded video is corrupt." } })).toBe("The uploaded video is corrupt.");
+  });
+
+  it("shows a safe message from a malformed success envelope", async () => {
+    mockFetch(jsonResponse({ detail: { code: "landmark_extraction_failed", message: "The video could not be decoded." } }));
+    const caught = await apiRequest("/api/vision/landmarks", { validate: isVideoLandmarksResponse }).catch((cause: unknown) => cause);
+    expect(caught).toBeInstanceOf(ApiError);
+    if (!(caught instanceof ApiError)) throw new Error("Expected API error");
+    const error = caught;
+    expect(error.kind).toBe("malformed");
+    expect(describeError(error)).toBe("The video could not be decoded.");
   });
 });
 
