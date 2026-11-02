@@ -5,6 +5,7 @@ import pytest
 from app.services.groq_client import (
     GroqAuthOrModelError,
     GroqRateLimitError,
+    GroqFeedbackTextGenerator,
     GroqTextGenerator,
     GroqTimeoutError,
     _safe_error,
@@ -50,6 +51,17 @@ def test_uses_strict_structured_json_and_configured_model():
     prediction_schema = sent["response_format"]["json_schema"]["schema"]["properties"]["predictions"]["items"]
     assert {"original_word", "english_meaning", "mudra_name", "explanation", "confidence", "prediction_source"} <= set(prediction_schema["properties"])
     assert prediction_schema["properties"]["mudra_name"] == {"type": "string"}
+
+
+def test_feedback_generator_uses_evidence_citation_json_schema():
+    content = '{"overall_summary":"Supported summary.","observations":[],"suggestions":[]}'
+    client, completions = _client(content)
+    generator = GroqFeedbackTextGenerator(api_key="test-only", model="test-feedback", client=client)
+
+    assert generator.generate(system_instruction="system", prompt="trusted evidence") == content
+    schema = completions.calls[0]["response_format"]["json_schema"]["schema"]
+    assert set(schema["required"]) == {"overall_summary", "observations", "suggestions"}
+    assert "evidence_ids" in schema["properties"]["observations"]["items"]["properties"]
 
 
 def test_groq_429_is_classified_without_retry():

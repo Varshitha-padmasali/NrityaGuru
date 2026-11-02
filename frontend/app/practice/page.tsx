@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { PageHeader } from "@/components/ui/Card";
-import { LandmarkUpload } from "@/components/practice/LandmarkUpload";
+import { PracticeLandmarkUpload } from "@/components/practice/PracticeLandmarkUpload";
 
 export const metadata: Metadata = { title: "Practice" };
 
@@ -12,7 +13,9 @@ export default function PracticeIndexPage() {
         title="Practice"
         description="Upload a video, inspect its hand landmarks, and evaluate your Bharatanatyam performance."
       />
-      <LandmarkUpload />
+      <Suspense fallback={<p className="text-sm text-ink-muted">Preparing your practice…</p>}>
+        <PracticeLandmarkUpload />
+      </Suspense>
     </div>
   );
 }

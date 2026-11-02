@@ -146,6 +146,8 @@ export interface UploadOptions<T> {
   /** Called with a number from 0 to 1 as bytes are sent. */
   onProgress?: (fraction: number) => void;
   signal?: AbortSignal;
+  /** Optional privileged endpoint headers, e.g. reviewer authorization. */
+  headers?: Record<string, string>;
 }
 
 /**
@@ -169,6 +171,7 @@ export function uploadWithProgress<T>(path: string, formData: FormData, options:
     xhr.open("POST", `${config.apiBaseUrl}${path}`);
     xhr.timeout = options.timeoutMs ?? config.longRequestTimeoutMs;
     xhr.setRequestHeader("Accept", "application/json");
+    for (const [name, value] of Object.entries(options.headers ?? {})) xhr.setRequestHeader(name, value);
 
     xhr.upload.onprogress = (event) => {
       if (event.lengthComputable) options.onProgress?.(event.loaded / event.total);

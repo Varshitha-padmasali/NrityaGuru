@@ -37,11 +37,15 @@ services:
       # Keep the development API on the same source as the frontend instead of
       # silently serving an older baked-in landmark response contract.
       - ./backend/app/api/landmarks.py:/app/backend/app/api/landmarks.py:ro
+      - ./backend/app/api/practice.py:/app/backend/app/api/practice.py:ro
       - ./backend/app/schemas/landmarks.py:/app/backend/app/schemas/landmarks.py:ro
+      - ./backend/app/services/feedback_service.py:/app/backend/app/services/feedback_service.py:ro
+      - ./backend/app/services/groq_client.py:/app/backend/app/services/groq_client.py:ro
       - ./vision:/app/vision:ro
       - ./backend/data/seed:/app/backend/data/seed:ro
       - ./backend/data/assets/mudras/avahitta.png:/app/backend/data/assets/mudras/avahitta.png:ro
       - ./backend/data/assets/mudras/samputa.png:/app/backend/data/assets/mudras/samputa.png:ro
+      - ./backend/data/assets/mudras/uploads:/app/backend/data/assets/mudras/uploads
     ports:
       - "8000:8000"
     depends_on:

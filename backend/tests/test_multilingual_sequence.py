@@ -158,21 +158,25 @@ def _decisions(rows):
     return {"selections": rows}
 
 
-def test_english_sequence_keeps_every_word_and_labels_groq_predictions(db_session):
+def test_english_sequence_omits_function_words_and_labels_groq_predictions(db_session):
     load_seed(db_session)
     text = "Krishna is dancing in the garden."
     generator = OrderedSelectionGenerator("mudra_shikhara")
     result = generate_multilingual_sequence(db_session, text, mode=SequenceMode.AI_ASSISTED, generator=generator, include_unverified=False)
     assert result.detected_language.code == "en" and result.gemini_used is True
-    assert [step.phrase for step in result.ordered_sequence] == ["Krishna", "is", "dancing", "in", "the", "garden"]
-    assert [step.mudra_id for step in result.ordered_sequence] == ["mudra_shikhara"] * 6
-    assert [step.selection_type for step in result.ordered_sequence] == [SelectionType.AI_INFERRED] * 6
+    assert [step.phrase for step in result.ordered_sequence] == ["Krishna", "dancing", "garden"]
+    assert [step.mudra_id for step in result.ordered_sequence] == [
+        "mudra_shikhara", "mudra_allapadma", "mudra_shikhara",
+    ]
+    assert [step.selection_type for step in result.ordered_sequence] == [
+        SelectionType.AI_INFERRED, SelectionType.SOURCE_SUPPORTED, SelectionType.AI_INFERRED,
+    ]
     assert "does not support this AI-inferred association with the lyric concept" in result.ordered_sequence[0].source_citations[0].claim_scope
     assert all(step.original_text == text for step in result.ordered_sequence)
     assert len(generator.calls) == 1
 
 
-def test_example_builds_one_groq_prediction_for_every_input_word(db_session):
+def test_example_builds_groq_predictions_for_content_words_only(db_session):
     load_seed(db_session)
     text = "Krishna is singing and dancing in the garden."
 
@@ -196,22 +200,25 @@ def test_example_builds_one_groq_prediction_for_every_input_word(db_session):
 
     generator = PerWordPredictionGenerator()
     result = generate_multilingual_sequence(db_session, text, mode="ai_assisted", generator=generator, include_unverified=False)
-    expected_words = ["Krishna", "is", "singing", "and", "dancing", "in", "the", "garden"]
+    expected_words = ["Krishna", "singing", "dancing", "garden"]
     assert [event.phrase for event in result.events] == expected_words
     assert [step.event_order for step in result.ordered_sequence] == list(range(1, len(expected_words) + 1))
     assert [step.phrase for step in result.ordered_sequence] == expected_words
     assert [word.original_word for word in result.word_alignments] == expected_words
     assert all(word.used_for_mudra_prediction for word in result.word_alignments)
-    assert [step.mudra_name for step in result.ordered_sequence] == ["Shikhara", "Pataka", "Hamsasya", "Pataka", "Allapadma", "Pataka", "Pataka", "Mayura"]
+    assert [step.mudra_name for step in result.ordered_sequence] == ["Shikhara", "Hamsasya", "Allapadma", "Mayura"]
     selection_payload = json.loads(generator.calls[0][1])
-    assert [event["phrase"] for event in selection_payload["events"]] == expected_words
+    assert [event["phrase"] for event in selection_payload["events"]] == ["Krishna", "garden"]
     assert "word_predictions" not in selection_payload and "words" not in selection_payload
     assert len(selection_payload["catalogue"]) == 52
     assert all({"id", "name", "description"} <= row.keys() for row in selection_payload["catalogue"])
     assert all({"description", "meaning", "usages"} <= row.keys() for row in selection_payload["catalogue"])
     assert "expert Bharatanatyam mudra recommendation assistant" in generator.calls[0][0]
     assert '"predictions"' in generator.calls[0][0] and "mudra_name" in generator.calls[0][0]
-    assert [step.selection_type for step in result.ordered_sequence] == [SelectionType.AI_INFERRED] * len(expected_words)
+    assert [step.selection_type for step in result.ordered_sequence] == [
+        SelectionType.AI_INFERRED, SelectionType.SOURCE_SUPPORTED,
+        SelectionType.SOURCE_SUPPORTED, SelectionType.AI_INFERRED,
+    ]
 
 
 def test_source_supported_english_candidates_can_be_used_without_gemini(db_session):
@@ -235,16 +242,15 @@ def test_step_image_comes_from_the_selected_database_record(db_session):
     assert result.ordered_sequence[0].image_url == "/static/mudras/pataka.png"
 
 
-def test_ai_mode_calls_groq_even_when_every_word_has_a_database_match(db_session):
+def test_ai_mode_skips_groq_when_every_concept_has_a_database_match(db_session):
     load_seed(db_session)
     generator = QueueGenerator()
     result = generate_multilingual_sequence(
         db_session, "The river flows.", mode="ai_assisted", generator=generator, include_unverified=False
     )
     assert [step.mudra_id for step in result.ordered_sequence] == ["mudra_pataka", "mudra_pataka"]
-    assert len(generator.calls) == 1
-    assert [event["phrase"] for event in json.loads(generator.calls[0][1])["events"]] == ["The", "river", "flows"]
-    assert result.gemini_used is True
+    assert generator.calls == []
+    assert result.gemini_used is False
 
 
 def test_unverified_csv_matches_remain_visible_when_groq_is_unavailable(db_session):
@@ -262,8 +268,8 @@ def test_unverified_csv_matches_remain_visible_when_groq_is_unavailable(db_sessi
     assert all(step.selection_type == SelectionType.KNOWLEDGE_BASE_UNVERIFIED for step in result.ordered_sequence)
     assert all(step.image_url for step in result.ordered_sequence)
     assert all("teacher-reviewed" in step.confidence_meaning for step in result.ordered_sequence)
-    assert {item.concept for item in result.unmapped_concepts} == {"is"}
-    assert len(generator.calls) == 1
+    assert result.unmapped_concepts == []
+    assert generator.calls == []
 
 
 def test_english_adjective_can_match_an_existing_catalogue_mudra(db_session):
@@ -347,7 +353,7 @@ def test_invalid_ai_ids_are_discarded_and_do_not_invent_citations(db_session):
     generator = WordSelectionGenerator({}, default_id="not_a_database_id")
     result = generate_multilingual_sequence(db_session, text, mode="ai_assisted", generator=generator, include_unverified=False)
     assert result.ordered_sequence == []
-    assert {item.concept for item in result.unmapped_concepts} == {"A", "zephyr", "arrives"}
+    assert {item.concept for item in result.unmapped_concepts} == {"zephyr", "arrives"}
     assert any("52-mudra catalogue" in caveat for caveat in result.interpretation_caveats)
 
 
@@ -367,8 +373,10 @@ def test_reusing_a_mudra_does_not_merge_ai_inference_into_a_source_supported_ste
     text = "The river is near the garden."
     generator = WordSelectionGenerator({"garden": "mudra_pataka"})
     result = generate_multilingual_sequence(db_session, text, mode="ai_assisted", generator=generator, include_unverified=False)
-    assert [step.selection_type for step in result.ordered_sequence] == [SelectionType.AI_INFERRED] * 6
-    assert [step.phrase for step in result.ordered_sequence] == ["The", "river", "is", "near", "the", "garden"]
+    assert [step.selection_type for step in result.ordered_sequence] == [
+        SelectionType.SOURCE_SUPPORTED, SelectionType.AI_INFERRED,
+    ]
+    assert [step.phrase for step in result.ordered_sequence] == ["river", "garden"]
 
 
 def test_eight_mudra_catalogue_never_substitutes_an_unrelated_gesture(db_session):
@@ -401,9 +409,11 @@ def test_full_catalogue_is_default_and_ai_inference_still_uses_real_catalogue_id
     [
         ("Krishna is singing and dancing in the garden.", ["Krishna", "singing", "dancing", "garden"], None),
         ("The lotus blooms by the river.", ["lotus", "blooms", "river"], None),
+        ("The beautiful lotus blooms in the river.", ["beautiful", "lotus", "blooms", "river"], None),
         ("A peacock dances in the rain.", ["peacock", "dances", "rain"], None),
         ("The young girl is holding a flower.", ["young", "girl", "holding", "flower"], None),
         ("Krishna is not dancing.", ["Krishna", "dancing"], "dancing"),
+        ("He is dancing in the garden.", ["He", "dancing", "garden"], None),
         ("The beautiful moon shines above the temple.", ["beautiful", "moon", "shines", "temple"], None),
     ],
 )
@@ -414,24 +424,29 @@ def test_english_fallback_extracts_ordered_content_and_keeps_context(text, expec
     if "beautiful" in expected_phrases or "young" in expected_phrases:
         adjective = next(event for event in analysis.events if event.phrase in {"beautiful", "young"})
         assert adjective.event_type == "adjective"
+    if "blooms" in expected_phrases:
+        bloom = next(event for event in analysis.events if event.phrase == "blooms")
+        assert bloom.event_type == "verb"
     if negated_phrase:
         negated = next(event for event in analysis.events if event.phrase == negated_phrase)
         assert negated.negated is True
         assert "not" in negated.context
 
 
-def test_groq_receives_every_input_word_and_the_full_catalogue(db_session):
+def test_groq_receives_content_words_and_the_full_catalogue(db_session):
     load_seed(db_session)
-    text = "The beautiful river and a zephyr appear."
+    text = "The river flows by a zephyr."
     generator = OrderedSelectionGenerator("mudra_allapadma")
     result = generate_multilingual_sequence(
         db_session, text, mode=SequenceMode.AI_ASSISTED, generator=generator, include_unverified=True
     )
-    assert [step.mudra_id for step in result.ordered_sequence] == ["mudra_allapadma"] * 7
-    assert all(step.selection_type == SelectionType.AI_INFERRED for step in result.ordered_sequence)
+    assert [step.phrase for step in result.ordered_sequence] == ["river", "flows", "zephyr"]
+    assert [step.selection_type for step in result.ordered_sequence] == [
+        SelectionType.SOURCE_SUPPORTED, SelectionType.SOURCE_SUPPORTED, SelectionType.AI_INFERRED,
+    ]
     payload = json.loads(generator.calls[0][1])
-    assert [event["phrase"] for event in payload["events"]] == ["The", "beautiful", "river", "and", "a", "zephyr", "appear"]
-    assert all("beautiful" in event["context"] for event in payload["events"])
+    assert [event["phrase"] for event in payload["events"]] == ["zephyr"]
+    assert all("river flows" in event["context"] for event in payload["events"])
     assert set(payload["evidence_candidates"]) == {str(event["order"]) for event in payload["events"]}
     assert len(payload["catalogue"]) == 52
 
@@ -461,14 +476,14 @@ def test_selection_rejects_mudra_names_outside_the_catalogue(db_session):
     result = generate_multilingual_sequence(
         db_session, text, mode="ai_assisted", generator=generator, include_unverified=False
     )
-    assert len(generator.calls) == 1  # English is extracted locally; every input word is sent.
+    assert len(generator.calls) == 1  # English content words are extracted locally.
     payload = json.loads(generator.calls[0][1])
     assert len(payload["catalogue"]) == 52
     assert result.ordered_sequence == []
     assert any("not in the 52-mudra catalogue" in item for item in result.interpretation_caveats)
 
 
-def test_groq_handles_every_word_in_a_sentence_with_unmatched_concepts(db_session):
+def test_groq_handles_content_words_with_unmatched_concepts(db_session):
     load_seed(db_session)
     generator = WordSelectionGenerator({"krishna": "mudra_shikhara", "garden": "mudra_mayura"})
     result = generate_multilingual_sequence(
@@ -476,7 +491,7 @@ def test_groq_handles_every_word_in_a_sentence_with_unmatched_concepts(db_sessio
         include_unverified=False,
     )
     assert len(generator.calls) == 1
-    assert [step.event_order for step in result.ordered_sequence] == [1, 2, 3]
+    assert [step.event_order for step in result.ordered_sequence] == [1, 2]
     assert all(step.selection_type == SelectionType.AI_INFERRED for step in result.ordered_sequence)
     assert result.unmapped_concepts == []
 
@@ -494,10 +509,10 @@ def test_groq_prompt_requires_a_best_guess_even_for_weak_matches(db_session):
     assert len(generator.calls) == 1
     assert "Never return null" in generator.calls[0][0]
     assert "choose the closest available mudra even if the fit is poor" in generator.calls[0][0]
-    assert len(result.ordered_sequence) == 3
+    assert len(result.ordered_sequence) == 2
     assert all(step.selection_type == SelectionType.AI_INFERRED for step in result.ordered_sequence)
-    assert result.ordered_sequence[1].confidence == 0.1
-    assert result.ordered_sequence[2].confidence == 0.05
+    assert result.ordered_sequence[0].confidence == 0.1
+    assert result.ordered_sequence[1].confidence == 0.05
     assert result.unmapped_concepts == []
 
 
@@ -547,7 +562,7 @@ def test_gemini_quota_error_keeps_database_matches_and_does_not_fabricate_ai_ste
         SelectionType.SOURCE_SUPPORTED, SelectionType.SOURCE_SUPPORTED,
     ]
     assert "rate or quota limit" in " ".join(result.interpretation_caveats)
-    assert {item.concept for item in result.unmapped_concepts} == {"Krishna", "is", "and", "in", "the", "garden"}
+    assert {item.concept for item in result.unmapped_concepts} == {"Krishna", "garden"}
 
 
 def test_english_input_skips_translation_without_gemini(db_session):
@@ -702,6 +717,7 @@ def test_groq_prompt_receives_aligned_hindi_word_meaning_and_bilingual_context(d
         include_unverified=False,
     )
     prompt = json.loads(generator.calls[0][1])
+    assert [event["original_word"] for event in prompt["events"]] == ["हम", "दिवाली", "मनाते"]
     diwali_alignment = next(word for word in result.word_alignments if word.original_word == "दिवाली")
     assert diwali_alignment.english_meaning == "Diwali"
     assert diwali_alignment.used_for_mudra_prediction is True
@@ -709,6 +725,7 @@ def test_groq_prompt_receives_aligned_hindi_word_meaning_and_bilingual_context(d
     assert prediction["english_meaning"] == "Diwali"
     assert "Original sentence: हम दिवाली मनाते हैं।" in prediction["context"]
     assert "English translation: We celebrate Diwali." in prediction["context"]
+    assert {word.original_word for word in result.word_alignments}.isdisjoint({"हैं"})
     assert any(step.phrase == "दिवाली" and step.selection_type == SelectionType.AI_INFERRED for step in result.ordered_sequence)
 
 

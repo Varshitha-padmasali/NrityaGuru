@@ -6,6 +6,7 @@ pandas==2.2.3
 scipy==1.14.1
 scikit-learn==1.5.2
 joblib==1.4.2
+matplotlib>=3.8,<4
 opencv-contrib-python==4.11.0.86
 mediapipe==0.10.21
 # Keep MediaPipe's optional JAX dependencies bounded. Unbounded resolution can

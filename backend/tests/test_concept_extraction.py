@@ -27,6 +27,37 @@ def test_spec_example_sentence():
     assert r.warnings == []
 
 
+def test_requested_adjective_noun_verb_sentence_keeps_display_order():
+    text = "The beautiful lotus blooms in the river."
+    result = extract_concepts(text)
+    assert [text[item.mentions[0].start:item.mentions[0].end] for item in result.concepts] == [
+        "beautiful", "lotus", "blooms", "river",
+    ]
+    assert [item.normalized for item in result.concepts] == ["beautiful", "lotus", "bloom", "river"]
+
+
+def test_auxiliaries_conjunctions_and_prepositions_are_filtered_contextually():
+    result = extract_concepts("She has been singing, but does not dance in the garden.")
+    assert [item.normalized for item in result.concepts] == ["she", "sing", "dance", "garden"]
+
+
+def test_lexical_have_and_do_are_retained_as_meaningful_verbs():
+    result = extract_concepts("They have a garden and do dance.")
+    assert [item.normalized for item in result.concepts] == ["they", "have", "garden", "dance"]
+
+
+def test_pronouns_survive_when_they_overlap_broad_stopword_vocabulary():
+    result = extract_concepts("This is beautiful, and that is bright.")
+    assert [item.normalized for item in result.concepts] == ["this", "beautiful", "that", "bright"]
+
+
+def test_repeated_punctuated_words_keep_each_original_spelling_and_span():
+    text = "River, river! RIVER."
+    result = extract_concepts(text)
+    assert len(result.concepts) == 1
+    assert [text[span.start:span.end] for span in result.concepts[0].mentions] == ["River", "river", "RIVER"]
+
+
 def test_imported_pronouns_are_retained_for_knowledge_lookup():
     result = extract_concepts("He sees her and I see them.")
     assert [concept.normalized for concept in result.concepts] == ["he", "see", "her", "i", "them"]
@@ -113,8 +144,15 @@ def test_doubled_consonant_stem():
     assert "stop" in c["stopping"].lookup_keys
 
 
-def test_stopword_only_input_gives_empty_result_with_warning():
-    r = extract_concepts("is the of")
+def test_content_word_survives_when_surrounded_by_function_words():
+    r = extract_concepts("Is, the garden in and of?")
+    # A sentence with content words is not stopword-only, even when surrounded by
+    # function words.
+    assert [concept.normalized for concept in r.concepts] == ["garden"]
+
+
+def test_input_containing_only_function_words_gives_empty_result_with_warning():
+    r = extract_concepts("Is, and in the of?")
     assert r.concepts == []
     assert any("No candidate concepts" in w for w in r.warnings)
 

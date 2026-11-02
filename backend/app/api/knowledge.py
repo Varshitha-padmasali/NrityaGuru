@@ -1,10 +1,18 @@
 """Knowledge endpoints (Part 4)."""
-from fastapi import APIRouter, Depends, HTTPException, Query
+import re
+from uuid import uuid4
+
+import cv2
+import numpy as np
+from fastapi import APIRouter, Depends, File, Header, HTTPException, Query, UploadFile
 from sqlalchemy.orm import Session
 
 from app.api.deps import check_unverified_allowed
 from app.core.config import Settings, get_settings
+from app.core.reviewer_auth import reviewer_token_matches
 from app.db.database import get_db
+from app.db.models import Mudra
+from app.db.seed import DEFAULT_ASSETS_DIR
 from app.repositories import knowledge_repository as repo
 from app.schemas.frontend import FrontendMudraDetail, FrontendMudraSummary, FrontendRetrieveResponse
 from app.schemas.knowledge import MovementOut, MudraOut, RetrievalResponse, RetrieveRequest
@@ -18,6 +26,72 @@ from app.services.frontend_contract import (
 )
 
 router = APIRouter(prefix="/api", tags=["knowledge"])
+MUDRA_UPLOAD_DIR = DEFAULT_ASSETS_DIR / "mudras" / "uploads"
+MAX_MUDRA_IMAGE_BYTES = 5 * 1024 * 1024
+IMAGE_SIGNATURES = (
+    (".png", "image/png", lambda data: data.startswith(b"\x89PNG\r\n\x1a\n")),
+    (".jpg", "image/jpeg", lambda data: data.startswith(b"\xff\xd8\xff") and data.endswith(b"\xff\xd9")),
+    (".webp", "image/webp", lambda data: data.startswith(b"RIFF") and data[8:12] == b"WEBP"),
+)
+
+
+@router.post("/mudras/{mudra_id}/image")
+async def upload_mudra_image(
+    mudra_id: str,
+    image: UploadFile = File(...),
+    review_token: str | None = Header(default=None, alias="X-Reference-Review-Token"),
+    db: Session = Depends(get_db),
+    settings: Settings = Depends(get_settings),
+) -> dict:
+    """Replace a mudra reference image; restricted to configured reference reviewers."""
+    if not settings.reference_review_configured:
+        raise HTTPException(status_code=503, detail="Reference image uploads are not configured on this server.")
+    if not reviewer_token_matches(review_token, settings):
+        raise HTTPException(status_code=403, detail="A valid reviewer token is required to upload reference images.")
+
+    resolved_id = mudra_id
+    if mudra_id.isdigit():
+        resolved = resolve_reference_id(db, int(mudra_id))
+        resolved_id = resolved[1] if resolved and resolved[0] == "mudra" else mudra_id
+    mudra = db.get(Mudra, resolved_id)
+    if mudra is None:
+        raise HTTPException(status_code=404, detail="Mudra not found.")
+
+    data = await image.read(MAX_MUDRA_IMAGE_BYTES + 1)
+    if not data:
+        raise HTTPException(status_code=422, detail="Choose a non-empty PNG, JPEG, or WebP image.")
+    if len(data) > MAX_MUDRA_IMAGE_BYTES:
+        raise HTTPException(status_code=413, detail="Mudra reference images must be 5 MB or smaller.")
+    image_type = next(
+        ((extension, mime) for extension, mime, matches in IMAGE_SIGNATURES if matches(data)), None
+    )
+    if image_type is None or (image.content_type and image.content_type not in {image_type[1], "application/octet-stream"}):
+        raise HTTPException(status_code=422, detail="Upload a valid PNG, JPEG, or WebP image.")
+    decoded = cv2.imdecode(np.frombuffer(data, dtype=np.uint8), cv2.IMREAD_COLOR)
+    if decoded is None or decoded.shape[0] * decoded.shape[1] > 25_000_000:
+        raise HTTPException(status_code=422, detail="The image is invalid or its dimensions are too large.")
+
+    extension, _mime = image_type
+    if not re.fullmatch(r"[a-zA-Z0-9_-]+", mudra.id):
+        raise HTTPException(status_code=500, detail="Mudra record has an invalid asset identifier.")
+    MUDRA_UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+    filename = f"{mudra.id}-{uuid4().hex}{extension}"
+    destination = MUDRA_UPLOAD_DIR / filename
+    previous_path = mudra.reference_image_path
+    relative_path = f"mudras/uploads/{filename}"
+    try:
+        destination.write_bytes(data)
+        mudra.reference_image_path = relative_path
+        db.commit()
+    except Exception:
+        db.rollback()
+        destination.unlink(missing_ok=True)
+        raise
+    if previous_path and previous_path.startswith("mudras/uploads/") and previous_path != relative_path:
+        old_file = DEFAULT_ASSETS_DIR / previous_path
+        if old_file.parent.resolve() == MUDRA_UPLOAD_DIR.resolve():
+            old_file.unlink(missing_ok=True)
+    return {"mudra_id": mudra.id, "image_url": f"/static/{relative_path}"}
 
 
 @router.post("/knowledge/retrieve", response_model=FrontendRetrieveResponse)

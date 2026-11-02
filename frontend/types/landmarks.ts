@@ -84,4 +84,6 @@ export interface LandmarkEvaluationResponse {
   success: true;
   method: "mlp" | "dtw" | "both";
   evaluation: VideoEvaluation;
+  session_id: number | null;
+  reference_id: number | null;
 }

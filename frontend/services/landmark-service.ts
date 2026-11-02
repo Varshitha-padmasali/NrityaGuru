@@ -29,6 +29,8 @@ export function evaluateLandmarks(input: {
   frames: LandmarkFrame[];
   width: number;
   height: number;
+  decoded_frames?: number;
+  source_fps?: number;
   expected_mudra_id?: string | null;
   reference_sequence_id?: string | null;
 }, signal?: AbortSignal): Promise<LandmarkEvaluationResponse> {

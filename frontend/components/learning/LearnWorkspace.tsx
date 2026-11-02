@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import Link from "next/link";
 import { generateMudraSequence, MAX_QUERY_LENGTH, validateLearningQuery } from "@/services/knowledge-service";
 import type { SequenceResponse, SequenceStep } from "@/types/knowledge";
 import { ApiError } from "@/types/api";
@@ -9,8 +10,29 @@ import { Badge, Card } from "@/components/ui/Card";
 import { ErrorState, LoadingState, Notice } from "@/components/ui/StatusStates";
 import { IconSearch } from "@/components/ui/Icons";
 import { MudraImage } from "@/components/mudras/MudraImage";
+import { buttonClasses } from "@/components/ui/Button";
 
 const EXAMPLES = ["Krishna is singing and dancing in the garden.", "The lotus blooms by the river.", "A peacock dances in the rain."];
+const FUNCTION_WORDS = new Set(
+  "a an the am is are was were be been being has have had do does did and or but because although though if unless while whereas in on at to from by with of for about into over under through across around above below between behind beside beyond toward towards not no".split(" "),
+);
+const PRONOUNS = new Set(
+  "i me my mine we us our ours you your yours he him his she her hers it its they them their theirs this that these those who whom what which all any anybody anyone anything both each either everybody everyone everything few many neither nobody none one several somebody someone something".split(" "),
+);
+const FUNCTION_ROLES = new Set([
+  "article", "auxiliary", "past auxiliary", "conjunction", "preposition", "determiner",
+  "particle", "postposition", "ergative postposition", "object postposition",
+  "locative postposition", "possessive postposition", "negation",
+]);
+
+/** Final UI guard: render semantic concepts, never standalone grammar tokens. */
+export function isMeaningfulSequenceEvent(event: { phrase: string; event_type: string }): boolean {
+  const role = event.event_type.trim().toLocaleLowerCase();
+  const token = event.phrase.normalize("NFKC").toLocaleLowerCase().replace(/^[^\p{L}\p{M}]+|[^\p{L}\p{M}]+$/gu, "");
+  if (!token || FUNCTION_ROLES.has(role)) return false;
+  if (PRONOUNS.has(token)) return true;
+  return !FUNCTION_WORDS.has(token);
+}
 
 export function LearnWorkspace() {
   const [text, setText] = useState("");
@@ -84,7 +106,9 @@ function SequenceResults({ data }: { data: SequenceResponse }) {
   const stepByEvent = new Map<number, SequenceStep>();
   data.ordered_sequence.forEach((step) => stepByEvent.set(step.event_order, step));
   const unmappedByEvent = new Map(data.unmapped_concepts.map((item) => [item.event_order, item]));
-  const items = data.events.map((event) => ({ event, step: stepByEvent.get(event.order), unmapped: unmappedByEvent.get(event.order) }));
+  const items = data.events
+    .filter(isMeaningfulSequenceEvent)
+    .map((event) => ({ event, step: stepByEvent.get(event.order), unmapped: unmappedByEvent.get(event.order) }));
   const translationFailed = data.detected_language.code !== "en" && data.sentence_translations.some((sentence) => !sentence.translated);
   const aiIssue = data.interpretation_caveats.find((note) => /(?:Groq|AI suggestions are temporarily unavailable)/i.test(note));
 
@@ -114,6 +138,9 @@ function SequenceResults({ data }: { data: SequenceResponse }) {
                 <Badge tone={step.selection_type === "ai_inferred" || step.selection_type === "knowledge_base_unverified" ? "warning" : "gold"}>
                   {step.selection_type === "ai_inferred" ? "AI Prediction" : step.selection_type === "knowledge_base_unverified" ? "Knowledge Base · unverified" : "Knowledge Base"}
                 </Badge>
+                <Link href={`/practice?mudra=${encodeURIComponent(step.mudra_id)}`} className={buttonClasses("secondary", "sm", "shrink-0")}>
+                  Practise this mudra
+                </Link>
               </> : <div className="min-w-0 flex-1">
                 <p className="font-medium text-ink">{event.phrase}{event.translated_phrase && event.translated_phrase.toLocaleLowerCase() !== event.phrase.toLocaleLowerCase() ? <span className="ml-1 text-sm text-ink-muted">({event.translated_phrase})</span> : null}</p>
                 <p className="text-sm text-ink-muted">{unmapped ? "No suitable mudra found" : "Unmatched"}</p>

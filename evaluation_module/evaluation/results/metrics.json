@@ -1,0 +1,399 @@
+{
+  "model": {
+    "path": "artifacts/mudra_mlp.joblib",
+    "sha256": "a69a6fff96f5ae130f800b49d7adbdb5c8e82fbfa84e0b0e117b6d95b522bed8",
+    "version": "0.2-prototype",
+    "architecture": {
+      "type": "sklearn.neural_network.MLPClassifier",
+      "hidden_layer_sizes": [
+        128,
+        64
+      ],
+      "activation": "relu",
+      "solver": "adam",
+      "feature_count": 78,
+      "feature_schema": "hand-v1"
+    }
+  },
+  "dataset": {
+    "path": "evaluation_module/data/hand_landmarks.csv",
+    "sha256": "cea1975157e08ce1ecde95140828794fbca17c14e3f4209056405606e5a70101",
+    "source_samples_after_training_filters": 9927,
+    "dataset_report": {
+      "images_in_selected_classes": 15396,
+      "excluded_two_hand_class_rows": 13035,
+      "classes_selected": [
+        "Allapadma",
+        "Arala",
+        "Ardhachandra",
+        "Ardhapataka",
+        "Bhramara",
+        "Chandrakala",
+        "Chatura",
+        "Hamsapaksha",
+        "Hamsasya",
+        "Kangula",
+        "Kapitha",
+        "Kartarimukha",
+        "Katakamukha",
+        "Mayura",
+        "Mrigasirsha",
+        "Mukula",
+        "Mushti",
+        "Padmakosha",
+        "Pataka",
+        "Sarpasirsha",
+        "Shikhara",
+        "Simhamukham",
+        "Suchi",
+        "Sukhatunda",
+        "Tamrachuda",
+        "Tripataka",
+        "Trishula"
+      ],
+      "excluded_unreviewed_variant_rows": 1487,
+      "excluded_unreviewed_variant_folders": [
+        "Katakamukha_1",
+        "Katakamukha_2",
+        "Katakamukha_3"
+      ],
+      "with_detected_hand": 13019,
+      "dropped_same_file_in_two_classes": 18,
+      "dropped_exact_duplicates": 3074,
+      "dropped_invalid_landmarks": 0,
+      "final_samples": 9927,
+      "unique_perceptual_groups": 8861,
+      "training_folders_by_class": {
+        "Chandrakala": [
+          "Chandrakala(1)"
+        ],
+        "Mayura": [
+          "Mayura(1)"
+        ],
+        "Mrigasirsha": [
+          "Mrigasirsha(1)"
+        ],
+        "Sarpasirsha": [
+          "Sarpasirsha(1)"
+        ],
+        "Tripataka": [
+          "Tripathaka(1)"
+        ],
+        "Allapadma": [
+          "Alapadmam(1)"
+        ],
+        "Arala": [
+          "Aralam(1)"
+        ],
+        "Chatura": [
+          "Chaturam(1)"
+        ],
+        "Kartarimukha": [
+          "Katrimukha(1)"
+        ],
+        "Mukula": [
+          "Mukulam(1)"
+        ],
+        "Padmakosha": [
+          "Padmakosha(1)"
+        ],
+        "Trishula": [
+          "Trishulam(1)"
+        ],
+        "Bhramara": [
+          "Bramaram(1)"
+        ],
+        "Hamsapaksha": [
+          "Hamsapaksha(1)"
+        ],
+        "Hamsasya": [
+          "Hamsasyam(1)"
+        ],
+        "Kangula": [
+          "Kangulam(1)"
+        ],
+        "Kapitha": [
+          "Kapith(1)"
+        ],
+        "Mushti": [
+          "Mushti(1)"
+        ],
+        "Tamrachuda": [
+          "Tamarachudam(1)"
+        ],
+        "Ardhachandra": [
+          "Ardhachandran(1)"
+        ],
+        "Ardhapataka": [
+          "Ardhapathaka(1)"
+        ],
+        "Pataka": [
+          "Pathaka(1)"
+        ],
+        "Sukhatunda": [
+          "Shukatundam(1)"
+        ],
+        "Shikhara": [
+          "Sikharam(1)"
+        ],
+        "Simhamukham": [
+          "Simhamukham(1)"
+        ],
+        "Suchi": [
+          "Suchi(1)"
+        ]
+      }
+    }
+  },
+  "split": {
+    "method": "StratifiedGroupKFold, grouped by 64-bit perceptual hash",
+    "seed": 42,
+    "train_samples": 6002,
+    "validation_samples": 1961,
+    "test_samples": 1964,
+    "train_groups": 5318,
+    "validation_groups": 1772,
+    "test_groups": 1771,
+    "test_groups_overlap_train_or_validation": false,
+    "validation_accuracy": 0.9107598164201938,
+    "validation_macro_f1": 0.9107522194634241,
+    "validation_macro_f1_recorded_during_model_selection": 0.9107522194634241
+  },
+  "metrics": {
+    "accuracy": 0.9093686354378818,
+    "top_3_accuracy": 0.9714867617107943,
+    "macro_precision": 0.9078089375765649,
+    "macro_recall": 0.9096903694720875,
+    "macro_f1": 0.9077982853132909,
+    "weighted_precision": 0.9114854481309808,
+    "weighted_recall": 0.9093686354378818,
+    "weighted_f1": 0.9094878070945441,
+    "train_accuracy_descriptive_only": 0.9991669443518827,
+    "train_macro_f1_descriptive_only": 0.9991768114273308,
+    "training_loss_final_epoch": 0.03611685950334697,
+    "training_loss_epochs": 171,
+    "validation_loss": null,
+    "loss_note": "The fitted sklearn MLP stores its final training loss. Validation loss was not recorded; model selection used validation macro F1."
+  },
+  "classes": {
+    "trained_class_count": 26,
+    "trained_classes": [
+      "Allapadma",
+      "Arala",
+      "Ardhachandra",
+      "Ardhapataka",
+      "Bhramara",
+      "Chandrakala",
+      "Chatura",
+      "Hamsapaksha",
+      "Hamsasya",
+      "Kangula",
+      "Kapitha",
+      "Kartarimukha",
+      "Mayura",
+      "Mrigasirsha",
+      "Mukula",
+      "Mushti",
+      "Padmakosha",
+      "Pataka",
+      "Sarpasirsha",
+      "Shikhara",
+      "Simhamukham",
+      "Suchi",
+      "Sukhatunda",
+      "Tamrachuda",
+      "Tripataka",
+      "Trishula"
+    ],
+    "full_catalogue_class_count": 52,
+    "unsupported_catalogue_classes": [
+      "Anjali",
+      "Avahitta",
+      "Berunda",
+      "Chakra",
+      "Dola",
+      "Garuda",
+      "Kapota",
+      "Karkata",
+      "Kartariswastika",
+      "Katakamukha",
+      "Katakavardana",
+      "Keelaka",
+      "Khatwa",
+      "Kurma",
+      "Matsya",
+      "Nagabandha",
+      "Pasha",
+      "Puspaputa",
+      "Samdamsha",
+      "Samputa",
+      "Shakata",
+      "Shanka",
+      "Shivlinga",
+      "Swastika",
+      "Utsanga",
+      "Varaha"
+    ],
+    "test_samples_per_class": {
+      "Pataka": 82,
+      "Tripataka": 80,
+      "Ardhapataka": 55,
+      "Kartarimukha": 72,
+      "Mayura": 70,
+      "Ardhachandra": 67,
+      "Arala": 77,
+      "Sukhatunda": 72,
+      "Mushti": 65,
+      "Shikhara": 61,
+      "Kapitha": 73,
+      "Katakamukha": 0,
+      "Suchi": 88,
+      "Chandrakala": 82,
+      "Padmakosha": 65,
+      "Sarpasirsha": 82,
+      "Mrigasirsha": 82,
+      "Simhamukham": 99,
+      "Kangula": 86,
+      "Allapadma": 67,
+      "Chatura": 50,
+      "Bhramara": 47,
+      "Hamsasya": 99,
+      "Hamsapaksha": 67,
+      "Samdamsha": 0,
+      "Mukula": 92,
+      "Tamrachuda": 86,
+      "Trishula": 98,
+      "Anjali": 0,
+      "Kapota": 0,
+      "Karkata": 0,
+      "Swastika": 0,
+      "Dola": 0,
+      "Puspaputa": 0,
+      "Utsanga": 0,
+      "Shivlinga": 0,
+      "Katakavardana": 0,
+      "Kartariswastika": 0,
+      "Shakata": 0,
+      "Shanka": 0,
+      "Chakra": 0,
+      "Samputa": 0,
+      "Pasha": 0,
+      "Keelaka": 0,
+      "Matsya": 0,
+      "Kurma": 0,
+      "Varaha": 0,
+      "Garuda": 0,
+      "Nagabandha": 0,
+      "Khatwa": 0,
+      "Berunda": 0,
+      "Avahitta": 0
+    }
+  },
+  "confusion_pairs_top": [
+    {
+      "true": "Tripataka",
+      "predicted": "Ardhapataka",
+      "count": 14
+    },
+    {
+      "true": "Mrigasirsha",
+      "predicted": "Hamsapaksha",
+      "count": 7
+    },
+    {
+      "true": "Ardhapataka",
+      "predicted": "Tripataka",
+      "count": 6
+    },
+    {
+      "true": "Pataka",
+      "predicted": "Sarpasirsha",
+      "count": 6
+    },
+    {
+      "true": "Tamrachuda",
+      "predicted": "Kapitha",
+      "count": 6
+    },
+    {
+      "true": "Hamsapaksha",
+      "predicted": "Mrigasirsha",
+      "count": 4
+    },
+    {
+      "true": "Kangula",
+      "predicted": "Mukula",
+      "count": 4
+    },
+    {
+      "true": "Allapadma",
+      "predicted": "Padmakosha",
+      "count": 3
+    },
+    {
+      "true": "Pataka",
+      "predicted": "Ardhapataka",
+      "count": 3
+    },
+    {
+      "true": "Simhamukham",
+      "predicted": "Hamsapaksha",
+      "count": 3
+    },
+    {
+      "true": "Tamrachuda",
+      "predicted": "Shikhara",
+      "count": 3
+    },
+    {
+      "true": "Trishula",
+      "predicted": "Tripataka",
+      "count": 3
+    },
+    {
+      "true": "Arala",
+      "predicted": "Kartarimukha",
+      "count": 2
+    },
+    {
+      "true": "Ardhapataka",
+      "predicted": "Hamsasya",
+      "count": 2
+    },
+    {
+      "true": "Ardhapataka",
+      "predicted": "Kartarimukha",
+      "count": 2
+    },
+    {
+      "true": "Ardhapataka",
+      "predicted": "Sukhatunda",
+      "count": 2
+    },
+    {
+      "true": "Hamsapaksha",
+      "predicted": "Bhramara",
+      "count": 2
+    },
+    {
+      "true": "Hamsapaksha",
+      "predicted": "Padmakosha",
+      "count": 2
+    },
+    {
+      "true": "Hamsasya",
+      "predicted": "Hamsapaksha",
+      "count": 2
+    },
+    {
+      "true": "Hamsasya",
+      "predicted": "Simhamukham",
+      "count": 2
+    }
+  ],
+  "limitations": [
+    "Dataset has no performer/video identity; this grouped image holdout does not test new-dancer generalization.",
+    "Raw MLP scores are not calibrated probabilities.",
+    "Training and validation losses were not recorded."
+  ]
+}

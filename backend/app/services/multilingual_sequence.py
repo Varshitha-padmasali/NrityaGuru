@@ -67,23 +67,10 @@ _PREDICTION_CACHE_MAX = 512
 _prediction_cache: OrderedDict[str, _DecisionSet] = OrderedDict()
 _prediction_cache_lock = Lock()
 _SENTENCE_BOUNDARY = re.compile(r"[^.!?।॥\n\r]+(?:[.!?।॥]+|$)")
-_ENGLISH_FUNCTION_WORDS = frozenset({
-    "a", "an", "and", "are", "as", "at", "be", "by", "for", "from", "he",
-    "her", "hers", "him", "his", "i", "in", "is", "it", "its", "me", "my",
-    "of", "on", "or", "our", "she", "that", "the", "their", "them", "there",
-    "they", "this", "to", "we", "were", "with", "you", "your",
-})
 _ENGLISH_RELATIONS = frozenset({
     "above", "across", "along", "around", "behind", "beneath", "beside", "between",
     "beyond", "near", "past", "through", "toward", "towards",
 })
-_ENGLISH_DESCRIPTORS = frozenset({
-    "beautiful", "big", "black", "blue", "bright", "dark", "gentle", "golden", "graceful",
-    "green", "happy", "large", "little", "lovely", "old", "pretty", "red", "sad", "short",
-    "small", "tall", "white", "young",
-})
-
-
 def _split_sentences(text: str) -> list[str]:
     """Split punctuation-delimited sentences and lyric lines, retaining exact text."""
     sentences = [match.group(0).strip() for match in _SENTENCE_BOUNDARY.finditer(text)]
@@ -169,8 +156,7 @@ class _DecisionSet(BaseModel):
 
 
 _BHARATANATYAM_SYSTEM_INSTRUCTION = """You are an expert Bharatanatyam mudra recommendation assistant for NrityaGuru.
-You receive every word in the learner's input, including words already found in the knowledge base,
-and a fixed catalogue of 52 available Bharatanatyam
+You receive each meaningful semantic concept selected from the learner's input and a fixed catalogue of 52 available Bharatanatyam
 mudras from PostgreSQL. Select only existing mudra IDs from that catalogue, in the exact supplied
 concept order. Do not invent names, IDs, images, citations, sources, or traditional usages. You must
 select exactly one catalogue mudra for every concept. Never return null or skip a concept. If none
@@ -181,13 +167,15 @@ Return JSON only in the requested shape."""
 
 _SELECTION_SYSTEM = _BHARATANATYAM_SYSTEM_INSTRUCTION + """
 
-The input contains every original word in sentence order, including function words and words with
-knowledge-base matches. Each item includes
+The input contains only meaningful concepts that have no suitable retrievable knowledge-base
+match. Concepts with a usable database match are handled by the application and are not sent
+here. Articles, auxiliary verbs, conjunctions, prepositions, and other grammatical function
+words are omitted. Each item includes
 the exact original word, its sentence-translated English meaning, and the complete original and
 translated sentence context. Choose the closest mudra from the supplied inventory. Return exactly one prediction per item, preserving order;
 copy original_word and english_meaning exactly. mudra_name must be an existing canonical catalogue name.
 Do not return null: choose the closest available mudra even if the fit is poor, and clearly disclose
-that weak fit in the explanation and confidence. Do not skip function words or grammatical particles.
+that weak fit in the explanation and confidence. Do not add omitted function words as predictions.
 Never describe an AI guess as a traditional fact.
 Return JSON with original_word, english_meaning, mudra_name, short explanation, confidence from 0 to 1,
 and prediction_source set to "AI Prediction" for each item. Use exactly this top-level shape:
@@ -247,11 +235,11 @@ def _fallback_analysis(text: str) -> _Analysis:
 
 def _english_fallback_analysis(text: str, sentences: list[str]) -> _Analysis:
     """Use an English sentence as its own translation and extract local lookup terms."""
-    from app.services.concept_extraction import ENGLISH_PRONOUNS
+    from app.services.concept_extraction import ADJECTIVE_HINTS, ENGLISH_PRONOUNS
 
     analysis = _fallback_analysis(text)
     # Keep adjectives as first-class concepts so they can match the knowledge base or
-    # receive an AI suggestion; prepositions remain contextual rather than standalone.
+    # receive an AI suggestion; grammatical words remain contextual, not standalone.
     analysis.events = [
         event for event in analysis.events
         if event.phrase.casefold() not in _ENGLISH_RELATIONS
@@ -264,7 +252,7 @@ def _english_fallback_analysis(text: str, sentences: list[str]) -> _Analysis:
     for event in analysis.events:
         if event.event_type == "action":
             event.event_type = "verb"
-        elif event.phrase.casefold() in _ENGLISH_DESCRIPTORS:
+        elif event.phrase.casefold() in ADJECTIVE_HINTS:
             event.event_type = "adjective"
         elif event.phrase.casefold() in ENGLISH_PRONOUNS:
             event.event_type = "pronoun"
@@ -289,19 +277,8 @@ def _all_word_events(
     sentences: list[str],
     analysis: _Analysis,
 ) -> list[_AnalysisEvent]:
-    """Build one prediction target for every input token in original order."""
+    """Build prediction targets from already-filtered aligned words, in source order."""
     words = list(analysis.word_alignments)
-    if not words:
-        for token in tokenize(text):
-            _sentence, _start, sentence_position = _sentence_at(text, token.start)
-            words.append(_AlignedWord(
-                sentence_position=sentence_position,
-                original_word=token.text,
-                english_meaning=token.text,
-                aligned_confidently=True,
-                used_for_mudra_prediction=True,
-            ))
-        analysis.word_alignments = words
 
     sentence_translations = {
         position: str(row.get("translation", "")).strip()
@@ -605,8 +582,8 @@ def _choose_with_groq(
 ) -> _DecisionSet:
     ordered_concepts = [event.concepts[0] if event.concepts else event.phrase for event in events]
     payload = {
-        # Every input token is a prediction target; sentence context carries its role
-        # and modifiers into the model's choice.
+        # Each filtered semantic concept is a prediction target; full sentence context
+        # still gives the model its grammatical role and modifiers.
         "events": [{
             **event.model_dump(mode="json"),
             "concept": event.concepts[0] if event.concepts else event.phrase,
@@ -627,7 +604,7 @@ def _choose_with_groq(
             if any(event.order == order for event in events)
         },
         "catalogue": catalogue if mode == SequenceMode.AI_ASSISTED else [],
-        "selection_policy": "Predict one catalogue mudra for every supplied word. Evidence candidates are contextual hints only and must not limit the model to database mappings.",
+        "selection_policy": "For each supplied unresolved meaningful concept, choose one existing catalogue mudra. Do not add concepts or reorder them. Evidence candidates are contextual hints only.",
     }
     prompt = json.dumps(payload, ensure_ascii=False, sort_keys=True)
     cache_key = hashlib.sha256(json.dumps({
@@ -737,7 +714,7 @@ def _choose_with_groq(
     decisions = _DecisionSet.model_validate({"selections": normalized_rows})
     event_orders = [selection.event_order for selection in decisions.selections]
     if event_orders != [event.order for event in events]:
-        raise ValueError("Groq must return exactly one selection per input word in the supplied order.")
+        raise ValueError("Groq must return exactly one selection per unresolved concept in the supplied order.")
     if any(len(item.mudra_ids) > 1 for item in decisions.selections):
         raise ValueError("Groq must return at most one catalogue ID for each input word.")
     if len(event_orders) != len(set(event_orders)):
@@ -785,7 +762,7 @@ def generate_multilingual_sequence(
     """Build an ordered lyric sequence without changing the public API contract.
 
     Translation always uses the local translation workflow. Groq is called at most once,
-    for every input word when AI-assisted mode is enabled.
+    for each filtered meaningful concept when AI-assisted mode is enabled.
     """
     original = validate_input(text)
     sentences = _split_sentences(original)
@@ -826,11 +803,54 @@ def generate_multilingual_sequence(
         ))
 
     if mode == SequenceMode.AI_ASSISTED and generator is not None and analysis_available:
-        analysis.word_alignments = [
-            word.model_copy(update={"used_for_mudra_prediction": True})
-            for word in analysis.word_alignments
-        ]
-        analysis.events = _all_word_events(original, sentences, analysis)
+        # English local extraction already removes grammatical function words while
+        # retaining pronouns. Keep that filtered event set for AI predictions too.
+        # Other languages retain their translation alignments, but skip grammatical
+        # particles and function words explicitly identified by the aligner.
+        if language.code == "en":
+            analysis.word_alignments = [
+                _AlignedWord(
+                    sentence_position=next((
+                        position for position, sentence in enumerate(sentences, start=1)
+                        if event.context == sentence
+                    ), 1),
+                    original_word=event.phrase,
+                    english_meaning=event.translated_phrase or event.concepts[0],
+                    grammatical_role=event.event_type,
+                    aligned_confidently=True,
+                    used_for_mudra_prediction=True,
+                )
+                for event in analysis.events
+            ]
+        else:
+            from app.services.concept_extraction import is_grammatical_function_word
+
+            function_roles = {
+                "auxiliary", "past auxiliary", "conjunction", "negation", "postposition",
+                "ergative postposition", "object postposition", "locative postposition",
+                "possessive postposition",
+            }
+
+            def is_function_alignment(index: int, word: _AlignedWord) -> bool:
+                role = (word.grammatical_role or "").casefold()
+                meaning = normalize_token(word.english_meaning or "")
+                following = [
+                    candidate.english_meaning or candidate.original_word
+                    for candidate in analysis.word_alignments[index + 1:index + 4]
+                    if candidate.sentence_position == word.sentence_position
+                ]
+                return (
+                    role in function_roles
+                    or is_grammatical_function_word(meaning, following)
+                    or meaning in _ENGLISH_RELATIONS
+                )
+
+            analysis.word_alignments = [
+                word.model_copy(update={"used_for_mudra_prediction": True})
+                for index, word in enumerate(analysis.word_alignments)
+                if not is_function_alignment(index, word)
+            ]
+            analysis.events = _all_word_events(original, sentences, analysis)
     events = [SemanticEvent(**event.model_dump()) for event in analysis.events]
     caveats.extend(analysis.caveats)
     evidence = {
@@ -851,33 +871,37 @@ def generate_multilingual_sequence(
         evidence,
         include_unverified=include_unverified and mode == SequenceMode.AI_ASSISTED,
     )
-    can_ask_groq_for_all_words = (
+    decisions_by_event = {item.event_order: item for item in decisions.selections}
+    unresolved_events = [
+        event for event in events
+        if event.order not in decisions_by_event or not decisions_by_event[event.order].mudra_ids
+    ]
+    can_ask_groq_for_unresolved = (
         mode == SequenceMode.AI_ASSISTED
         and generator is not None
         and analysis_available
         and catalogue_complete
+        and bool(unresolved_events)
     )
     groq_predicted_orders: set[int] = set()
-    if can_ask_groq_for_all_words:
-        # Groq predicts every original word, including source-supported matches. The
-        # database decisions remain available as a fallback if the AI request fails.
-        if events:
-            try:
-                gemini_used = True
-                suggestions = _choose_with_groq(
-                    generator, events, evidence, compact_catalogue, mode
-                )
-                suggestions_by_order = {
-                    item.event_order: item for item in suggestions.selections
-                }
-                decisions = _DecisionSet(selections=[suggestions_by_order[event.order] for event in events])
-                groq_predicted_orders = set(suggestions_by_order)
-            except (GroqError, ValueError, ValidationError) as exc:
-                logger.info("Multilingual selection fell back to database matches (%s).", type(exc).__name__)
-                issue = _groq_issue(exc) if isinstance(exc, Exception) else "Groq returned an invalid response."
-                caveats.append(f"{issue} Only deterministic source-backed matches were retained.")
+    if can_ask_groq_for_unresolved:
+        # Keep every database match. Ask Groq only for concepts that the deterministic
+        # retrieval step could not map to a suitable catalogue record.
+        try:
+            gemini_used = True  # Legacy response field means the AI provider was attempted.
+            suggestions = _choose_with_groq(
+                generator, unresolved_events, evidence, compact_catalogue, mode
+            )
+            suggestions_by_order = {
+                item.event_order: item for item in suggestions.selections
+            }
+            decisions_by_event.update(suggestions_by_order)
+            groq_predicted_orders = set(suggestions_by_order)
+        except (GroqError, ValueError, ValidationError) as exc:
+            logger.info("Multilingual selection fell back to database matches (%s).", type(exc).__name__)
+            issue = _groq_issue(exc) if isinstance(exc, Exception) else "Groq returned an invalid response."
+            caveats.append(f"{issue} Only deterministic source-backed matches were retained.")
 
-    decisions_by_event = {item.event_order: item for item in decisions.selections}
     steps: list[MultilingualSequenceStep] = []
     unmapped: list[UnmappedSequenceConcept] = []
     for event in events:

@@ -13,8 +13,10 @@ from app.main import create_app
 class QueueGenerator:
     def __init__(self, *responses):
         self.responses = list(responses)
+        self.calls = []
 
     def generate(self, *, system_instruction, prompt):
+        self.calls.append((system_instruction, prompt))
         if "Task: identify the input language" in system_instruction:
             source = prompt.split("The following JSON string is the exact original input: ", 1)[-1]
             text = json.loads(source)
@@ -39,13 +41,10 @@ def _client(db_session, *, generator=None, allow_unverified=True):
     return TestClient(app)
 
 
-def test_sequence_api_returns_csv_matches_without_unnecessary_ai_request(db_session):
+def test_sequence_api_returns_only_meaningful_concepts(db_session):
     load_seed(db_session)
     text = "Peacock is dancing in the rain."
-    decisions = {"selections": [
-        {"event_order": 3, "mudra_ids": ["mudra_pataka"], "reason": "AI suggestion for the weather concept.", "confidence": 0.29, "uncertainty": []},
-    ]}
-    client = _client(db_session, generator=QueueGenerator(decisions))
+    client = _client(db_session, generator=None)
     response = client.post("/api/knowledge/sequence", json={"text": text})
     assert response.status_code == 200
     body = response.json()
@@ -57,6 +56,7 @@ def test_sequence_api_returns_csv_matches_without_unnecessary_ai_request(db_sess
         "translated": False,
         "note": None,
     }]
+    assert [event["phrase"] for event in body["events"]] == ["Peacock", "dancing", "rain"]
     assert [step["phrase"] for step in body["ordered_sequence"]] == ["Peacock", "dancing", "rain"]
     assert [step["mudra_id"] for step in body["ordered_sequence"]] == ["mudra_mayura", "mudra_allapadma", "mudra_pataka"]
     assert [step["selection_type"] for step in body["ordered_sequence"]] == [
@@ -65,6 +65,26 @@ def test_sequence_api_returns_csv_matches_without_unnecessary_ai_request(db_sess
     assert body["ordered_sequence"][0]["source_citations"][0]["claim_scope"] == (
         "The source is recorded for this concept-to-mudra association; it is not teacher-verified unless the status says verified."
     )
+
+
+def test_sequence_api_sends_only_unmatched_concepts_to_groq(db_session):
+    load_seed(db_session)
+    generator = QueueGenerator({"selections": [
+        {"event_order": 2, "mudra_ids": ["mudra_mayura"], "confidence": 0.7,
+         "reason": "A catalogue suggestion for zephyr."},
+    ]})
+    client = _client(db_session, generator=generator)
+    response = client.post("/api/knowledge/sequence", json={"text": "The river and zephyr."})
+
+    assert response.status_code == 200
+    body = response.json()
+    assert [event["phrase"] for event in body["events"]] == ["river", "zephyr"]
+    assert [step["phrase"] for step in body["ordered_sequence"]] == ["river", "zephyr"]
+    assert [step["selection_type"] for step in body["ordered_sequence"]] == [
+        "source_supported", "ai_inferred",
+    ]
+    groq_payload = json.loads(generator.calls[0][1])
+    assert [event["phrase"] for event in groq_payload["events"]] == ["zephyr"]
 
 
 def test_sequence_api_skips_translation_for_each_english_sentence(db_session):

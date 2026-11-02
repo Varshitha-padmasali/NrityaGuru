@@ -31,6 +31,16 @@ from app.services.gemini_client import (
     TextGenerator,
     build_text_generator,
 )
+from app.services.groq_client import (
+    GroqAuthOrModelError,
+    GroqError,
+    GroqNotConfiguredError,
+    GroqRateLimitError,
+    GroqRequestError,
+    GroqTimeoutError,
+    GroqUnavailableError,
+    build_groq_feedback_generator,
+)
 
 if TYPE_CHECKING:
     from app.core.config import Settings
@@ -57,6 +67,9 @@ class FeedbackService:
             text = self._generator.generate(system_instruction=FEEDBACK_SYSTEM_INSTRUCTION, prompt=prompt)
         except GeminiError as exc:
             return self._fallback(evidence, items, exc.reason)
+        except GroqError as exc:
+            reason = _groq_fallback_reason(exc)
+            return self._fallback(evidence, items, reason)
 
         try:
             explanation = validate_feedback(parse_json_object(text), items)
@@ -105,9 +118,29 @@ class FeedbackService:
 
 
 def build_feedback_service(settings: "Settings") -> FeedbackService:
+    if settings.groq_configured:
+        try:
+            return FeedbackService(build_groq_feedback_generator(settings), settings.groq_model)
+        except GroqNotConfiguredError:
+            logger.info("Groq feedback is configured but unavailable; returning evidence-only feedback.")
+            return FeedbackService(None)
     try:
         generator = build_text_generator(settings)
     except GeminiNotConfiguredError:
         logger.info("Gemini is not configured; feedback will be evidence-only.")
         return FeedbackService(None)
     return FeedbackService(generator, settings.gemini_model)
+
+
+def _groq_fallback_reason(error: GroqError) -> Reason:
+    if isinstance(error, GroqRateLimitError):
+        return Reason.RATE_LIMITED
+    if isinstance(error, GroqTimeoutError):
+        return Reason.TIMEOUT
+    if isinstance(error, GroqAuthOrModelError):
+        return Reason.AUTH_OR_MODEL_ERROR
+    if isinstance(error, GroqRequestError):
+        return Reason.REQUEST_ERROR
+    if isinstance(error, GroqUnavailableError):
+        return Reason.UNAVAILABLE
+    return Reason.NOT_CONFIGURED

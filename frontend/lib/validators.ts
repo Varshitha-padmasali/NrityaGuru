@@ -110,7 +110,8 @@ export const isReferenceSequenceList: Validator<ReferenceSequenceChoice[]> = (v)
   Array.isArray(v) && v.every(isReferenceSequenceChoice);
 
 export const isLandmarkEvaluationResponse: Validator<LandmarkEvaluationResponse> = (v): v is LandmarkEvaluationResponse =>
-  isObj(v) && v.success === true && ["mlp", "dtw", "both"].includes(String(v.method)) && isObj(v.evaluation) &&
+  isObj(v) && v.success === true && ["mlp", "dtw", "both"].includes(String(v.method)) &&
+  (v.session_id === null || isNum(v.session_id)) && (v.reference_id === null || isNum(v.reference_id)) && isObj(v.evaluation) &&
   isObj(v.evaluation.mlp) &&
   ["available", "model_unavailable", "no_landmarks", "not_requested"].includes(String(v.evaluation.mlp.status)) &&
   isNullable(isStr)(v.evaluation.mlp.model_version) && isNullable(isStr)(v.evaluation.mlp.expected_mudra) &&

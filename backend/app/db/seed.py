@@ -185,7 +185,19 @@ def load_seed(
         repo.upsert(db, Source(**s.model_dump()))
     db.flush()
     for m in bundle.mudras:
-        repo.upsert(db, Mudra(**m.model_dump()))
+        values = m.model_dump()
+        existing = db.get(Mudra, m.id)
+        # Reviewer uploads are runtime-managed assets. Preserve their database
+        # path when the file still exists so a normal seed/startup cannot reset
+        # a user-uploaded reference image back to the bundled seed value.
+        if (
+            existing
+            and existing.reference_image_path
+            and existing.reference_image_path.startswith("mudras/uploads/")
+            and (assets_dir / existing.reference_image_path).is_file()
+        ):
+            values["reference_image_path"] = existing.reference_image_path
+        repo.upsert(db, Mudra(**values))
     for mv in bundle.movements:
         repo.upsert(db, Movement(**mv.model_dump()))
     db.flush()

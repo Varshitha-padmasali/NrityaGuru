@@ -101,6 +101,8 @@ class LandmarkEvaluationRequest(BaseModel):
     frames: list[LandmarkFrameOut] = Field(min_length=1, max_length=300)
     width: int = Field(gt=0, le=3840)
     height: int = Field(gt=0, le=2160)
+    decoded_frames: int | None = Field(default=None, ge=1)
+    source_fps: float | None = Field(default=None, gt=0)
     expected_mudra_id: str | None = None
     reference_sequence_id: str | None = None
 
@@ -109,3 +111,5 @@ class LandmarkEvaluationOut(BaseModel):
     success: Literal[True] = True
     method: Literal["mlp", "dtw", "both"]
     evaluation: VideoEvaluationOut
+    session_id: int | None = None
+    reference_id: int | None = None

@@ -22,8 +22,8 @@ def test_real_seed_files_are_valid():
     assert len({mudra.id for mudra in bundle.mudras}) == 52
     assert len({mudra.name.casefold() for mudra in bundle.mudras}) == 52
     assert len(bundle.movements) == 0  # nothing verified yet; none invented
-    assert len(bundle.mappings) == 3444
-    assert len({mapping.id for mapping in bundle.mappings}) == 3444
+    assert len(bundle.mappings) == 8441
+    assert len({mapping.id for mapping in bundle.mappings}) == 8441
     cc_mappings = [
         mapping for mapping in bundle.mappings
         if mapping.id.startswith("map_csv_") and "cc.csv" in (mapping.evidence_notes or "")
@@ -34,9 +34,15 @@ def test_real_seed_files_are_valid():
         if "Bharatanatyam_Adjectives_Pronouns_Word_Mudra_Database_1000.xlsx" in (mapping.evidence_notes or "")
     ]
     assert len(workbook_mappings) == 956
+    additional_workbook_mappings = [
+        mapping for mapping in bundle.mappings
+        if "bharatanatyam_5000_additional_words.xlsx" in (mapping.evidence_notes or "")
+    ]
+    assert len(additional_workbook_mappings) == 4997
+    assert all(mapping.verification_status.value == "unverified" for mapping in additional_workbook_mappings)
     assert all(mapping.source_id for mapping in bundle.mappings)
     imported = [mapping for mapping in bundle.mappings if mapping.id.startswith("map_csv_")]
-    assert len(imported) == 3046
+    assert len(imported) == 8043
     assert all(mapping.verification_status.value == "unverified" for mapping in imported)
 
 
@@ -64,6 +70,24 @@ def test_adjective_and_pronoun_workbook_rows_resolve_to_existing_catalogue_mudra
     assert glorious.mudra_id == "mudra_pataka"
     assert glorious.source_id == "src_user_bharatanatyam_word_mudra_csv"
     assert glorious.verification_status.value == "unverified"
+
+
+def test_additional_word_mudra_workbook_is_imported_with_provenance_and_aliases():
+    bundle = read_seed()
+    workbook = "bharatanatyam_5000_additional_words.xlsx"
+    benediction = next(
+        mapping for mapping in bundle.mappings
+        if mapping.concept == "benediction" and workbook in (mapping.evidence_notes or "")
+    )
+    assert benediction.mudra_id == "mudra_anjali"
+    assert benediction.source_id == "src_user_bharatanatyam_word_mudra_csv"
+    assert benediction.verification_status.value == "unverified"
+    sarpashirsha = next(
+        mapping for mapping in bundle.mappings
+        if "CSV mudra label: Sarpashirsha" in (mapping.evidence_notes or "")
+        or "workbook mudra label: Sarpashirsha" in (mapping.evidence_notes or "")
+    )
+    assert sarpashirsha.mudra_id == "mudra_sarpasirsha"
 
 
 def test_52_record_catalogue_audit_coverage_is_explicit():

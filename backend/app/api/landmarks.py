@@ -1,6 +1,7 @@
 """Standalone hand-landmark extraction from an uploaded video."""
 import math
 import logging
+import secrets
 import tempfile
 from pathlib import Path
 
@@ -11,7 +12,8 @@ from sqlalchemy.orm import Session
 
 from app.core.config import Settings, get_settings
 from app.db.database import get_db
-from app.db.models import Mudra, ReferenceSequence
+from app.db.models import Mudra, PracticeSession, ReferenceSequence
+from app.schemas.evaluation import EvaluationResult, FrameInterval, LandmarkQuality, PredictedLabel
 from app.schemas.landmarks import (
     DetectedHandOut,
     HandLandmarkPointOut,
@@ -24,6 +26,8 @@ from app.schemas.landmarks import (
     LandmarkEvaluationRequest,
     LandmarkEvaluationOut,
 )
+from app.repositories.session_repository import save_evaluation_result
+from app.services.frontend_contract import external_id, external_session_id
 
 router = APIRouter(prefix="/api/vision", tags=["vision"])
 logger = logging.getLogger(__name__)
@@ -376,6 +380,66 @@ def list_landmark_references(db: Session = Depends(get_db)):
     return output
 
 
+def _persist_mlp_progress(body: LandmarkEvaluationRequest, evaluation: VideoEvaluationOut,
+                          settings: Settings, db: Session) -> tuple[int | None, int | None]:
+    """Save structured classifier results, never the uploaded video or raw landmarks."""
+    mlp = evaluation.mlp
+    if mlp.status != "available" or not mlp.predicted_mudra:
+        return None, None
+    # A learner-selected target is preferred. Without one, anchor the history item
+    # to the top recognized catalogue mudra and explicitly leave expected_labels empty.
+    mudra_id = body.expected_mudra_id or mlp.predicted_mudra_id
+    mudra = db.get(Mudra, mudra_id) if mudra_id else None
+    if mudra is None:
+        return None, None
+
+    valid = sorted((item for item in mlp.predictions
+                    if item.status == "success" and item.label and item.confidence is not None),
+                   key=lambda item: item.frame_index)
+    segments: list[PredictedLabel] = []
+    if valid:
+        start = previous = valid[0].frame_index
+        label = valid[0].label
+        scores = [valid[0].confidence]
+        for item in valid[1:]:
+            if item.label != label:
+                segments.append(PredictedLabel(label=label, confidence=float(sum(scores) / len(scores)),
+                    interval=FrameInterval(start_frame=start, end_frame=previous)))
+                start, label, scores = item.frame_index, item.label, [item.confidence]
+            else:
+                scores.append(item.confidence)
+            previous = item.frame_index
+        segments.append(PredictedLabel(label=label, confidence=float(sum(scores) / len(scores)),
+            interval=FrameInterval(start_frame=start, end_frame=previous)))
+
+    hand_frames = sum(bool(frame.hands) for frame in body.frames)
+    total_frames = body.decoded_frames or max((frame.frame_index for frame in body.frames), default=-1) + 1
+    session_id = str(secrets.randbelow((1 << 48) - 1) + 1)
+    while db.get(PracticeSession, session_id) is not None:
+        session_id = str(secrets.randbelow((1 << 48) - 1) + 1)
+    session = PracticeSession(id=session_id, mudra_id=mudra.id, status="evaluated")
+    db.add(session)
+    db.flush()
+    result = EvaluationResult(
+        schema_version="1.0", session_id=session_id, reference_mudra_id=mudra.id,
+        expected_labels=[mudra.name] if body.expected_mudra_id else [],
+        predicted_labels=segments, dtw=None, deviations=[],
+        landmark_quality=LandmarkQuality(
+            hand_detection_rate=hand_frames / len(body.frames) if body.frames else 0,
+            frames_total=total_frames, frames_analysed=len(body.frames), frames_with_landmarks=hand_frames,
+            reliable=bool(hand_frames), notes=["MLP classification from inspected hand landmarks."],
+        ), warnings=([] if body.expected_mudra_id else ["No expected mudra was selected; this saved session records classifier recognition only."]),
+        mlp_model_version=mlp.model_version, source_fps=body.source_fps,
+    )
+    try:
+        save_evaluation_result(db, result)
+    except Exception as exc:
+        db.rollback()
+        logger.error("Saving MLP practice progress failed (%s)", type(exc).__name__)
+        return None, None
+    return external_session_id(session.id), external_id("mudra", mudra.id)
+
+
 @router.post("/evaluate", response_model=LandmarkEvaluationOut)
 def evaluate_extracted_landmarks(body: LandmarkEvaluationRequest, settings: Settings = Depends(get_settings), db: Session = Depends(get_db)):
     if body.expected_mudra_id and db.get(Mudra, body.expected_mudra_id) is None:
@@ -390,4 +454,7 @@ def evaluate_extracted_landmarks(body: LandmarkEvaluationRequest, settings: Sett
                 or reference.feature_dimensions != 78):
             raise HTTPException(status_code=404, detail={"code": "reference_unavailable", "message": "The selected teacher-verified reference is unavailable."})
     evaluation = _evaluate_landmarks(body.frames, body.width, body.height, db, settings, body.method, body.expected_mudra_id, body.reference_sequence_id)
-    return LandmarkEvaluationOut(method=body.method, evaluation=evaluation)
+    session_id = reference_id = None
+    if body.method in {"mlp", "both"}:
+        session_id, reference_id = _persist_mlp_progress(body, evaluation, settings, db)
+    return LandmarkEvaluationOut(method=body.method, evaluation=evaluation, session_id=session_id, reference_id=reference_id)

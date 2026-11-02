@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { MudraCard } from "@/components/mudras/MudraCard";
 import { ConceptResults } from "@/components/learning/ConceptResults";
+import { isMeaningfulSequenceEvent } from "@/components/learning/LearnWorkspace";
 import { ErrorState, EmptyState } from "@/components/ui/StatusStates";
 import { PredictionTimeline } from "@/components/results/PredictionTimeline";
 import { ApiError } from "@/types/api";
@@ -65,6 +66,23 @@ describe("ConceptResults", () => {
   it("shows a helpful notice for an empty response", () => {
     render(<ConceptResults concepts={[]} />);
     expect(screen.getByText(/no concepts in your text matched/i)).toBeInTheDocument();
+  });
+});
+
+describe("Learn sequence concept filtering", () => {
+  it("keeps nouns, verbs, adjectives and pronouns while hiding grammatical words", () => {
+    const visible = ["Krishna", "singing", "dancing", "garden", "beautiful", "she"]
+      .filter((phrase) => isMeaningfulSequenceEvent({ phrase, event_type: "word" }));
+    const hidden = ["is", "and", "in", "the", "was"]
+      .filter((phrase) => isMeaningfulSequenceEvent({ phrase, event_type: "word" }));
+
+    expect(visible).toEqual(["Krishna", "singing", "dancing", "garden", "beautiful", "she"]);
+    expect(hidden).toEqual([]);
+  });
+
+  it("retains pronouns and rejects explicit grammatical roles", () => {
+    expect(isMeaningfulSequenceEvent({ phrase: "that", event_type: "word" })).toBe(true);
+    expect(isMeaningfulSequenceEvent({ phrase: "है", event_type: "auxiliary" })).toBe(false);
   });
 });
 

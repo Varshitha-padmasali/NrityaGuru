@@ -3,6 +3,7 @@ export const endpoints = {
   health: () => "/health",
   mudras: () => "/api/mudras",
   mudra: (id: number | string) => `/api/mudras/${encodeURIComponent(String(id))}`,
+  mudraImage: (id: number | string) => `/api/mudras/${encodeURIComponent(String(id))}/image`,
   retrieve: () => "/api/knowledge/retrieve",
   sequence: () => "/api/knowledge/sequence",
   videoLandmarks: () => "/api/vision/landmarks",

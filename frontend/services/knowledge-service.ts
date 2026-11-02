@@ -1,5 +1,5 @@
 /** Knowledge-base and AI requests; provider credentials and calls stay on the backend. */
-import { apiRequest } from "@/lib/api-client";
+import { apiRequest, uploadWithProgress } from "@/lib/api-client";
 import { endpoints } from "@/lib/api-endpoints";
 import { isExplainResponse, isHealth, isMudraDetail, isMudraList, isRetrieveResponse, isSequenceResponse } from "@/lib/validators";
 import { config } from "@/lib/config";
@@ -42,6 +42,22 @@ export function listMudras(signal?: AbortSignal): Promise<MudraSummary[]> {
 
 export function getMudra(id: number | string, signal?: AbortSignal): Promise<MudraDetail> {
   return apiRequest(endpoints.mudra(id), { validate: isMudraDetail, signal });
+}
+
+export function uploadMudraImage(
+  id: number | string,
+  image: File,
+  reviewerToken: string,
+  signal?: AbortSignal,
+): Promise<{ mudra_id: string; image_url: string }> {
+  const form = new FormData();
+  form.append("image", image);
+  return uploadWithProgress(endpoints.mudraImage(id), form, {
+    headers: { "X-Reference-Review-Token": reviewerToken },
+    signal,
+    validate: (value): value is { mudra_id: string; image_url: string } =>
+      Boolean(value && typeof value === "object" && typeof (value as { mudra_id?: unknown }).mudra_id === "string" && typeof (value as { image_url?: unknown }).image_url === "string"),
+  });
 }
 
 export function explainConcepts(text: string, mudraIds: number[], signal?: AbortSignal): Promise<ExplainResponse> {

@@ -1,9 +1,4 @@
-"""Practice reference discovery and persisted progress history.
-
-The current checkout has no validated reference sequences or compatible trained
-classifier. Therefore it deliberately publishes no practice targets until both
-are installed; dataset image presence alone is not sufficient for evaluation.
-"""
+"""Practice references, persisted evaluations, feedback and progress history."""
 import math
 import hmac
 import secrets
@@ -38,6 +33,13 @@ from app.services.knowledge_retrieval import media_url_path
 
 router = APIRouter(prefix="/api", tags=["practice"])
 SAMPLE_FPS = 5
+
+
+def _prediction_duration(item: dict[str, Any]) -> int:
+    start, end = item.get("frame_start"), item.get("frame_end")
+    if isinstance(start, int) and not isinstance(start, bool) and isinstance(end, int) and not isinstance(end, bool):
+        return max(0, end - start)
+    return 0
 
 
 @router.get("/practice/references", response_model=list[PracticeReferenceOut])
@@ -486,7 +488,11 @@ def get_progress(
         payload = evaluation.result_json if evaluation and isinstance(evaluation.result_json, dict) else {}
         dtw = payload.get("dtw") if isinstance(payload.get("dtw"), dict) else {}
         predictions = payload.get("predicted_labels")
-        top = predictions[0] if isinstance(predictions, list) and predictions and isinstance(predictions[0], dict) else {}
+        top = max(
+            (item for item in predictions if isinstance(item, dict)),
+            key=_prediction_duration,
+            default={},
+        ) if isinstance(predictions, list) else {}
         feedback_payload = feedback.result_json if feedback and isinstance(feedback.result_json, dict) else {}
         feedback_body = feedback_payload.get("feedback") if isinstance(feedback_payload.get("feedback"), dict) else {}
         summary = feedback_body.get("overall_summary")

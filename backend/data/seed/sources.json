@@ -45,13 +45,13 @@
   },
   {
     "id": "src_user_bharatanatyam_word_mudra_csv",
-    "source_name": "User-supplied Bharatanatyam word-to-mudra CSV files",
+    "source_name": "User-supplied Bharatanatyam word-to-mudra datasets",
     "source_url": null,
     "source_type": "user_supplied_dataset",
     "author_or_organization": "Supplied by the NrityaGuru project owner",
     "publication_date": null,
     "access_date": "2026-10-31",
     "license_or_usage_notes": "Provided for internal project ingestion; reuse and redistribution rights were not independently specified.",
-    "reliability_notes": "Contains word-to-mudra, verb-to-mudra, adjective, and pronoun pairs transcribed from user-supplied CSVs and the Bharatanatyam_Adjectives_Pronouns_Word_Mudra_Database_1000.xlsx workbook. The dataset methodology and underlying sources were not supplied or independently checked. Mappings are source-cited to the CSVs but must not be treated as teacher-verified or canonical usage."
+    "reliability_notes": "Contains word-to-mudra, verb-to-mudra, adjective, pronoun, and additional word associations transcribed from user-supplied CSVs and workbooks, including the Bharatanatyam_Adjectives_Pronouns_Word_Mudra_Database_1000.xlsx and bharatanatyam_5000_additional_words.xlsx workbooks. The dataset methodology and underlying sources were not supplied or independently checked. Mappings are source-cited to the supplied files but must not be treated as teacher-verified or canonical usage."
   }
 ]

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Notice } from "@/components/ui/StatusStates";
@@ -15,7 +16,8 @@ import type { MudraSummary } from "@/types/knowledge";
 
 const ACCEPTED_TYPES = ["video/mp4", "video/webm", "video/quicktime"];
 
-export function LandmarkUpload() {
+export function LandmarkUpload({ initialExpectedMudraId = "" }: { initialExpectedMudraId?: string }) {
+  const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -29,7 +31,7 @@ export function LandmarkUpload() {
   const [mudras, setMudras] = useState<MudraSummary[]>([]);
   const [references, setReferences] = useState<ReferenceSequenceChoice[]>([]);
   const [referenceError, setReferenceError] = useState<string | null>(null);
-  const [expectedMudraId, setExpectedMudraId] = useState("");
+  const [expectedMudraId, setExpectedMudraId] = useState(initialExpectedMudraId);
   const [referenceId, setReferenceId] = useState("");
   const [evaluation, setEvaluation] = useState<LandmarkEvaluationResponse | null>(null);
   const extractionController = useRef<AbortController | null>(null);
@@ -53,7 +55,6 @@ export function LandmarkUpload() {
     if (!candidate) return;
     setResult(null);
     setEvaluation(null);
-    setExpectedMudraId("");
     setReferenceId("");
     setSelectedFrame(null);
     setError(null);
@@ -108,14 +109,18 @@ export function LandmarkUpload() {
     setEvalError(null);
     setEvaluation(null);
     try {
-      setEvaluation(await evaluateLandmarks({
+      const response = await evaluateLandmarks({
         method,
         frames: result.frames,
         width: result.width,
         height: result.height,
+        decoded_frames: result.decoded_frames,
+        source_fps: result.fps,
         expected_mudra_id: expectedMudraId || null,
         reference_sequence_id: method === "mlp" ? null : referenceId,
-      }, controller.signal));
+      }, controller.signal);
+      setEvaluation(response);
+      if (response.session_id !== null) router.push(`/results/${response.session_id}`);
     } catch (cause) {
       if (!(cause instanceof ApiError && cause.kind === "aborted")) setEvalError(describeError(cause));
     } finally {
@@ -186,7 +191,10 @@ export function LandmarkUpload() {
           {evalError ? <p role="alert" className="text-sm text-danger">{evalError}</p> : null}
         </Card>
 
-        {evaluation ? <EvaluationResults result={evaluation} /> : null}
+      {evaluation ? <>
+        <EvaluationResults result={evaluation} />
+        {evaluation.session_id !== null ? <p className="text-sm text-ink-muted">Your analysis was saved to Progress. <button type="button" className="font-semibold text-maroon underline" onClick={() => router.push(`/results/${evaluation.session_id}`)}>View results and feedback</button></p> : null}
+      </> : null}
       </> : null}
     </div>
   );

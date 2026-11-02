@@ -129,12 +129,76 @@ class GroqTextGenerator(TextGenerator):
         return text
 
 
+class GroqFeedbackTextGenerator(GroqTextGenerator):
+    """Groq JSON generator for evidence-cited post-practice feedback."""
+
+    def generate(self, *, system_instruction: str, prompt: str) -> str:
+        schema = {
+            "name": "practice_feedback",
+            "strict": True,
+            "schema": {
+                "type": "object",
+                "properties": {
+                    "overall_summary": {"type": "string"},
+                    "observations": {"type": "array", "items": {
+                        "type": "object", "properties": {
+                            "text": {"type": "string"},
+                            "evidence_ids": {"type": "array", "items": {"type": "string"}},
+                        }, "required": ["text", "evidence_ids"], "additionalProperties": False,
+                    }},
+                    "suggestions": {"type": "array", "items": {
+                        "type": "object", "properties": {
+                            "text": {"type": "string"},
+                            "evidence_ids": {"type": "array", "items": {"type": "string"}},
+                        }, "required": ["text", "evidence_ids"], "additionalProperties": False,
+                    }},
+                },
+                "required": ["overall_summary", "observations", "suggestions"],
+                "additionalProperties": False,
+            },
+        }
+        try:
+            response = self._client.chat.completions.create(
+                model=self._model,
+                messages=[
+                    {"role": "system", "content": system_instruction},
+                    {"role": "user", "content": prompt},
+                ],
+                response_format={"type": "json_schema", "json_schema": schema},
+                temperature=0,
+                max_completion_tokens=2048,
+            )
+        except Exception as exc:  # noqa: BLE001 - retain only a safe provider category
+            error = _safe_error(exc)
+            logger.info("Groq feedback generation failed: model=%s error_type=%s", self._model, type(error).__name__)
+            raise error from None
+        try:
+            text = response.choices[0].message.content
+        except (AttributeError, IndexError, TypeError):
+            text = None
+        if not isinstance(text, str) or not text.strip():
+            raise GroqRequestError("Groq returned empty practice feedback.")
+        return text
+
+
 def build_groq_text_generator(settings: "Settings") -> GroqTextGenerator:
     if not settings.groq_configured:
         raise GroqNotConfiguredError("GROQ_API_KEY is not set.")
     if not settings.groq_model:
         raise GroqNotConfiguredError("GROQ_MODEL is not set.")
     return GroqTextGenerator(
+        api_key=settings.groq_api_key.get_secret_value(),
+        model=settings.groq_model,
+        timeout_seconds=settings.groq_timeout_seconds,
+    )
+
+
+def build_groq_feedback_generator(settings: "Settings") -> GroqFeedbackTextGenerator:
+    if not settings.groq_configured:
+        raise GroqNotConfiguredError("GROQ_API_KEY is not set.")
+    if not settings.groq_model:
+        raise GroqNotConfiguredError("GROQ_MODEL is not set.")
+    return GroqFeedbackTextGenerator(
         api_key=settings.groq_api_key.get_secret_value(),
         model=settings.groq_model,
         timeout_seconds=settings.groq_timeout_seconds,
