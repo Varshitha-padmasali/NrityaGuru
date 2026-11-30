@@ -6,6 +6,7 @@ export const endpoints = {
   mudraImage: (id: number | string) => `/api/mudras/${encodeURIComponent(String(id))}/image`,
   retrieve: () => "/api/knowledge/retrieve",
   sequence: () => "/api/knowledge/sequence",
+  transcribeLyrics: () => "/api/knowledge/transcribe",
   videoLandmarks: () => "/api/vision/landmarks",
   landmarkReferences: () => "/api/vision/references",
   evaluateLandmarks: () => "/api/vision/evaluate",

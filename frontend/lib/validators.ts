@@ -8,7 +8,7 @@
  * validation library is needed.
  */
 import type { HealthResponse } from "@/types/api";
-import type { MudraDetail, MudraSummary, RetrieveResponse, ExplainResponse, SequenceResponse } from "@/types/knowledge";
+import type { MudraDetail, MudraSummary, RetrieveResponse, ExplainResponse, SequenceResponse, AudioTranscriptionResponse } from "@/types/knowledge";
 import type { PracticeReference, PracticeSession } from "@/types/practice";
 import type { EvaluateResponse, EvaluationResult, Feedback, SessionResults } from "@/types/evaluation";
 import type { ProgressResponse } from "@/types/progress";
@@ -57,6 +57,9 @@ export const isSequenceResponse: Validator<SequenceResponse> = (v): v is Sequenc
   Array.isArray(v.ordered_sequence) && v.ordered_sequence.every((s) => isObj(s) && isNum(s.position) && isStr(s.mudra_id) && isStr(s.mudra_name) && isStr(s.phrase) && isStr(s.selection_reason) && ["teacher_verified", "source_supported", "knowledge_base_unverified", "ai_inferred"].includes(String(s.selection_type)) && isNum(s.confidence) && Array.isArray(s.source_citations) && s.source_citations.every((c) => isObj(c) && isStr(c.title))) &&
   Array.isArray(v.unmapped_concepts) && v.unmapped_concepts.every((c) => isObj(c) && isStr(c.concept) && isStr(c.reason)) &&
   Array.isArray(v.interpretation_caveats) && v.interpretation_caveats.every(isStr) && typeof v.gemini_used === "boolean" && isStr(v.disclaimer);
+
+export const isAudioTranscriptionResponse: Validator<AudioTranscriptionResponse> = (v): v is AudioTranscriptionResponse =>
+  isObj(v) && isStr(v.transcript) && v.transcript.trim().length > 0 && isStr(v.english_translation) && v.english_translation.trim().length > 0 && isStr(v.source_language) && isStr(v.mime_type) && isStr(v.note);
 
 export const isPracticeReference: Validator<PracticeReference> = (v): v is PracticeReference =>
   isObj(v) && isNum(v.id) && isStr(v.name) && (v.reference_type === "mudra" || v.reference_type === "sequence") && Array.isArray(v.mudra_ids);

@@ -133,3 +133,12 @@ export interface SequenceResponse {
   catalogue_mode: "all" | "eight_mudra";
   disclaimer: string;
 }
+
+/** POST /api/knowledge/transcribe */
+export interface AudioTranscriptionResponse {
+  transcript: string;
+  english_translation: string;
+  source_language: string;
+  mime_type: string;
+  note: string;
+}

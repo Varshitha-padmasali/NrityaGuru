@@ -13,6 +13,7 @@ from app.services.feedback_workflow import FeedbackWorkflow
 from app.services.tutor_service import TutorService, build_tutor_service
 from app.services.multilingual_sequence import build_multilingual_sequence_generator
 from app.services.local_translation import build_local_translator
+from app.services.local_audio_transcription import AudioTranscriber
 
 
 def check_unverified_allowed(include_unverified: bool, settings: Settings) -> None:
@@ -53,6 +54,17 @@ def _cached_sequence_generator():
 def get_sequence_generator():
     """One optional shared Groq client for unmatched multilingual sequence concepts."""
     return _cached_sequence_generator()
+
+
+@lru_cache
+def _cached_audio_transcriber():
+    settings = get_settings()
+    return AudioTranscriber(model_id=settings.whisper_model_id, cache_dir=settings.whisper_cache_dir)
+
+
+def get_audio_transcriber():
+    """Local speech-to-text service; audio is submitted in-memory."""
+    return _cached_audio_transcriber()
 
 
 @lru_cache

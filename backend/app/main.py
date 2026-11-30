@@ -30,9 +30,13 @@ class PracticeUploadSizeLimit:
         if scope.get("type") != "http" or scope.get("method") != "POST" or not (
             (path.startswith("/api/practice/sessions/") and path.endswith("/video"))
             or path == "/api/vision/landmarks"
+            or path == "/api/knowledge/transcribe"
         ):
             await self.app(scope, receive, send)
             return
+
+        upload_kind = "Audio" if path == "/api/knowledge/transcribe" else "Video"
+        size_limit_mb = 14 if upload_kind == "Audio" else self.upload_limit_mb
 
         headers = dict(scope.get("headers", []))
         raw_length = headers.get(b"content-length")
@@ -41,7 +45,7 @@ class PracticeUploadSizeLimit:
                 if int(raw_length) > self.max_request_bytes:
                     await JSONResponse(
                         status_code=413,
-                        content={"detail": {"code": "upload_size_limit", "message": f"Video uploads are limited to {self.upload_limit_mb} MB."}},
+                        content={"detail": {"code": "upload_size_limit", "message": f"{upload_kind} uploads are limited to {size_limit_mb} MB."}},
                     )(scope, receive, send)
                     return
             except ValueError:
@@ -52,7 +56,7 @@ class PracticeUploadSizeLimit:
             await JSONResponse(
                 status_code=429,
                 headers={"Retry-After": "5"},
-                content={"detail": {"code": "upload_capacity", "message": "Another practice video is being processed. Retry shortly."}},
+                content={"detail": {"code": "upload_capacity", "message": f"Another {upload_kind.lower()} upload is being processed. Retry shortly."}},
             )(scope, receive, send)
             return
         await self._active_uploads.acquire()
@@ -73,7 +77,7 @@ class PracticeUploadSizeLimit:
         except OverflowError:
             await JSONResponse(
                 status_code=413,
-                content={"detail": {"code": "upload_size_limit", "message": f"Video uploads are limited to {self.upload_limit_mb} MB."}},
+                content={"detail": {"code": "upload_size_limit", "message": f"{upload_kind} uploads are limited to {size_limit_mb} MB."}},
             )(scope, receive, send)
         finally:
             self._active_uploads.release()

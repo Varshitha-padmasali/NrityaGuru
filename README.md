@@ -17,6 +17,8 @@ See `backend/docs/project_audit.md` for verified status and remaining external d
 For MacBook Air M1 startup, dataset preparation, evaluator setup, and reviewer-managed reference
 intake, follow [the M1 runbook](backend/docs/mac_m1_runbook.md).
 
+Song transcription on the Learn page uses local Whisper Small inference in the backend to return both original-language lyrics and an English translation (no Gemini key and no external audio upload). The English translation is editable and is used to build the mudra sequence. The backend image includes FFmpeg; the model weights download from Hugging Face on first transcription and persist in the `whispercache` Docker volume. Allow network access and about 1 GB of free disk space for the initial model download. Uploaded audio is processed in memory and not saved by the application.
+
 With Docker Desktop running, start PostgreSQL and the backend without disturbing the frozen
 frontend using `docker compose up -d --build db backend`. The current frontend container is already
 running from its existing image. A fresh frontend image rebuild is blocked because the restored

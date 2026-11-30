@@ -1,13 +1,13 @@
 /** Knowledge-base and AI requests; provider credentials and calls stay on the backend. */
 import { apiRequest, uploadWithProgress } from "@/lib/api-client";
 import { endpoints } from "@/lib/api-endpoints";
-import { isExplainResponse, isHealth, isMudraDetail, isMudraList, isRetrieveResponse, isSequenceResponse } from "@/lib/validators";
+import { isAudioTranscriptionResponse, isExplainResponse, isHealth, isMudraDetail, isMudraList, isRetrieveResponse, isSequenceResponse } from "@/lib/validators";
 import { config } from "@/lib/config";
 import type { HealthResponse } from "@/types/api";
-import type { ExplainResponse, MudraDetail, MudraSummary, RetrieveResponse, SequenceResponse } from "@/types/knowledge";
+import type { AudioTranscriptionResponse, ExplainResponse, MudraDetail, MudraSummary, RetrieveResponse, SequenceResponse } from "@/types/knowledge";
 
 export const MIN_QUERY_LENGTH = 3;
-export const MAX_QUERY_LENGTH = 500;
+export const MAX_QUERY_LENGTH = 1000;
 
 /** Returns an error message, or null if the text is acceptable. */
 export function validateLearningQuery(text: string): string | null {
@@ -33,6 +33,19 @@ export function generateMudraSequence(text: string, signal?: AbortSignal): Promi
     validate: isSequenceResponse,
     timeoutMs: config.longRequestTimeoutMs,
     signal,
+  });
+}
+
+export function transcribeSong(file: File, signal?: AbortSignal, onProgress?: (progress: number) => void, language = "auto"): Promise<AudioTranscriptionResponse> {
+  const form = new FormData();
+  form.append("audio", file);
+  form.append("language", language);
+  return uploadWithProgress(endpoints.transcribeLyrics(), form, {
+    validate: isAudioTranscriptionResponse,
+    // First use may download the local Whisper weights; CPU transcription also takes longer than a JSON request.
+    timeoutMs: Math.max(config.longRequestTimeoutMs, 1_200_000),
+    signal,
+    onProgress,
   });
 }
 

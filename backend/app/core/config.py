@@ -44,6 +44,8 @@ class Settings(BaseSettings):
     m2m100_model_path: str | None = None
     # Optional local cache root for facebook/nllb-200-distilled-600M.
     nllb_model_path: str | None = None
+    whisper_model_id: str = "openai/whisper-small"
+    whisper_cache_dir: str = "/models/whisper-cache/hub"
     database_url: SecretStr | None = None
 
     # Requests per minute per client IP for the tutor endpoint (it calls a paid API).

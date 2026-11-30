@@ -25,6 +25,14 @@ class MultilingualSequenceRequest(BaseModel):
     include_unverified: bool = False
 
 
+class AudioTranscriptionResponse(BaseModel):
+    transcript: str = Field(min_length=1, max_length=MAX_INPUT_CHARS)
+    english_translation: str = Field(min_length=1, max_length=MAX_INPUT_CHARS)
+    source_language: str
+    mime_type: str
+    note: str = "Original-language lyrics and an English translation were generated locally. Review both; sung words may be uncertain."
+
+
 class SelectionType(str, Enum):
     TEACHER_VERIFIED = "teacher_verified"
     SOURCE_SUPPORTED = "source_supported"

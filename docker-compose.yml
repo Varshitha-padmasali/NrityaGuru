@@ -31,13 +31,20 @@ services:
       NRITYAGURU_MLP_BUNDLE: /artifacts/mudra_mlp.joblib
       EVALUATION_RUNTIME_VERIFIED: ${EVALUATION_RUNTIME_VERIFIED:-false}
       NLLB_MODEL_PATH: /models/huggingface/hub/models--facebook--nllb-200-distilled-600M
+      WHISPER_MODEL_ID: openai/whisper-small
+      WHISPER_CACHE_DIR: /models/whisper-cache/hub
+      HF_HOME: /models/whisper-cache
     volumes:
       - ${NRITYAGURU_ARTIFACT_DIR:-./artifacts}:/artifacts:ro
       - ${HUGGINGFACE_HUB_CACHE:-${HOME}/.cache/huggingface/hub}:/models/huggingface/hub:ro
+      - whispercache:/models/whisper-cache
       # Keep the development API on the same source as the frontend instead of
       # silently serving an older baked-in landmark response contract.
       - ./backend/app/api/landmarks.py:/app/backend/app/api/landmarks.py:ro
       - ./backend/app/api/practice.py:/app/backend/app/api/practice.py:ro
+      - ./backend/app/api/sequences.py:/app/backend/app/api/sequences.py:ro
+      - ./backend/app/schemas/multilingual_sequence.py:/app/backend/app/schemas/multilingual_sequence.py:ro
+      - ./backend/app/services/local_audio_transcription.py:/app/backend/app/services/local_audio_transcription.py:ro
       - ./backend/app/schemas/landmarks.py:/app/backend/app/schemas/landmarks.py:ro
       - ./backend/app/services/feedback_service.py:/app/backend/app/services/feedback_service.py:ro
       - ./backend/app/services/groq_client.py:/app/backend/app/services/groq_client.py:ro
@@ -80,3 +87,4 @@ services:
 
 volumes:
   pgdata:
+  whispercache:
