@@ -8,11 +8,10 @@
  * validation library is needed.
  */
 import type { HealthResponse } from "@/types/api";
-import type { MudraDetail, MudraSummary, RetrieveResponse, ExplainResponse, SequenceResponse, AudioTranscriptionResponse } from "@/types/knowledge";
+import type { BackendRetrievalResponse, CatalogueMudra, MudraDetail, MudraSummary, RetrieveResponse, ExplainResponse } from "@/types/knowledge";
 import type { PracticeReference, PracticeSession } from "@/types/practice";
 import type { EvaluateResponse, EvaluationResult, Feedback, SessionResults } from "@/types/evaluation";
 import type { ProgressResponse } from "@/types/progress";
-import type { LandmarkEvaluationResponse, ReferenceSequenceChoice, VideoLandmarksResponse } from "@/types/landmarks";
 
 export type Validator<T> = (value: unknown) => value is T;
 
@@ -25,9 +24,19 @@ const isArrOf = <T>(guard: (v: unknown) => boolean) => (v: unknown): v is T[] =>
 export const isHealth: Validator<HealthResponse> = (v): v is HealthResponse => isObj(v) && isStr(v.status);
 
 export const isMudraSummary: Validator<MudraSummary> = (v): v is MudraSummary =>
-  isObj(v) && isNum(v.id) && (v.canonical_id === undefined || isStr(v.canonical_id)) && isStr(v.name) && isNullable(isStr)(v.meaning ?? null) && isNullable(isStr)(v.image_url ?? null);
+  isObj(v) && (isNum(v.id) || isStr(v.id)) && isStr(v.name) && isNullable(isStr)(v.meaning ?? null) && isNullable(isStr)(v.image_url ?? null);
 
 export const isMudraList: Validator<MudraSummary[]> = (v): v is MudraSummary[] => isArrOf<MudraSummary>(isMudraSummary)(v);
+
+export const isCatalogueMudra: Validator<CatalogueMudra> = (v): v is CatalogueMudra =>
+  isObj(v) && isStr(v.id) && isStr(v.name) && Array.isArray(v.alternate_names) &&
+  isStr(v.category) && isNullable(isStr)(v.meaning) && Array.isArray(v.usage) &&
+  isNullable(isStr)(v.reference_image_path) && isNum(v.dataset_image_count) &&
+  typeof v.dataset_images_available === "boolean" && Array.isArray(v.dataset_classes) &&
+  typeof v.recognition_supported === "boolean" && isStr(v.verification_status);
+
+export const isCatalogueMudraList: Validator<CatalogueMudra[]> =
+  (v): v is CatalogueMudra[] => isArrOf<CatalogueMudra>(isCatalogueMudra)(v);
 
 export const isMudraDetail: Validator<MudraDetail> = (v): v is MudraDetail =>
   isMudraSummary(v) &&
@@ -41,34 +50,29 @@ export const isRetrieveResponse: Validator<RetrieveResponse> = (v): v is Retriev
   Array.isArray(v.concepts) &&
   v.concepts.every((c) => isObj(c) && isStr(c.concept) && typeof c.supported === "boolean" && isArrOf(isMudraSummary)(c.matches));
 
+export const isBackendRetrievalResponse: Validator<BackendRetrievalResponse> = (v): v is BackendRetrievalResponse =>
+  isObj(v) && isStr(v.original_text) && Array.isArray(v.concepts) && v.concepts.every((item) =>
+    isObj(item) && isObj(item.concept) && isStr(item.concept.text) && isStr(item.status) &&
+    Array.isArray(item.references) && item.references.every((ref) =>
+      isObj(ref) && isStr(ref.record_type) && isStr(ref.record_id) && isStr(ref.name) &&
+      isStr(ref.category) && isNullable(isStr)(ref.meaning) && isNullable(isStr)(ref.reference_media_path) &&
+      isStr(ref.match_type) && Array.isArray(ref.evidence_notes))
+  );
+
 export const isExplainResponse: Validator<ExplainResponse> = (v): v is ExplainResponse =>
-  isObj(v) && isStr(v.explanation) && Array.isArray(v.used_mudra_ids) && Array.isArray(v.unsupported_concepts);
-
-const isSequenceEvent = (e: unknown): boolean => isObj(e) && isNum(e.order) && isStr(e.phrase) &&
-  isNullable(isStr)(e.translated_phrase) && isStr(e.event_type) && Array.isArray(e.concepts) && e.concepts.every(isStr) &&
-  Array.isArray(e.lookup_terms) && e.lookup_terms.every(isStr) && typeof e.negated === "boolean" && isStr(e.tense) &&
-  Array.isArray(e.relations) && e.relations.every(isStr) && isStr(e.context);
-
-export const isSequenceResponse: Validator<SequenceResponse> = (v): v is SequenceResponse =>
-  isObj(v) &&
-  isStr(v.original_input) && isObj(v.detected_language) && isStr(v.detected_language.code) && isStr(v.detected_language.name) &&
-  Array.isArray(v.sentence_translations) && v.sentence_translations.every((t) => isObj(t) && isNum(t.position) && isStr(t.original_sentence) && isNullable(isStr)(t.english_translation) && typeof t.translated === "boolean") &&
-  Array.isArray(v.events) && v.events.every(isSequenceEvent) &&
-  Array.isArray(v.ordered_sequence) && v.ordered_sequence.every((s) => isObj(s) && isNum(s.position) && isStr(s.mudra_id) && isStr(s.mudra_name) && isStr(s.phrase) && isStr(s.selection_reason) && ["teacher_verified", "source_supported", "knowledge_base_unverified", "ai_inferred"].includes(String(s.selection_type)) && isNum(s.confidence) && Array.isArray(s.source_citations) && s.source_citations.every((c) => isObj(c) && isStr(c.title))) &&
-  Array.isArray(v.unmapped_concepts) && v.unmapped_concepts.every((c) => isObj(c) && isStr(c.concept) && isStr(c.reason)) &&
-  Array.isArray(v.interpretation_caveats) && v.interpretation_caveats.every(isStr) && typeof v.gemini_used === "boolean" && isStr(v.disclaimer);
-
-export const isAudioTranscriptionResponse: Validator<AudioTranscriptionResponse> = (v): v is AudioTranscriptionResponse =>
-  isObj(v) && isStr(v.transcript) && v.transcript.trim().length > 0 && isStr(v.english_translation) && v.english_translation.trim().length > 0 && isStr(v.source_language) && isStr(v.mime_type) && isStr(v.note);
+  isObj(v) && isStr(v.original_text) && isObj(v.tutor) &&
+  (v.tutor.mode === "ai" || v.tutor.mode === "knowledge_only") &&
+  isObj(v.tutor.explanation) && isStr(v.tutor.explanation.summary) &&
+  isObj(v.retrieval) && isStr(v.disclaimer);
 
 export const isPracticeReference: Validator<PracticeReference> = (v): v is PracticeReference =>
-  isObj(v) && isNum(v.id) && isStr(v.name) && (v.reference_type === "mudra" || v.reference_type === "sequence") && Array.isArray(v.mudra_ids);
+  isObj(v) && (isNum(v.id) || isStr(v.id)) && isStr(v.name) && (v.reference_type === "mudra" || v.reference_type === "sequence") && Array.isArray(v.mudra_ids);
 
 export const isPracticeReferenceList: Validator<PracticeReference[]> = (v): v is PracticeReference[] =>
   isArrOf<PracticeReference>(isPracticeReference)(v);
 
 export const isPracticeSession: Validator<PracticeSession> = (v): v is PracticeSession =>
-  isObj(v) && isNum(v.session_id) && isNum(v.reference_id) && isStr(v.status);
+  isObj(v) && (isNum(v.session_id) || isStr(v.session_id)) && (isNum(v.reference_id) || isStr(v.reference_id)) && isStr(v.status);
 
 export const isEvaluationResult: Validator<EvaluationResult> = (v): v is EvaluationResult =>
   isObj(v) &&
@@ -82,7 +86,7 @@ export const isEvaluationResult: Validator<EvaluationResult> = (v): v is Evaluat
 
 export const isEvaluateResponse: Validator<EvaluateResponse> = (v): v is EvaluateResponse =>
   isObj(v) &&
-  isNum(v.session_id) &&
+  (isNum(v.session_id) || isStr(v.session_id)) &&
   (v.status === "evaluated" || v.status === "processing" || v.status === "failed") &&
   (v.result === null || v.result === undefined || isEvaluationResult(v.result));
 
@@ -95,43 +99,4 @@ export const isSessionResults: Validator<SessionResults> = (v): v is SessionResu
   (v.feedback === null || v.feedback === undefined || isFeedback(v.feedback));
 
 export const isProgressResponse: Validator<ProgressResponse> = (v): v is ProgressResponse =>
-  isObj(v) && Array.isArray(v.sessions) && v.sessions.every((s) => isObj(s) && isNum(s.session_id) && isStr(s.reference_name) && isStr(s.created_at));
-
-export const isVideoLandmarksResponse: Validator<VideoLandmarksResponse> = (v): v is VideoLandmarksResponse =>
-  isObj(v) && v.success === true && isNum(v.fps) && isNum(v.duration_seconds) && isNum(v.width) && isNum(v.height) &&
-  isNum(v.decoded_frames) && isNum(v.sampled_frames) && isNum(v.frames_with_hands) && isNum(v.hand_detection_rate) &&
-  Array.isArray(v.frames) && v.frames.every((frame) => isObj(frame) && isNum(frame.frame_index) &&
-    isNum(frame.timestamp_ms) && Array.isArray(frame.hands) && frame.hands.length <= 2 &&
-    frame.hands.every((hand) => isObj(hand) && (hand.side === "Left" || hand.side === "Right") &&
-      isNum(hand.confidence) && Array.isArray(hand.landmarks) && hand.landmarks.length === 21 &&
-      hand.landmarks.every((point) => isObj(point) && isNum(point.index) && isNum(point.x) && isNum(point.y) && isNum(point.z))));
-
-export const isReferenceSequenceChoice: Validator<ReferenceSequenceChoice> = (v): v is ReferenceSequenceChoice =>
-  isObj(v) && isStr(v.id) && isStr(v.mudra_id) && isStr(v.mudra_name) && isNum(v.frame_count);
-
-export const isReferenceSequenceList: Validator<ReferenceSequenceChoice[]> = (v): v is ReferenceSequenceChoice[] =>
-  Array.isArray(v) && v.every(isReferenceSequenceChoice);
-
-export const isLandmarkEvaluationResponse: Validator<LandmarkEvaluationResponse> = (v): v is LandmarkEvaluationResponse =>
-  isObj(v) && v.success === true && ["mlp", "dtw", "both"].includes(String(v.method)) &&
-  (v.session_id === null || isNum(v.session_id)) && (v.reference_id === null || isNum(v.reference_id)) && isObj(v.evaluation) &&
-  isObj(v.evaluation.mlp) &&
-  ["available", "model_unavailable", "no_landmarks", "not_requested"].includes(String(v.evaluation.mlp.status)) &&
-  isNullable(isStr)(v.evaluation.mlp.model_version) && isNullable(isStr)(v.evaluation.mlp.expected_mudra) &&
-  isNullable(isStr)(v.evaluation.mlp.predicted_mudra) && isNullable(isNum)(v.evaluation.mlp.prediction_score) &&
-  isNullable(isStr)(v.evaluation.mlp.predicted_mudra_id) && Array.isArray(v.evaluation.mlp.top_predictions) &&
-  v.evaluation.mlp.top_predictions.every((item) => isObj(item) && isStr(item.mudra_id) && isStr(item.name) && isNum(item.confidence)) &&
-  isNullable(isNum)(v.evaluation.mlp.prediction_vote_share) && isNum(v.evaluation.mlp.valid_frames) &&
-  (v.evaluation.mlp.expected_supported === null || typeof v.evaluation.mlp.expected_supported === "boolean") &&
-  (v.evaluation.mlp.matches_expected === null || typeof v.evaluation.mlp.matches_expected === "boolean") &&
-  isNum(v.evaluation.mlp.confident_frames) && isNum(v.evaluation.mlp.uncertain_frames) && isNum(v.evaluation.mlp.unavailable_frames) &&
-  isStr(v.evaluation.mlp.message) && Array.isArray(v.evaluation.mlp.predictions) &&
-  v.evaluation.mlp.predictions.every((p) => isObj(p) && isNum(p.frame_index) && isNum(p.timestamp_ms) &&
-    (p.side === "Left" || p.side === "Right") && isNullable(isStr)(p.label) && isNullable(isNum)(p.confidence) &&
-    ["success", "low_confidence", "failed"].includes(String(p.status))) &&
-  isObj(v.evaluation.dtw) && ["available", "reference_unavailable", "no_landmarks", "model_unavailable", "not_requested"].includes(String(v.evaluation.dtw.status)) &&
-  isNullable(isNum)(v.evaluation.dtw.distance) && isNullable(isNum)(v.evaluation.dtw.normalized_distance) &&
-  isNullable(isNum)(v.evaluation.dtw.threshold) && (v.evaluation.dtw.within_threshold === null || typeof v.evaluation.dtw.within_threshold === "boolean") &&
-  isNullable(isStr)(v.evaluation.dtw.reference_sequence_id) && isNullable(isStr)(v.evaluation.dtw.compared_mudra) &&
-  isNullable(isNum)(v.evaluation.dtw.reference_frames) && isNullable(isNum)(v.evaluation.dtw.learner_frames) && isNullable(isNum)(v.evaluation.dtw.alignment_path_length) && isStr(v.evaluation.dtw.message) &&
-  true;
+  isObj(v) && v.scope === "shared_development" && Array.isArray(v.sessions) && v.sessions.every((s) => isObj(s) && (isNum(s.session_id) || isStr(s.session_id)) && isStr(s.reference_name) && isStr(s.created_at));

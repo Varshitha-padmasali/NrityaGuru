@@ -35,10 +35,16 @@ def _norm(text: str) -> str:
 
 
 def top_prediction(predictions: list[PredictedLabel]) -> PredictedLabel | None:
-    """Highest-confidence prediction; predictions without confidence rank last."""
+    """The label seen over the longest stretch, so one confident frame cannot outvote the rest of
+    a clip. Ties (and predictions without intervals) go to the higher confidence."""
     if not predictions:
         return None
-    return max(predictions, key=lambda p: (p.confidence is not None, p.confidence or 0.0))
+
+    def rank(p: PredictedLabel) -> tuple[int, bool, float]:
+        span = p.interval.end_frame - p.interval.start_frame if p.interval else 0
+        return span, p.confidence is not None, p.confidence or 0.0
+
+    return max(predictions, key=rank)
 
 
 def compare_labels(expected: list[str], predictions: list[PredictedLabel]) -> LabelMatch:

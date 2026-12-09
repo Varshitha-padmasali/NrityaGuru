@@ -54,6 +54,9 @@ def dataset_record(folder: str) -> tuple[dict, dict] | None:
 
 def catalogue_digest() -> str:
     records, _ = catalogue()
+    # Only fields that define the class labels. Meanings, usages and photos can be edited
+    # without invalidating a trained model.
+    records = [{k: row.get(k) for k in ("id", "name", "alternate_names", "category")} for row in records]
     stable = json.dumps(records, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
     return hashlib.sha256(stable.encode("utf-8")).hexdigest()
 

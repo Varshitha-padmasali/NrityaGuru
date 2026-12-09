@@ -1,13 +1,13 @@
-/** Knowledge-base and AI requests; provider credentials and calls stay on the backend. */
-import { apiRequest, uploadWithProgress } from "@/lib/api-client";
+/** Knowledge base + AI tutor calls. All Gemini access happens on the backend. */
+import { apiRequest } from "@/lib/api-client";
 import { endpoints } from "@/lib/api-endpoints";
-import { isAudioTranscriptionResponse, isExplainResponse, isHealth, isMudraDetail, isMudraList, isRetrieveResponse, isSequenceResponse } from "@/lib/validators";
+import { isBackendRetrievalResponse, isCatalogueMudra, isCatalogueMudraList, isExplainResponse, isHealth } from "@/lib/validators";
 import { config } from "@/lib/config";
 import type { HealthResponse } from "@/types/api";
-import type { AudioTranscriptionResponse, ExplainResponse, MudraDetail, MudraSummary, RetrieveResponse, SequenceResponse } from "@/types/knowledge";
+import type { BackendRetrievalResponse, CatalogueMudra, ExplainResponse, RetrieveResponse } from "@/types/knowledge";
 
 export const MIN_QUERY_LENGTH = 3;
-export const MAX_QUERY_LENGTH = 1000;
+export const MAX_QUERY_LENGTH = 500;
 
 /** Returns an error message, or null if the text is acceptable. */
 export function validateLearningQuery(text: string): string | null {
@@ -23,60 +23,39 @@ export function getHealth(signal?: AbortSignal): Promise<HealthResponse> {
 }
 
 export function retrieveKnowledge(text: string, signal?: AbortSignal): Promise<RetrieveResponse> {
-  return apiRequest(endpoints.retrieve(), { method: "POST", json: { text: text.trim() }, validate: isRetrieveResponse, signal });
+  return apiRequest<BackendRetrievalResponse>(endpoints.retrieve(), {
+    method: "POST", json: { text: text.trim(), include_unverified: true },
+    validate: isBackendRetrievalResponse, signal,
+  }).then((response) => ({
+    query: response.original_text,
+    concepts: response.concepts.map((item) => ({
+      concept: item.concept.text,
+      supported: item.status === "supported",
+      matches: item.references.filter((ref) => ref.record_type === "mudra").map((ref) => ({
+        id: ref.record_id,
+        name: ref.name,
+        hasta_type: ref.category.toLowerCase().includes("asamyuta") ? "asamyuta" : "samyuta",
+        meaning: ref.meaning,
+        image_url: ref.reference_media_path,
+        rationale: ref.evidence_notes.join("; ") || ref.match_type,
+        source: ref.source?.source_name ?? null,
+      })),
+    })),
+  }));
 }
 
-export function generateMudraSequence(text: string, signal?: AbortSignal): Promise<SequenceResponse> {
-  return apiRequest(endpoints.sequence(), {
-    method: "POST",
-    json: { text: text.trim(), mode: "ai_assisted", catalogue_mode: "all" },
-    validate: isSequenceResponse,
-    timeoutMs: config.longRequestTimeoutMs,
-    signal,
-  });
+export function listMudras(signal?: AbortSignal): Promise<CatalogueMudra[]> {
+  return apiRequest(`${endpoints.mudras()}?include_unverified=true&limit=100`, { validate: isCatalogueMudraList, signal });
 }
 
-export function transcribeSong(file: File, signal?: AbortSignal, onProgress?: (progress: number) => void, language = "auto"): Promise<AudioTranscriptionResponse> {
-  const form = new FormData();
-  form.append("audio", file);
-  form.append("language", language);
-  return uploadWithProgress(endpoints.transcribeLyrics(), form, {
-    validate: isAudioTranscriptionResponse,
-    // First use may download the local Whisper weights; CPU transcription also takes longer than a JSON request.
-    timeoutMs: Math.max(config.longRequestTimeoutMs, 1_200_000),
-    signal,
-    onProgress,
-  });
+export function getMudra(id: number | string, signal?: AbortSignal): Promise<CatalogueMudra> {
+  return apiRequest(`${endpoints.mudra(id)}?include_unverified=true`, { validate: isCatalogueMudra, signal });
 }
 
-export function listMudras(signal?: AbortSignal): Promise<MudraSummary[]> {
-  return apiRequest(endpoints.mudras(), { validate: isMudraList, signal });
-}
-
-export function getMudra(id: number | string, signal?: AbortSignal): Promise<MudraDetail> {
-  return apiRequest(endpoints.mudra(id), { validate: isMudraDetail, signal });
-}
-
-export function uploadMudraImage(
-  id: number | string,
-  image: File,
-  reviewerToken: string,
-  signal?: AbortSignal,
-): Promise<{ mudra_id: string; image_url: string }> {
-  const form = new FormData();
-  form.append("image", image);
-  return uploadWithProgress(endpoints.mudraImage(id), form, {
-    headers: { "X-Reference-Review-Token": reviewerToken },
-    signal,
-    validate: (value): value is { mudra_id: string; image_url: string } =>
-      Boolean(value && typeof value === "object" && typeof (value as { mudra_id?: unknown }).mudra_id === "string" && typeof (value as { image_url?: unknown }).image_url === "string"),
-  });
-}
-
-export function explainConcepts(text: string, mudraIds: number[], signal?: AbortSignal): Promise<ExplainResponse> {
+export function explainConcepts(text: string, signal?: AbortSignal): Promise<ExplainResponse> {
   return apiRequest(endpoints.explain(), {
     method: "POST",
-    json: { text: text.trim(), mudra_ids: mudraIds },
+    json: { text: text.trim(), include_unverified: true },
     validate: isExplainResponse,
     timeoutMs: config.longRequestTimeoutMs, // LLM calls can be slow
     signal,

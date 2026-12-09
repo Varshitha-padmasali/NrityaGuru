@@ -11,9 +11,6 @@ from app.repositories.feedback_repository import SqlFeedbackStore
 from app.services.feedback_service import FeedbackService, build_feedback_service
 from app.services.feedback_workflow import FeedbackWorkflow
 from app.services.tutor_service import TutorService, build_tutor_service
-from app.services.multilingual_sequence import build_multilingual_sequence_generator
-from app.services.local_translation import build_local_translator
-from app.services.local_audio_transcription import AudioTranscriber
 
 
 def check_unverified_allowed(include_unverified: bool, settings: Settings) -> None:
@@ -44,41 +41,6 @@ def _cached_tutor_service() -> TutorService:
 def get_tutor_service() -> TutorService:
     """One shared service (and Gemini client) per process. Tests override this dependency."""
     return _cached_tutor_service()
-
-
-@lru_cache
-def _cached_sequence_generator():
-    return build_multilingual_sequence_generator(get_settings())
-
-
-def get_sequence_generator():
-    """One optional shared Groq client for unmatched multilingual sequence concepts."""
-    return _cached_sequence_generator()
-
-
-@lru_cache
-def _cached_audio_transcriber():
-    settings = get_settings()
-    return AudioTranscriber(model_id=settings.whisper_model_id, cache_dir=settings.whisper_cache_dir)
-
-
-def get_audio_transcriber():
-    """Local speech-to-text service; audio is submitted in-memory."""
-    return _cached_audio_transcriber()
-
-
-@lru_cache
-def _cached_local_translator():
-    settings = get_settings()
-    return build_local_translator(
-        nllb_model_path=settings.nllb_model_path,
-        m2m100_model_path=settings.m2m100_model_path,
-    )
-
-
-def get_local_translator():
-    """Shared local model wrapper; model weights are loaded lazily only on translation."""
-    return _cached_local_translator()
 
 
 @lru_cache

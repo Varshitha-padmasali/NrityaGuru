@@ -33,7 +33,7 @@ export const config = {
   maxRecordingSeconds: readNumber(process.env.NEXT_PUBLIC_MAX_RECORDING_SECONDS, 8),
 
   /** Maximum upload size (MB). Must match the backend limit. */
-  maxUploadMb: Math.min(readNumber(process.env.NEXT_PUBLIC_MAX_UPLOAD_MB, 20), 20),
+  maxUploadMb: readNumber(process.env.NEXT_PUBLIC_MAX_UPLOAD_MB, 10),
 
   /** How long to keep polling when evaluation is still processing (ms). */
   evaluationPollTimeoutMs: readNumber(process.env.NEXT_PUBLIC_EVALUATION_POLL_TIMEOUT_MS, 90_000),

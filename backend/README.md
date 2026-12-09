@@ -11,19 +11,16 @@ this checkout, so evaluation returns an explicit unavailable response.
 
 **Honest status:** the knowledge seed contains 52 source-cited names/categories, not 52 fully
 verified gesture descriptions. The local Kaggle archive scan found 50 folders and 28,431 readable
-images mapping to 48 canonical IDs; a compatible recognition model is not currently loaded. Compose
-loads the server-only key from `backend/.env` and reports it configured, but no live Gemini request
-has been made in this implementation pass. Offline tests use fake generators. Practice reference
-discovery currently returns an empty list because there is no validated reference sequence or
-trained classifier. Progress reads persisted session/result/feedback rows; authentication is not
-present.
+images mapping to 48 canonical IDs; a compatible recognition model is not currently loaded. The
+Gemini code has not been run against the real API. Practice reference discovery currently returns
+an empty list because this checkout has neither a validated reference sequence nor a trained
+classifier. Progress reads persisted session/result/feedback rows; authentication is not present.
 Read
 `docs/implementation_status.md` and `docs/mudra_catalogue.md`.
 
 ## How it fits together
 ```
 Next.js frontend (separate) --HTTP--> FastAPI (this module)
-   lyric  -> local translation when needed -> PostgreSQL concept matches -> one Gemini batch for unresolved concepts
    text   -> concept extraction -> retrieval (PostgreSQL) -> Gemini tutor -> validated answer (+ retrieved records)
    session id -> trusted store -> evidence assessment -> Gemini feedback -> validated feedback (stored, reusable)
 Evaluation module (separate) --writes--> PostgreSQL (practice_sessions, evaluation_results)
@@ -42,7 +39,7 @@ docker compose up -d db                      # 1. local PostgreSQL (change the p
 cd backend
 python3 -m venv .venv && source .venv/bin/activate    # Windows: .venv\Scripts\Activate.ps1
 pip install -r requirements.txt              # 2. dependencies (version ranges; run `pip freeze > requirements.lock.txt` to record exact versions)
-cp -n .env.example .env                      # 3. first-time settings only; preserves an existing key file
+cp .env.example .env                         # 3. settings (Windows: copy .env.example .env). Put your real key only in .env
 alembic upgrade head                         # 4. versioned, data-preserving schema setup/upgrade
 python -m app.db.seed                        # 5. load the validated seed data (safe to repeat)
 python -m scripts.smoke_gemini               # 6. optional: checks your key, model id and SDK with one tiny request
@@ -56,7 +53,7 @@ curl -s -X POST http://127.0.0.1:8000/api/tutor/explain -H "Content-Type: applic
 curl -s -X POST http://127.0.0.1:8000/api/feedback/generate -H "Content-Type: application/json" \
   -d '{"session_id":"mock-session-deviation"}'
 ```
-The seed mudras are `source_cited`, not `verified`. Source-cited records are available with their provenance and verification labels; records with no source remain opt-in through `ALLOW_UNVERIFIED_RECORDS`.
+The seed mudras are `source_cited`, not `verified`, so they are hidden unless `ALLOW_UNVERIFIED_RECORDS=true` (set in `.env.example` for development).
 
 ## Configuration (`.env`, loaded by `app/core/config.py`)
 | Variable | Default | Meaning |
@@ -65,20 +62,17 @@ The seed mudras are `source_cited`, not `verified`. Source-cited records are ava
 | LOG_LEVEL | INFO | DEBUG / INFO / WARNING / ERROR |
 | GEMINI_API_KEY | unset | secret; backend only, never sent to the browser |
 | GEMINI_MODEL | gemini-3.8-flash | model id (recommended for new projects by Google's Oct 2026 release notes; check https://ai.google.dev/gemini-api/docs/deprecations) |
-| GEMINI_TIMEOUT_SECONDS | 15 | per provider request, 0 < value <= 120 |
-| GEMINI_MAX_RETRIES | 1 | transient retries on the primary model; fallback is attempted once |
-| GEMINI_RETRY_BASE_SECONDS | 0.5 | full-jitter exponential backoff base, 0 < value <= 5 |
+| GEMINI_TIMEOUT_SECONDS | 30 | per request, 0 < value <= 120 |
 | GEMINI_THINKING_LEVEL | unset | optional LOW / MEDIUM / HIGH (MINIMAL is rejected by the model) |
 | TUTOR_RATE_LIMIT_PER_MINUTE | 20 | per client IP, shared by tutor and feedback endpoints |
 | DATABASE_URL | unset | secret; e.g. postgresql+psycopg://user:password@localhost:5432/nrityaguru |
-| ALLOW_UNVERIFIED_RECORDS | false (example file: true) | let callers include records with no supporting source; source-cited records are available by default and labelled |
+| ALLOW_UNVERIFIED_RECORDS | false (example file: true) | development only: let callers see source_cited/unverified records, clearly labelled |
 | USE_MOCK_EVALUATION | false | development only: serve clearly labelled feedback test fixtures |
 | CORS_ALLOW_ORIGINS | http://localhost:3000 | browser origins allowed to call the API, comma separated |
 | REFERENCE_REVIEW_TOKEN | unset | server-only credential required for sequence intake |
 | REFERENCE_REVIEWER_IDENTITY | unset | configured reviewer identity; must match teacher-verified intake metadata |
 | NRITYAGURU_HAND_TASK | unset | path to compatible MediaPipe hand task asset |
 | NRITYAGURU_MLP_BUNDLE | unset | path to locally trained, catalogue-bound MLP bundle |
-| NLLB_MODEL_PATH | unset | local-only facebook/nllb-200-distilled-600M cache path (Compose mounts the host HF cache read-only) |
 For production: `ALLOW_UNVERIFIED_RECORDS=false`, `USE_MOCK_EVALUATION=false`, a strong database password, your real frontend origin.
 
 ## Running the tests
@@ -88,19 +82,13 @@ pytest -q                          # everything except the live test
 python -m scripts.static_checks    # 11 static checks (also run inside pytest)
 pytest -m live                     # optional: one real Gemini call, mock data only
 ```
-Latest repository verification: **574 passed, 1 skipped, 1 deselected** in this environment. Local
-NLLB translation was verified with multi-sentence Telugu and sample Kannada, Tamil, and Hindi
-inputs. Live Gemini predictions were not available because the Google project returned HTTP 429;
-check the project's AI Studio quota and billing. See
-[`integration_report_2026-10-31.md`](docs/integration_report_2026-10-31.md) for the full current
-test results and integration audit.
+Expected summary: **476 passed, 1 deselected** with `google-genai` installed; **469 passed, 1 skipped, 1 deselected** without it
+(the whole SDK test file is skipped as one module). If your numbers differ, see `docs/implementation_status.md`.
 
 ## API
-The API includes health/readiness, knowledge catalogue and retrieval, multilingual lyric-to-mudra
-sequence generation, tutor, feedback, bounded practice-session uploads/results, practice-reference
-discovery, and progress routes. Real video evaluation stays unavailable until a compatible model
-and teacher-reviewed temporal references are installed and the evaluator runtime is verified. See
-`docs/api_reference.md` and `docs/project_audit.md`.
+The API includes health/readiness, knowledge catalogue and retrieval, tutor, feedback, practice
+reference discovery, and progress routes; webcam session/upload/inference routes are not
+implemented. See `docs/api_reference.md` and the audit at `docs/project_audit.md`.
 
 ## Project layout
 ```

@@ -39,12 +39,10 @@ export function parseFastApiDetail(body: unknown): string | null {
   if (!body || typeof body !== "object") return null;
   const detail = (body as { detail?: unknown }).detail;
   if (typeof detail === "string") return detail;
-  if (detail && typeof detail === "object") {
+  if (detail && typeof detail === "object" && !Array.isArray(detail)) {
     const message = (detail as { message?: unknown }).message;
-    if (typeof message === "string") return message;
+    return typeof message === "string" ? message : null;
   }
-  const topLevelMessage = (body as { message?: unknown }).message;
-  if (typeof topLevelMessage === "string") return topLevelMessage;
   if (Array.isArray(detail)) {
     const messages = detail
       .map((d) => {
@@ -57,13 +55,6 @@ export function parseFastApiDetail(body: unknown): string | null {
     return messages.length ? messages.join("; ") : null;
   }
   return null;
-}
-
-function safeTextError(body: unknown): string | null {
-  if (typeof body !== "string") return null;
-  const text = body.trim();
-  if (!text || text.length > 200 || /<[^>]+>|traceback|exception|stack trace/i.test(text)) return null;
-  return text;
 }
 
 async function readBody(response: Response): Promise<unknown> {
@@ -103,7 +94,7 @@ function checkShape<T>(body: unknown, validate: Validator<T> | undefined, path: 
   if (validate && !validate(body)) {
     // Logged for developers; users see a short message via describeError().
     console.error(`[api] Malformed response from ${path}`, body);
-    throw new ApiError("malformed", `Malformed response from ${path}`, undefined, parseFastApiDetail(body));
+    throw new ApiError("malformed", `Malformed response from ${path}`);
   }
   return body as T;
 }
@@ -135,7 +126,7 @@ export async function apiRequest<T>(path: string, options: RequestOptions<T> = {
 
   const body = await readBody(response);
   if (!response.ok) {
-    throw new ApiError(kindForStatus(response.status), `HTTP ${response.status} from ${path}`, response.status, parseFastApiDetail(body) ?? safeTextError(body));
+    throw new ApiError(kindForStatus(response.status), `HTTP ${response.status} from ${path}`, response.status, parseFastApiDetail(body));
   }
   return checkShape(body, options.validate, path);
 }
@@ -146,8 +137,6 @@ export interface UploadOptions<T> {
   /** Called with a number from 0 to 1 as bytes are sent. */
   onProgress?: (fraction: number) => void;
   signal?: AbortSignal;
-  /** Optional privileged endpoint headers, e.g. reviewer authorization. */
-  headers?: Record<string, string>;
 }
 
 /**
@@ -171,7 +160,6 @@ export function uploadWithProgress<T>(path: string, formData: FormData, options:
     xhr.open("POST", `${config.apiBaseUrl}${path}`);
     xhr.timeout = options.timeoutMs ?? config.longRequestTimeoutMs;
     xhr.setRequestHeader("Accept", "application/json");
-    for (const [name, value] of Object.entries(options.headers ?? {})) xhr.setRequestHeader(name, value);
 
     xhr.upload.onprogress = (event) => {
       if (event.lengthComputable) options.onProgress?.(event.loaded / event.total);
@@ -184,17 +172,13 @@ export function uploadWithProgress<T>(path: string, formData: FormData, options:
         body = xhr.responseText;
       }
       if (xhr.status < 200 || xhr.status >= 300) {
-        const detail = parseFastApiDetail(body) ?? safeTextError(body);
-        reject(new ApiError(kindForStatus(xhr.status), `HTTP ${xhr.status} from ${path}`, xhr.status, detail));
+        reject(new ApiError(kindForStatus(xhr.status), `HTTP ${xhr.status} from ${path}`, xhr.status, parseFastApiDetail(body)));
         return;
       }
       try {
         resolve(checkShape(body, options.validate, path));
       } catch (e) {
-        const textError = safeTextError(body);
-        if (e instanceof ApiError && e.kind === "malformed" && textError) {
-          reject(new ApiError("malformed", e.message, xhr.status, textError));
-        } else reject(e);
+        reject(e);
       }
     };
     xhr.onerror = () => reject(new ApiError("network", `Could not reach ${config.apiBaseUrl}`));

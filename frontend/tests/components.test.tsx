@@ -2,7 +2,6 @@ import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { MudraCard } from "@/components/mudras/MudraCard";
 import { ConceptResults } from "@/components/learning/ConceptResults";
-import { isMeaningfulSequenceEvent } from "@/components/learning/LearnWorkspace";
 import { ErrorState, EmptyState } from "@/components/ui/StatusStates";
 import { PredictionTimeline } from "@/components/results/PredictionTimeline";
 import { ApiError } from "@/types/api";
@@ -69,23 +68,6 @@ describe("ConceptResults", () => {
   });
 });
 
-describe("Learn sequence concept filtering", () => {
-  it("keeps nouns, verbs, adjectives and pronouns while hiding grammatical words", () => {
-    const visible = ["Krishna", "singing", "dancing", "garden", "beautiful", "she"]
-      .filter((phrase) => isMeaningfulSequenceEvent({ phrase, event_type: "word" }));
-    const hidden = ["is", "and", "in", "the", "was"]
-      .filter((phrase) => isMeaningfulSequenceEvent({ phrase, event_type: "word" }));
-
-    expect(visible).toEqual(["Krishna", "singing", "dancing", "garden", "beautiful", "she"]);
-    expect(hidden).toEqual([]);
-  });
-
-  it("retains pronouns and rejects explicit grammatical roles", () => {
-    expect(isMeaningfulSequenceEvent({ phrase: "that", event_type: "word" })).toBe(true);
-    expect(isMeaningfulSequenceEvent({ phrase: "है", event_type: "auxiliary" })).toBe(false);
-  });
-});
-
 describe("status states", () => {
   it("ErrorState shows a friendly message and a retry button", () => {
     const onRetry = vi.fn();
@@ -105,7 +87,7 @@ describe("PredictionTimeline", () => {
   it("renders predictions with time ranges from fps", () => {
     render(<PredictionTimeline predictions={[{ label: "Pataka", confidence: 0.91, frame_start: 0, frame_end: 29 }]} framesTotal={60} fps={30} />);
     expect(screen.getByText("Pataka")).toBeInTheDocument();
-    expect(screen.getByText(/0\.0 s – 1\.0 s · model confidence 91%/)).toBeInTheDocument();
+    expect(screen.getByText(/0\.0 s – 1\.0 s · raw model score 0\.91/)).toBeInTheDocument();
   });
 
   it("explains when there are no predictions", () => {

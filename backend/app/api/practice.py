@@ -1,8 +1,14 @@
-"""Practice references, persisted evaluations, feedback and progress history."""
+"""Practice reference discovery and persisted progress history.
+
+The current checkout has no validated reference sequences or compatible trained
+classifier. Therefore it deliberately publishes no practice targets until both
+are installed; dataset image presence alone is not sufficient for evaluation.
+"""
 import math
 import hmac
 import secrets
 import tempfile
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -13,7 +19,7 @@ from sqlalchemy.orm import Session
 
 from app.core.config import Settings, get_settings
 from app.core.reviewer_auth import reviewer_token_matches
-from app.api.deps import enforce_tutor_rate_limit, get_feedback_workflow, require_development_session_access
+from app.api.deps import require_development_session_access
 from app.db.database import get_db
 from app.db.models import EvaluationRecord, FeedbackRecord, Movement, Mudra, PracticeSession, ReferenceSequence
 from app.repositories import session_repository
@@ -26,20 +32,17 @@ from app.schemas.practice import (
     ProgressResponse,
 )
 from app.schemas.references import ReferenceSequenceIn, ReferenceSequenceOut
-from app.services.frontend_contract import external_id, external_session_id, resolve_reference_id, resolve_session_id
-from app.services.practice_evaluator import PracticeEvaluationUnavailable, evaluate_video
-from app.services.feedback_workflow import FeedbackWorkflow
-from app.services.knowledge_retrieval import media_url_path
+from app.services.feedback_text import feedback_text
+from app.services.practice_evaluator import PracticeEvaluationUnavailable, evaluate_video, loaded_model_info
 
 router = APIRouter(prefix="/api", tags=["practice"])
 SAMPLE_FPS = 5
-
-
-def _prediction_duration(item: dict[str, Any]) -> int:
-    start, end = item.get("frame_start"), item.get("frame_end")
-    if isinstance(start, int) and not isinstance(start, bool) and isinstance(end, int) and not isinstance(end, bool):
-        return max(0, end - start)
-    return 0
+RECORDING_SECONDS = 8
+# Problems with the learner's clip (not with the server): reason -> advice.
+CLIP_PROBLEMS = {
+    "no_reliable_hand_landmarks": "No hand could be detected in your recording. Keep your whole hand in view, well lit, against a plain background.",
+    "no_frames_analyzed": "No frames could be analysed. Record a slightly longer clip.",
+}
 
 
 @router.get("/practice/references", response_model=list[PracticeReferenceOut])
@@ -48,66 +51,47 @@ def list_practice_references(
     settings: Settings = Depends(get_settings),
 ) -> list[PracticeReferenceOut]:
     """Publish only references compatible with explicitly verified local artifacts."""
-    if not settings.evaluation_runtime_verified or not settings.nrityaguru_hand_task or not settings.nrityaguru_mlp_bundle:
-        return []
-    task_path = Path(settings.nrityaguru_hand_task)
-    model_path = Path(settings.nrityaguru_mlp_bundle)
-    if not task_path.is_file() or not model_path.is_file():
-        return []
-    try:
-        from app.services.practice_evaluator import _load_bundle_cached
-        bundle = _load_bundle_cached(str(model_path.resolve()), model_path.stat().st_mtime_ns)
-        supported_classes = set(bundle["metadata"]["classes"])
-        version = bundle["metadata"]["model_version"]
-    except Exception:
+    supported_classes, version = loaded_model_info(settings)
+    if not supported_classes:
         return []
 
-    references = list(db.scalars(
-        select(ReferenceSequence)
-        .where(
+    # Single mudras need only the classifier. A teacher-verified sequence, when one exists,
+    # additionally enables the DTW comparison (see practice_evaluator).
+    with_sequence = set(db.scalars(
+        select(ReferenceSequence.mudra_id).where(
             ReferenceSequence.review_status == "teacher_verified",
             ReferenceSequence.feature_schema == "hand-v1",
             ReferenceSequence.evaluator_version == version,
             ReferenceSequence.feature_dimensions == 78,
-            ReferenceSequence.mudra_id.is_not(None),
         )
-        .order_by(ReferenceSequence.created_at, ReferenceSequence.id)
     ))
-    output = []
-    seen = set()
-    for reference in references:
-        mudra = db.get(Mudra, reference.mudra_id)
-        if mudra is None or mudra.name not in supported_classes or mudra.id in seen:
-            continue
-        seen.add(mudra.id)
-        output.append(PracticeReferenceOut(
-            id=external_id("mudra", mudra.id),
-            canonical_id=mudra.id,
+    return [
+        PracticeReferenceOut(
+            id=mudra.id,
             name=mudra.name,
             reference_type="mudra",
-            description=mudra.practice_instructions,
-            mudra_ids=[external_id("mudra", mudra.id)],
-            image_url=media_url_path(mudra.reference_image_path),
-            max_duration_seconds=settings.max_video_duration_seconds,
-        ))
-    return output
+            description=mudra.practice_instructions or (
+                None if mudra.id in with_sequence
+                else "Recognition only: checks which hand shape the model sees. No teacher sequence to compare against yet."
+            ),
+            mudra_ids=[mudra.id],
+            image_url=mudra.reference_image_path,
+            max_duration_seconds=min(RECORDING_SECONDS, settings.max_video_duration_seconds),
+        )
+        for mudra in db.scalars(select(Mudra).order_by(Mudra.name))
+        if mudra.name in supported_classes
+    ]
 
 
 @router.post("/practice/sessions", response_model=PracticeSessionOut, status_code=201, dependencies=[Depends(require_development_session_access)])
 def create_practice_session(
     body: CreatePracticeSessionIn, db: Session = Depends(get_db)
 ) -> PracticeSessionOut:
-    resolved = resolve_reference_id(db, body.reference_id)
-    if resolved is None:
-        raise HTTPException(status_code=404, detail={"code": "reference_not_found", "message": "The requested practice target does not exist."})
-    kind, canonical_id = resolved
-    mudra = db.get(Mudra, canonical_id) if kind == "mudra" else None
-    movement = db.get(Movement, canonical_id) if kind == "movement" else None
+    mudra = db.get(Mudra, body.reference_id)
+    movement = db.get(Movement, body.reference_id)
     if (mudra is None) == (movement is None):
         raise HTTPException(status_code=404, detail={"code": "reference_not_found", "message": "The requested practice target does not exist."})
-    session_id = str(secrets.randbelow((1 << 48) - 1) + 1)
-    while db.get(PracticeSession, session_id) is not None:
-        session_id = str(secrets.randbelow((1 << 48) - 1) + 1)
+    session_id = secrets.token_urlsafe(24)
     session = session_repository.create_session(
         db,
         session_id,
@@ -116,13 +100,13 @@ def create_practice_session(
     )
     return PracticeSessionOut(
         session_id=session.id,
-        reference_id=external_id(kind, canonical_id),
+        reference_id=body.reference_id,
         status="created",
-        created_at=session.created_at,
+        created_at=_utc(session.created_at),
     )
 
 
-def _decode_video(path: Path, settings: Settings) -> tuple[int, float]:
+def _decode_video(path: Path, settings: Settings, *, is_webm: bool = False) -> tuple[int, float]:
     capture = cv2.VideoCapture(str(path))
     try:
         if not capture.isOpened():
@@ -131,7 +115,12 @@ def _decode_video(path: Path, settings: Settings) -> tuple[int, float]:
         declared_frames = float(capture.get(cv2.CAP_PROP_FRAME_COUNT))
         width = int(capture.get(cv2.CAP_PROP_FRAME_WIDTH))
         height = int(capture.get(cv2.CAP_PROP_FRAME_HEIGHT))
-        if not math.isfinite(fps) or fps <= 0 or not math.isfinite(declared_frames) or declared_frames <= 0:
+        if is_webm:
+            # Browser MediaRecorder files carry no frame count and a meaningless frame rate,
+            # so both are measured from the decoded frames' timestamps instead.
+            fps = _measure_fps(path, settings)
+            declared_frames = 0.0
+        elif not math.isfinite(fps) or fps <= 0 or not math.isfinite(declared_frames) or declared_frames <= 0:
             raise HTTPException(status_code=422, detail={"code": "invalid_video_metadata", "message": "The video must report a finite, positive frame rate and frame count."})
         if width <= 0 or height <= 0 or width * height > settings.max_video_frame_pixels:
             raise HTTPException(status_code=413, detail={"code": "video_resolution_limit", "message": "Video frames must be at most 1920×1080."})
@@ -157,23 +146,42 @@ def _decode_video(path: Path, settings: Settings) -> tuple[int, float]:
         capture.release()
 
 
+def _measure_fps(path: Path, settings: Settings) -> float:
+    """Average frame rate from timestamps, enforcing the frame and duration limits on the way."""
+    capture = cv2.VideoCapture(str(path))
+    try:
+        count, first, last = 0, 0.0, 0.0
+        while capture.grab():
+            last = float(capture.get(cv2.CAP_PROP_POS_MSEC))
+            first = last if count == 0 else first
+            count += 1
+            if count > settings.max_video_decoded_frames:
+                raise HTTPException(status_code=413, detail={"code": "video_frame_limit", "message": "The video contains too many decoded frames."})
+            if (last - first) / 1000 > settings.max_video_duration_seconds:
+                raise HTTPException(status_code=413, detail={"code": "video_duration_limit", "message": f"Video duration must not exceed {settings.max_video_duration_seconds} seconds."})
+        if count < 2 or not math.isfinite(last - first) or last <= first:
+            raise HTTPException(status_code=422, detail={"code": "invalid_video_metadata", "message": "The recording has no usable frame timestamps."})
+        return (count - 1) * 1000 / (last - first)
+    finally:
+        capture.release()
+
+
 async def upload_practice_video(
     session_id: str,
-    reference_id: int = Form(...),
+    reference_id: str = Form(...),
     video: UploadFile = File(...),
     db: Session = Depends(get_db),
     settings: Settings = Depends(get_settings),
 ) -> PracticeSessionOut:
-    stored_session_id = resolve_session_id(db, session_id)
-    session = db.get(PracticeSession, stored_session_id) if stored_session_id else None
+    session = db.get(PracticeSession, session_id)
     if session is None:
         raise HTTPException(status_code=404, detail={"code": "session_not_found", "message": "Practice session was not found."})
     actual_reference_id = session.mudra_id or session.movement_id
-    actual_reference = resolve_reference_id(db, reference_id)
-    if actual_reference is None or actual_reference[1] != actual_reference_id:
+    if actual_reference_id != reference_id:
         raise HTTPException(status_code=409, detail={"code": "reference_mismatch", "message": "The uploaded clip target does not match this session."})
     allowed_types = {"video/mp4", "video/webm", "video/quicktime"}
-    if video.content_type not in allowed_types:
+    # Browsers append codec parameters, e.g. "video/webm;codecs=vp9".
+    if (video.content_type or "").split(";")[0].strip().lower() not in allowed_types:
         raise HTTPException(status_code=415, detail={"code": "unsupported_video_type", "message": "Upload an MP4, WebM, or QuickTime recording."})
 
     size = 0
@@ -193,7 +201,7 @@ async def upload_practice_video(
             is_webm = first_bytes.startswith(b"\x1aE\xdf\xa3")
             if size == 0 or not (is_mp4 or is_webm):
                 raise HTTPException(status_code=422, detail={"code": "invalid_video_container", "message": "The uploaded file is empty or is not a supported MP4/WebM container."})
-            sampled_frames, fps = _decode_video(path, settings)
+            sampled_frames, fps = _decode_video(path, settings, is_webm=is_webm)
             model_path = Path(settings.nrityaguru_mlp_bundle or "")
             task_path = Path(settings.nrityaguru_hand_task or "")
             if not model_path.is_file() or not task_path.is_file():
@@ -216,6 +224,8 @@ async def upload_practice_video(
                 session.status = "failed"
                 session.failure_reason = str(exc)[:80]
                 db.commit()
+                if str(exc) in CLIP_PROBLEMS:
+                    raise HTTPException(status_code=422, detail={"code": str(exc), "message": CLIP_PROBLEMS[str(exc)]}) from exc
                 raise HTTPException(
                     status_code=503,
                     detail={
@@ -229,9 +239,9 @@ async def upload_practice_video(
 
     return PracticeSessionOut(
         session_id=session.id,
-        reference_id=external_id("mudra" if session.mudra_id else "movement", actual_reference_id),
+        reference_id=actual_reference_id,
         status=session.status,
-        created_at=session.created_at,
+        created_at=_utc(session.created_at),
     )
 
 
@@ -263,8 +273,7 @@ else:
 
 @router.post("/practice/sessions/{session_id}/evaluate", dependencies=[Depends(require_development_session_access)])
 def evaluate_practice_session(session_id: str, db: Session = Depends(get_db)) -> dict:
-    stored_session_id = resolve_session_id(db, session_id)
-    session = db.get(PracticeSession, stored_session_id) if stored_session_id else None
+    session = db.get(PracticeSession, session_id)
     if session is None:
         raise HTTPException(status_code=404, detail={"code": "session_not_found", "message": "Practice session was not found."})
     if session.status == "failed":
@@ -276,14 +285,13 @@ def evaluate_practice_session(session_id: str, db: Session = Depends(get_db)) ->
             result = _frontend_evaluation(EvaluationResult.model_validate(stored.result_json), target, session.mudra_id or session.movement_id)
         except Exception as exc:
             raise HTTPException(status_code=500, detail={"code": "stored_result_invalid", "message": "The stored evaluation result does not match a supported schema."}) from exc
-        return {"session_id": external_session_id(session_id), "status": "evaluated", "result": result, "error": None}
+        return {"session_id": session_id, "status": "evaluated", "result": result, "error": None}
     raise HTTPException(status_code=409, detail={"code": "video_not_processed", "message": "Upload a valid recording before requesting evaluation."})
 
 
 @router.get("/practice/sessions/{session_id}/results", dependencies=[Depends(require_development_session_access)])
 def get_session_results(session_id: str, db: Session = Depends(get_db)) -> dict:
-    stored_session_id = resolve_session_id(db, session_id)
-    session = db.get(PracticeSession, stored_session_id) if stored_session_id else None
+    session = db.get(PracticeSession, session_id)
     if session is None:
         raise HTTPException(status_code=404, detail={"code": "session_not_found", "message": "Practice session was not found."})
     evaluation = db.scalars(
@@ -305,46 +313,18 @@ def get_session_results(session_id: str, db: Session = Depends(get_db)) -> dict:
             raise HTTPException(status_code=500, detail={"code": "stored_result_invalid", "message": "The stored evaluation result does not match a supported schema."}) from exc
     feedback_payload = None
     if feedback is not None and isinstance(feedback.result_json, dict):
-        body = feedback.result_json.get("feedback")
-        summary = body.get("overall_summary") if isinstance(body, dict) else None
-        if isinstance(summary, str):
-            feedback_payload = {"text": summary, "model_name": feedback.model or "evidence_only", "created_at": feedback.created_at}
+        text = feedback_text(feedback.result_json)
+        if text:
+            feedback_payload = {"text": text, "model_name": feedback.model or "evidence_only", "created_at": _utc(feedback.created_at)}
     return {
         "session": {
-            "session_id": external_session_id(session.id),
-            "reference_id": external_id("mudra" if session.mudra_id else "movement", reference_id),
+            "session_id": session.id,
+            "reference_id": reference_id,
             "status": "evaluated" if evaluation is not None else session.status,
-            "created_at": session.created_at,
+            "created_at": _utc(session.created_at),
         },
         "result": result_payload,
         "feedback": feedback_payload,
-    }
-
-
-@router.post(
-    "/practice/sessions/{session_id}/feedback",
-    dependencies=[Depends(require_development_session_access), Depends(enforce_tutor_rate_limit)],
-)
-def request_session_feedback(
-    session_id: str,
-    db: Session = Depends(get_db),
-    workflow: FeedbackWorkflow = Depends(get_feedback_workflow),
-) -> dict:
-    """Frontend contract adapter over the existing evidence-grounded workflow."""
-    stored_session_id = resolve_session_id(db, session_id)
-    if stored_session_id is None:
-        raise HTTPException(status_code=404, detail={"code": "session_not_found", "message": "Practice session was not found."})
-    result = workflow.run(db, stored_session_id)
-    latest = db.scalars(
-        select(FeedbackRecord)
-        .where(FeedbackRecord.session_id == stored_session_id)
-        .order_by(FeedbackRecord.created_at.desc(), FeedbackRecord.id.desc())
-        .limit(1)
-    ).first()
-    return {
-        "text": result.feedback.overall_summary,
-        "model_name": result.model or "evidence_only",
-        "created_at": latest.created_at if latest else None,
     }
 
 
@@ -365,7 +345,7 @@ def _frontend_evaluation(result: EvaluationResult, target: Mudra | Movement | No
             "frame_end": prediction.interval.end_frame,
         })
     return {
-        "reference": {"id": external_id("mudra" if isinstance(target, Mudra) else "movement", reference_id), "name": target.name},
+        "reference": {"id": reference_id, "name": target.name},
         "predictions": predictions,
         "dtw": ({
             "distance": result.dtw.distance,
@@ -373,6 +353,7 @@ def _frontend_evaluation(result: EvaluationResult, target: Mudra | Movement | No
             "path_length": result.dtw.path_length,
         } if result.dtw else None),
         "frames_total": quality.frames_total,
+        "frames_analysed": quality.frames_analysed,
         "frames_with_landmarks": quality.frames_with_landmarks,
         "fps": result.source_fps,
         "deviations": [
@@ -388,7 +369,8 @@ def _frontend_evaluation(result: EvaluationResult, target: Mudra | Movement | No
         ],
         "warnings": result.warnings,
         "model_version": result.mlp_model_version or "unknown",
-        "feature_schema": result.dtw.feature_schema_version if result.dtw else "hand-v1",
+        "feature_schema": result.dtw.feature_schema_version if result.dtw
+        else "two-hand-v1" if (result.mlp_model_version or "").startswith("two-hand") else "hand-v1",
         "created_at": result.created_at,
     }
 
@@ -440,6 +422,17 @@ def list_reviewed_reference_sequences(
     return [ReferenceSequenceOut.model_validate(row, from_attributes=True) for row in rows]
 
 
+def _utc(value: datetime) -> datetime:
+    """SQLite drops the timezone; stored times are UTC and must be sent as such."""
+    return value if value.tzinfo else value.replace(tzinfo=timezone.utc)
+
+
+def _span(interval: Any) -> int:
+    if not isinstance(interval, dict):
+        return 0
+    return interval.get("end_frame", 0) - interval.get("start_frame", 0)
+
+
 def _positive_number(value: Any) -> float | None:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         return None
@@ -488,26 +481,25 @@ def get_progress(
         payload = evaluation.result_json if evaluation and isinstance(evaluation.result_json, dict) else {}
         dtw = payload.get("dtw") if isinstance(payload.get("dtw"), dict) else {}
         predictions = payload.get("predicted_labels")
-        top = max(
-            (item for item in predictions if isinstance(item, dict)),
-            key=_prediction_duration,
-            default={},
-        ) if isinstance(predictions, list) else {}
+        # The label seen over the longest stretch, not merely the first one.
+        candidates = [p for p in predictions if isinstance(p, dict)] if isinstance(predictions, list) else []
+        top = max(candidates, key=lambda p: _span(p.get("interval")), default={})
         feedback_payload = feedback.result_json if feedback and isinstance(feedback.result_json, dict) else {}
         feedback_body = feedback_payload.get("feedback") if isinstance(feedback_payload.get("feedback"), dict) else {}
         summary = feedback_body.get("overall_summary")
 
         entries.append(
             ProgressEntryOut(
-                session_id=external_session_id(session.id),
-                reference_id=external_id("mudra" if session.mudra_id else "movement", reference_id),
+                session_id=session.id,
+                reference_id=reference_id,
                 reference_name=reference.name if reference is not None else reference_id,
                 status="evaluated" if evaluation else (session.status if session.status in {"created", "uploaded", "processing", "failed"} else "created"),
-                created_at=session.created_at,
+                created_at=_utc(session.created_at),
                 dtw_normalized=_positive_number(dtw.get("normalized_distance")),
                 top_label=top.get("label") if isinstance(top.get("label"), str) else None,
                 top_confidence=_confidence(top.get("confidence")),
                 feedback_summary=summary if isinstance(summary, str) else None,
+                target_match_rate=_confidence(payload.get("target_match_rate")),
             )
         )
     return ProgressResponse(scope="shared_development", sessions=entries)

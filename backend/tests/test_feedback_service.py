@@ -4,14 +4,13 @@ import pytest
 
 from app.core.enums import TutorFallbackReason as R
 from app.schemas.evaluation import EvidenceLevel
-from app.services.feedback_service import FeedbackService, build_feedback_service
+from app.services.feedback_service import FeedbackService
 from app.services.gemini_client import (
     GeminiEmptyResponseError,
     GeminiRateLimitError,
     GeminiTimeoutError,
     GeminiUnavailableError,
 )
-from app.services.groq_client import GroqRateLimitError
 from tests.factories import FakeGenerator, make_evidence
 
 
@@ -133,12 +132,6 @@ def test_gemini_failures_return_evidence_only(error, reason):
     assert r.supporting_evidence  # the learner still gets the findings
 
 
-def test_groq_failures_return_grounded_evidence_only_feedback():
-    r = _svc(FakeGenerator(error=GroqRateLimitError("safe error"))).generate(make_evidence("mock-session-deviation"))
-    assert r.mode == "evidence_only"
-    assert r.fallback_reason == R.RATE_LIMITED
-
-
 # ---- Gemini not called ----
 @pytest.mark.parametrize("sid", ["mock-session-poor-landmarks", "mock-session-empty"])
 def test_insufficient_evidence_skips_gemini(sid):
@@ -153,20 +146,6 @@ def test_insufficient_evidence_skips_gemini(sid):
 def test_not_configured_returns_evidence_only():
     r = FeedbackService(None).generate(make_evidence("mock-session-deviation"))
     assert r.mode == "evidence_only" and r.fallback_reason == R.NOT_CONFIGURED and r.model is None
-
-
-def test_feedback_service_prefers_groq_when_configured(monkeypatch):
-    from app.core.config import Settings
-    from app.services import feedback_service
-
-    generator = FakeGenerator(output=_good())
-    monkeypatch.setattr(feedback_service, "build_groq_feedback_generator", lambda _settings: generator)
-    settings = Settings(_env_file=None, groq_api_key="test-key", groq_model="test-groq-model")
-
-    service = build_feedback_service(settings)
-
-    assert service._generator is generator
-    assert service._model == "test-groq-model"
 
 
 # ---- content of the evidence-only answer ----

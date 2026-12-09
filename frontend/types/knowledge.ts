@@ -6,11 +6,44 @@
 export type HastaType = "asamyuta" | "samyuta";
 export type VerificationStatus = "verified" | "unverified" | "needs_review";
 
+export interface CatalogueSource {
+  id: string;
+  source_name: string;
+  source_url: string | null;
+}
+
+export interface DatasetClassMapping {
+  dataset_folder: string;
+  original_label: string;
+  variant_id: string | null;
+  image_count: number;
+  mapping_status: string;
+}
+
+/** GET /api/mudras records as returned by the backend's 52-entry catalogue. */
+export interface CatalogueMudra {
+  id: string;
+  name: string;
+  alternate_names: string[];
+  category: string;
+  meaning: string | null;
+  usage: string[];
+  description: string | null;
+  practice_instructions: string | null;
+  reference_image_path: string | null;
+  dataset_image_count: number;
+  dataset_images_available: boolean;
+  dataset_classes: DatasetClassMapping[];
+  recognition_supported: boolean;
+  source: CatalogueSource | null;
+  verification_status: "verified" | "source_cited" | "unverified";
+  verification_notes: string | null;
+  limitations: string[];
+}
+
 /** GET /api/mudras (list item) and embedded mudra references. */
 export interface MudraSummary {
-  id: number;
-  /** Stable backend catalogue key used for evaluator selection. */
-  canonical_id?: string;
+  id: number | string;
   name: string;
   hasta_type: HastaType | null;
   meaning: string | null;
@@ -52,93 +85,56 @@ export interface RetrieveResponse {
   concepts: ConceptResult[];
 }
 
+export interface BackendRetrievalResponse {
+  original_text: string;
+  concepts: {
+    concept: { text: string };
+    status: string;
+    references: {
+      record_type: string;
+      record_id: string;
+      name: string;
+      category: string;
+      meaning: string | null;
+      description: string | null;
+      reference_media_path: string | null;
+      match_type: string;
+      evidence_notes: string[];
+      verification_status: string;
+      source: { source_name: string } | null;
+    }[];
+  }[];
+}
+
 /** POST /api/tutor/explain */
 export interface ExplainRequest {
   text: string;
-  mudra_ids: number[];
-}
-export interface ExplainResponse {
-  explanation: string;
-  used_mudra_ids: number[];
-  unsupported_concepts: string[];
-  model_name: string;
 }
 
-/** POST /api/knowledge/sequence: ordered semantic interpretation of input text. */
-export interface SequenceTranslation {
-  position: number;
-  original_sentence: string;
-  english_translation: string | null;
-  translated: boolean;
-  note: string | null;
-}
-export interface SequenceCitation {
-  source_id: string;
-  title: string;
-  url: string | null;
-  claim_scope: string;
-}
-export interface SequenceStep {
-  position: number;
-  event_order: number;
+export interface TutorExplainResponse {
   original_text: string;
-  language: string;
-  phrase: string;
-  related_phrases: string[];
-  event_orders: number[];
-  concepts: string[];
-  mudra_id: string;
-  mudra_name: string;
-  alternate_names: string[];
-  hand_position_description: string | null;
-  selection_reason: string;
-  additional_selection_reasons: string[];
-  context: string;
-  source_citations: SequenceCitation[];
-  verification_status: string;
-  image_url: string | null;
-  selection_type: "teacher_verified" | "source_supported" | "knowledge_base_unverified" | "ai_inferred";
-  confidence: number;
-  confidence_meaning: string;
-  uncertainty_notes: string[];
-}
-export interface UnmappedSequenceConcept {
-  event_order: number;
-  phrase: string;
-  concept: string;
-  reason: string;
-}
-export interface SequenceEvent {
-  order: number;
-  phrase: string;
-  translated_phrase: string | null;
-  event_type: string;
-  concepts: string[];
-  lookup_terms: string[];
-  negated: boolean;
-  tense: string;
-  relations: string[];
-  context: string;
-}
-export interface SequenceResponse {
-  original_input: string;
-  detected_language: { code: string; name: string; confidence: number | null; detection_method: string };
-  sentence_translations: SequenceTranslation[];
-  events: SequenceEvent[];
-  ordered_sequence: SequenceStep[];
-  unmapped_concepts: UnmappedSequenceConcept[];
-  interpretation_caveats: string[];
-  gemini_used: boolean;
-  mode: "knowledge_base" | "ai_assisted";
-  catalogue_mode: "all" | "eight_mudra";
+  tutor: {
+    mode: "ai" | "knowledge_only";
+    explanation: {
+      summary: string;
+      concepts: { concept: string; supported: boolean; explanation: string; source_ids: string[] }[];
+      suggestions: string[];
+      alternatives: string[];
+      source_ids: string[];
+      limitations: string[];
+    };
+    model: string | null;
+    fallback_reason: string | null;
+    notice: string | null;
+  };
+  retrieval: unknown;
   disclaimer: string;
 }
 
-/** POST /api/knowledge/transcribe */
-export interface AudioTranscriptionResponse {
-  transcript: string;
-  english_translation: string;
-  source_language: string;
-  mime_type: string;
-  note: string;
+export interface ExplainResponse {
+  /** Compatibility name retained for current UI component imports. */
+  original_text: string;
+  tutor: TutorExplainResponse["tutor"];
+  retrieval: unknown;
+  disclaimer: string;
 }

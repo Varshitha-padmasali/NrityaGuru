@@ -165,3 +165,12 @@ def test_assessment_reports_only_supplied_values():
     a = assess(r, make_reference_info())
     assert a.top_label == "testmudra" and a.top_confidence == 0.9
     assert a.specific_deviations == [] and a.general_deviations == []
+
+
+def test_longest_stretch_outranks_one_confident_frame():
+    from app.schemas.evaluation import FrameInterval, PredictedLabel
+    from app.services.evaluation_assessment import top_prediction
+
+    brief = PredictedLabel(label="Anjali", confidence=1.0, interval=FrameInterval(start_frame=0, end_frame=0))
+    long = PredictedLabel(label="Swastika", confidence=0.68, interval=FrameInterval(start_frame=2, end_frame=26))
+    assert top_prediction([brief, long]).label == "Swastika"

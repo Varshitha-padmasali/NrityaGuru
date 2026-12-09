@@ -11,26 +11,12 @@ python-multipart>=0.0.9,<1.0
 numpy==1.26.4
 opencv-contrib-python==4.11.0.86
 mediapipe==0.10.21
-# Keep MediaPipe's optional JAX dependencies bounded to a compatible CPU wheel
-# set instead of resolving the latest JAX/JAXlib release pair at every build.
-jax<0.5
-jaxlib<0.5
 scipy==1.14.1
 scikit-learn==1.5.2
 joblib==1.4.2
 
 # Gemini (Part 5). Official Google Gen AI SDK. Python 3.11+ recommended.
 google-genai>=2.3,<3.0
-
-# Groq is used only for unmatched-concept mudra selection.
-groq>=0.31,<1.0
-
-# Local-only M2M100 translation; weights are mounted from the existing host cache.
---extra-index-url https://download.pytorch.org/whl/cpu
-torch==2.6.0+cpu; sys_platform == "linux" and platform_machine == "x86_64"
-torch>=2.6,<3.0; sys_platform != "linux" or platform_machine != "x86_64"
-transformers>=4.45,<5.0
-sentencepiece>=0.2,<1.0
 
 # testing
 pytest>=8.0,<9.0

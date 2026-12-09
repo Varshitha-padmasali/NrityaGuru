@@ -97,6 +97,8 @@ class EvaluationResult(BaseModel):
     warnings: list[str] = Field(default_factory=list, max_length=20)
     mlp_model_version: str | None = Field(default=None, max_length=60)
     source_fps: float | None = Field(default=None, gt=0)
+    # Share of frames with a hand that the classifier labelled as an expected label.
+    target_match_rate: float | None = Field(default=None, ge=0, le=1)
     created_at: datetime | None = None
     is_mock: bool = False  # True for test data. Must never be shown as a real evaluation.
 

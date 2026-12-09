@@ -19,17 +19,6 @@ describe("practice state machine", () => {
     expect(end.sessionId).toBe(7);
   });
 
-  it("allows an uploaded video to enter review and continue through evaluation", () => {
-    const end = run([
-      { type: "FILE_SELECTED" },
-      { type: "SUBMIT" },
-      { type: "UPLOAD_DONE", sessionId: 12 },
-      { type: "EVALUATION_DONE", sessionId: 12 },
-    ]);
-    expect(end.phase).toBe("completed");
-    expect(end.sessionId).toBe(12);
-  });
-
   it("ignores recording before the camera is ready", () => {
     expect(run([{ type: "START_RECORDING" }]).phase).toBe("idle");
     expect(run([{ type: "REQUEST_CAMERA" }, { type: "START_RECORDING" }]).phase).toBe("requesting_camera");

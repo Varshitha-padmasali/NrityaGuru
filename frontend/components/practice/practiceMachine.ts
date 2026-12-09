@@ -28,7 +28,7 @@ export interface PracticeState {
   phase: PracticePhase;
   /** Upload progress, 0..1 (only meaningful while uploading). */
   uploadProgress: number;
-  sessionId: number | null;
+  sessionId: number | string | null;
   error: string | null;
   /** Where RETRY returns to from the error phase. */
   recoverTo: PracticePhase;
@@ -36,15 +36,15 @@ export interface PracticeState {
 
 export type PracticeEvent =
   | { type: "REQUEST_CAMERA" }
-  | { type: "FILE_SELECTED" }
   | { type: "CAMERA_READY" }
   | { type: "START_RECORDING" }
   | { type: "RECORDING_DONE" }
   | { type: "RETAKE" }
+  | { type: "FILE_SELECTED" }
   | { type: "SUBMIT" }
   | { type: "UPLOAD_PROGRESS"; progress: number }
-  | { type: "UPLOAD_DONE"; sessionId: number }
-  | { type: "EVALUATION_DONE"; sessionId: number }
+  | { type: "UPLOAD_DONE"; sessionId: number | string }
+  | { type: "EVALUATION_DONE"; sessionId: number | string }
   | { type: "FAIL"; message: string; recoverTo: PracticePhase }
   | { type: "RETRY" }
   | { type: "RESET" };
@@ -63,7 +63,7 @@ const ALLOWED: Record<PracticePhase, PracticeEvent["type"][]> = {
   requesting_camera: ["CAMERA_READY"],
   camera_ready: ["START_RECORDING", "FILE_SELECTED"],
   recording: ["RECORDING_DONE"],
-  recorded: ["RETAKE", "SUBMIT", "FILE_SELECTED"],
+  recorded: ["RETAKE", "SUBMIT"],
   uploading: ["UPLOAD_PROGRESS", "UPLOAD_DONE"],
   processing: ["EVALUATION_DONE"],
   completed: ["RETAKE"],
@@ -82,8 +82,6 @@ export function practiceReducer(state: PracticeState, event: PracticeEvent): Pra
   switch (event.type) {
     case "REQUEST_CAMERA":
       return { ...state, phase: "requesting_camera", error: null };
-    case "FILE_SELECTED":
-      return { ...state, phase: "recorded", uploadProgress: 0, error: null };
     case "CAMERA_READY":
       return { ...state, phase: "camera_ready" };
     case "START_RECORDING":
@@ -92,6 +90,8 @@ export function practiceReducer(state: PracticeState, event: PracticeEvent): Pra
       return { ...state, phase: "recorded" };
     case "RETAKE":
       return { ...state, phase: "camera_ready", uploadProgress: 0, error: null };
+    case "FILE_SELECTED":
+      return { ...state, phase: "recorded", error: null };
     case "SUBMIT":
       return { ...state, phase: "uploading", uploadProgress: 0, error: null };
     case "UPLOAD_PROGRESS":

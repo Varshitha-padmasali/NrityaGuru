@@ -11,7 +11,7 @@
  */
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { useCallback, useEffect, useReducer, useRef, useState, type ChangeEvent } from "react";
+import { useCallback, useEffect, useReducer, useRef } from "react";
 import { useCamera } from "@/hooks/useCamera";
 import { useMediaRecorder } from "@/hooks/useMediaRecorder";
 import { useApiQuery } from "@/hooks/useApiQuery";
@@ -45,22 +45,18 @@ const STEPS: { key: string; label: string; phases: PracticePhase[] }[] = [
 
 export function PracticeFlow() {
   const { movementId } = useParams<{ movementId: string }>();
-  const referenceId = Number(movementId);
+  const referenceId = movementId;
   const router = useRouter();
 
-  const refs = useApiQuery((signal) => listPracticeReferences(signal), [], Number.isInteger(referenceId));
-  const reference = refs.data?.find((r) => r.id === referenceId) ?? null;
+  const refs = useApiQuery((signal) => listPracticeReferences(signal), [], Boolean(referenceId));
+  const reference = refs.data?.find((r) => String(r.id) === referenceId) ?? null;
   const maxSeconds = reference?.max_duration_seconds ?? config.maxRecordingSeconds;
 
   const camera = useCamera();
   const recorder = useMediaRecorder({ maxSeconds, maxBytes: config.maxUploadMb * 1024 * 1024 });
   const [state, dispatch] = useReducer(practiceReducer, initialPracticeState);
-  const [selectedVideo, setSelectedVideo] = useState<File | null>(null);
-  const [selectedVideoUrl, setSelectedVideoUrl] = useState<string | null>(null);
-  const [fileError, setFileError] = useState<string | null>(null);
-  const selectedVideoUrlRef = useRef<string | null>(null);
 
-  const sessionIdRef = useRef<number | null>(null); // reuse one session across upload retries
+  const sessionIdRef = useRef<number | string | null>(null); // reuse one session across upload retries
   const submittingRef = useRef(false); // hard lock against double submit
   const controllerRef = useRef<AbortController | null>(null);
 
@@ -78,17 +74,6 @@ export function PracticeFlow() {
       dispatch({ type: "FAIL", message: recorder.error, recoverTo: camera.stream ? "camera_ready" : "idle" });
     }
   }, [recorder.status, recorder.error, camera.stream]);
-
-  useEffect(() => () => {
-    if (selectedVideoUrlRef.current) URL.revokeObjectURL(selectedVideoUrlRef.current);
-  }, []);
-
-  const updateSelectedVideo = (file: File | null) => {
-    if (selectedVideoUrlRef.current) URL.revokeObjectURL(selectedVideoUrlRef.current);
-    selectedVideoUrlRef.current = file ? URL.createObjectURL(file) : null;
-    setSelectedVideoUrl(selectedVideoUrlRef.current);
-    setSelectedVideo(file);
-  };
 
   // Leaving the page (or Next.js hiding it) cancels uploads and resets the flow.
   // The hooks stop the camera and free the recording themselves.
@@ -115,40 +100,25 @@ export function PracticeFlow() {
     }
   };
 
+  const chooseFile = (file: File) => {
+    if (state.phase !== "idle" && state.phase !== "camera_ready") return;
+    sessionIdRef.current = null;
+    // A rejected file sets the recorder's error; FAIL is ignored in "idle", so it is shown inline.
+    if (recorder.load(file)) dispatch({ type: "FILE_SELECTED" });
+  };
+
   const retake = () => {
+    sessionIdRef.current = null; // a new clip is a new attempt
     recorder.reset();
-    updateSelectedVideo(null);
-    setFileError(null);
     if (camera.stream) dispatch({ type: "RETAKE" });
     else {
       dispatch({ type: "RESET" });
     }
   };
 
-  const selectVideo = (event: ChangeEvent<HTMLInputElement>) => {
-    const file = event.currentTarget.files?.[0];
-    event.currentTarget.value = "";
-    if (!file) return;
-    const allowedTypes = ["video/mp4", "video/webm", "video/quicktime"];
-    if (!allowedTypes.includes(file.type)) {
-      setFileError("Choose an MP4, WebM, or QuickTime video.");
-      return;
-    }
-    if (file.size > config.maxUploadMb * 1024 * 1024) {
-      setFileError(`Choose a video smaller than ${config.maxUploadMb} MB.`);
-      return;
-    }
-    recorder.reset();
-    camera.stop();
-    setFileError(null);
-    updateSelectedVideo(file);
-    dispatch({ type: "FILE_SELECTED" });
-  };
-
   const submit = async () => {
     const recording = recorder.recording;
-    const video = selectedVideo ?? recording?.blob;
-    if (submittingRef.current || state.phase !== "recorded" || !video || !reference) return;
+    if (submittingRef.current || state.phase !== "recorded" || !recording || !reference) return;
     submittingRef.current = true;
     dispatch({ type: "SUBMIT" });
 
@@ -162,21 +132,23 @@ export function PracticeFlow() {
         sessionId = session.session_id;
         sessionIdRef.current = sessionId;
       }
-      await uploadPracticeVideo(sessionId, reference.id, video, (p) => dispatch({ type: "UPLOAD_PROGRESS", progress: p }), controller.signal);
+      if (sessionId === null) throw new Error("Could not initialize session");
+      await uploadPracticeVideo(sessionId, reference.id, recording.blob, (p) => dispatch({ type: "UPLOAD_PROGRESS", progress: p }), controller.signal);
       dispatch({ type: "UPLOAD_DONE", sessionId });
       camera.stop(); // video is uploaded — turn the camera light off
     } catch (err) {
       submittingRef.current = false;
       if (err instanceof ApiError && err.kind === "aborted") return;
-      dispatch({ type: "FAIL", message: `Upload failed. ${describeError(err)}`, recoverTo: "recorded" });
+      const prefix = err instanceof ApiError && err.status === 503 ? "Practice processing is unavailable." : "Upload failed.";
+      dispatch({ type: "FAIL", message: `${prefix} ${describeError(err)}`, recoverTo: "recorded" });
       return;
     }
 
+    if (sessionId === null) return;
     try {
       await evaluateAndWait(sessionId, controller.signal);
       dispatch({ type: "EVALUATION_DONE", sessionId });
       recorder.reset(); // release the recording from memory
-      updateSelectedVideo(null);
       router.push(`/results/${sessionId}`);
     } catch (err) {
       if (err instanceof ApiError && err.kind === "aborted") return;
@@ -194,7 +166,7 @@ export function PracticeFlow() {
   };
 
   const retry = () => {
-    if (state.recoverTo === "recorded" && !recorder.recording && !selectedVideo) {
+    if (state.recoverTo === "recorded" && !recorder.recording) {
       dispatch({ type: "RESET" });
       return;
     }
@@ -206,7 +178,7 @@ export function PracticeFlow() {
   };
 
   // --- Render -----------------------------------------------------------------
-  if (!Number.isInteger(referenceId)) {
+  if (!referenceId) {
     return <EmptyState title="Unknown practice reference" description="This link doesn't point to a valid reference." action={<BackLink />} />;
   }
   if (refs.loading) return <LoadingState label="Loading reference…" className="min-h-80" />;
@@ -244,7 +216,7 @@ export function PracticeFlow() {
 
           <CameraStage
             stream={camera.stream}
-            recordingUrl={selectedVideoUrl ?? recorder.recording?.url ?? null}
+            recordingUrl={recorder.recording?.url ?? null}
             isRecording={phase === "recording"}
             isRequesting={phase === "requesting_camera"}
             elapsedMs={recorder.elapsedMs}
@@ -271,6 +243,26 @@ export function PracticeFlow() {
                 <span className="text-sm text-ink-muted">Recording stops automatically after {maxSeconds} seconds.</span>
               </>
             ) : null}
+            {phase === "idle" || phase === "camera_ready" ? (
+              <label className="cursor-pointer rounded text-sm font-semibold text-maroon underline focus-within:outline-2">
+                or upload a video
+                <input
+                  type="file"
+                  accept="video/mp4,video/webm,video/quicktime"
+                  className="sr-only"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    e.target.value = "";
+                    if (file) chooseFile(file);
+                  }}
+                />
+              </label>
+            ) : null}
+            {phase === "idle" && recorder.error ? (
+              <p role="alert" className="w-full text-sm font-medium text-danger">
+                {recorder.error}
+              </p>
+            ) : null}
             {phase === "recording" ? (
               <Button size="lg" variant="danger" onClick={recorder.stop} icon={<IconStop width={18} height={18} />}>
                 Stop recording
@@ -285,37 +277,16 @@ export function PracticeFlow() {
                   Retake
                 </Button>
                 <span className="text-sm text-ink-muted">
-                  {formatDuration(recorder.recording.durationMs)} · {formatBytes(recorder.recording.sizeBytes)}
+                  {recorder.recording.durationMs ? `${formatDuration(recorder.recording.durationMs)} · ` : ""}
+                  {formatBytes(recorder.recording.sizeBytes)}
                 </span>
               </>
             ) : null}
-            {phase === "recorded" && selectedVideo ? (
-              <>
-                <Button size="lg" onClick={submit} icon={<IconUpload width={18} height={18} />}>
-                  Analyze uploaded video
-                </Button>
-                <span className="text-sm text-ink-muted">{selectedVideo.name} · {formatBytes(selectedVideo.size)}</span>
-              </>
-            ) : null}
-            {phase !== "uploading" && phase !== "processing" && phase !== "completed" ? (
-              <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-line bg-paper px-4 py-2.5 text-sm font-semibold text-maroon transition-colors hover:border-gold">
-                <IconUpload width={18} height={18} />
-                {selectedVideo ? "Choose another video" : "Upload a video"}
-                <input
-                  type="file"
-                  accept="video/mp4,video/webm,video/quicktime"
-                  onChange={selectVideo}
-                  className="sr-only"
-                  aria-label="Upload a practice video"
-                />
-              </label>
-            ) : null}
-            {fileError ? <p role="alert" className="w-full text-sm text-danger">{fileError}</p> : null}
             {phase === "uploading" ? <UploadProgress progress={state.uploadProgress} /> : null}
             {phase === "processing" ? (
               <div className="flex items-center gap-3 rounded-xl bg-gold-soft/60 px-4 py-3 text-maroon" role="status">
                 <Spinner />
-                <span className="font-medium">Analysing your recording against the reference… this can take a little while.</span>
+                <span className="font-medium">Analysing your recording… this can take a little while.</span>
               </div>
             ) : null}
             {phase === "completed" ? (
@@ -385,7 +356,7 @@ function UploadProgress({ progress }: { progress: number }) {
   return (
     <div className="w-full max-w-md">
       <div className="mb-1.5 flex justify-between text-sm font-medium text-maroon">
-        <span>Uploading video…</span>
+        <span>Uploading recording…</span>
         <span>{pct}%</span>
       </div>
       <div className="h-2 overflow-hidden rounded-full bg-ivory-deep" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label="Upload progress">

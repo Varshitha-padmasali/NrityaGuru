@@ -20,7 +20,6 @@ class Settings(BaseSettings):
 
     # SecretStr hides the value in repr()/logs. Use .get_secret_value() to read it.
     gemini_api_key: SecretStr | None = None
-    groq_api_key: SecretStr | None = None
     reference_review_token: SecretStr | None = None
     reference_reviewer_identity: str | None = None
     nrityaguru_hand_task: str | None = None
@@ -29,28 +28,15 @@ class Settings(BaseSettings):
     # Verified Oct 2026: Google recommends gemini-3.8-flash for new projects. gemini-2.5-flash
     # still exists but access is limited to existing users since 18 Sep 2026.
     gemini_model: str = "gemini-3.8-flash"
-    # Use the stable prior Flash release when the primary model is overloaded or
-    # reaches a model-specific rate limit.
-    gemini_fallback_model: str | None = "gemini-3.6-flash"
-    gemini_timeout_seconds: float = Field(default=15.0, gt=0, le=120)
-    gemini_max_retries: int = Field(default=1, ge=0, le=1)
-    gemini_retry_base_seconds: float = Field(default=0.5, gt=0, le=5)
+    gemini_timeout_seconds: float = Field(default=30.0, gt=0, le=120)
     # Optional. Valid: LOW, MEDIUM, HIGH. (MINIMAL is rejected by gemini-3.8-flash.)
     # Leave unset to use the model default (MEDIUM).
     gemini_thinking_level: Literal["LOW", "MEDIUM", "HIGH"] | None = None
-    groq_model: str = "openai/gpt-oss-120b"
-    groq_timeout_seconds: float = Field(default=20.0, gt=0, le=120)
-    # Optional local cache root for the legacy facebook/m2m100_418M model.
-    m2m100_model_path: str | None = None
-    # Optional local cache root for facebook/nllb-200-distilled-600M.
-    nllb_model_path: str | None = None
-    whisper_model_id: str = "openai/whisper-small"
-    whisper_cache_dir: str = "/models/whisper-cache/hub"
     database_url: SecretStr | None = None
 
     # Requests per minute per client IP for the tutor endpoint (it calls a paid API).
     tutor_rate_limit_per_minute: int = Field(default=20, ge=1, le=600)
-    max_video_upload_mb: int = Field(default=20, ge=1, le=20)
+    max_video_upload_mb: int = Field(default=100, ge=1, le=100)
     max_video_duration_seconds: int = Field(default=45, ge=1, le=180)
     max_video_decoded_frames: int = Field(default=5000, ge=1, le=20000)
     max_video_frame_pixels: int = Field(default=1920 * 1080, ge=4096, le=3840 * 2160)
@@ -63,8 +49,8 @@ class Settings(BaseSettings):
     # http://localhost:3000. Add the real frontend URL for deployment.
     cors_allow_origins: str = "http://localhost:3000"
 
-    # When False, API callers cannot request records without supporting sources.
-    # Source-cited and verified records remain available and visibly labelled.
+    # When False, API callers cannot request unverified/source_cited records.
+    # Enable only in development while the knowledge base is still being verified.
     allow_unverified_records: bool = False
 
     @property
@@ -74,10 +60,6 @@ class Settings(BaseSettings):
     @property
     def gemini_configured(self) -> bool:
         return bool(self.gemini_api_key and self.gemini_api_key.get_secret_value())
-
-    @property
-    def groq_configured(self) -> bool:
-        return bool(self.groq_api_key and self.groq_api_key.get_secret_value())
 
     @property
     def database_configured(self) -> bool:

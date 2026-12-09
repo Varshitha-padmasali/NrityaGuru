@@ -6,19 +6,18 @@ from pydantic import BaseModel
 
 
 class PracticeReferenceOut(BaseModel):
-    id: int
-    canonical_id: str
+    id: str
     name: str
     reference_type: Literal["mudra", "sequence"]
     description: str | None = None
-    mudra_ids: list[int]
+    mudra_ids: list[str]
     image_url: str | None = None
     max_duration_seconds: int | None = None
 
 
 class ProgressEntryOut(BaseModel):
-    session_id: int
-    reference_id: int
+    session_id: str
+    reference_id: str
     reference_name: str
     status: Literal["created", "uploaded", "processing", "evaluated", "failed"]
     created_at: datetime
@@ -26,6 +25,13 @@ class ProgressEntryOut(BaseModel):
     top_label: str | None = None
     top_confidence: float | None = None
     feedback_summary: str | None = None
+    target_match_rate: float | None = None
+
+
+class SessionFeedbackOut(BaseModel):
+    text: str
+    model_name: str
+    created_at: datetime
 
 
 class ProgressResponse(BaseModel):
@@ -34,11 +40,11 @@ class ProgressResponse(BaseModel):
 
 
 class CreatePracticeSessionIn(BaseModel):
-    reference_id: int | str
+    reference_id: str
 
 
 class PracticeSessionOut(BaseModel):
-    session_id: int
-    reference_id: int
+    session_id: str
+    reference_id: str
     status: Literal["created", "uploaded", "processing", "evaluated", "failed"]
     created_at: datetime
