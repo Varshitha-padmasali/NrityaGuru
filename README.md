@@ -34,7 +34,8 @@ production session endpoints remain disabled until authentication/ownership is i
 
 ### Mudra recognition (practice) needs trained models
 The trained models are committed in `artifacts/` (they only load with numpy 1.26.4 and scikit-learn 1.5.2 from `requirements.txt`).
-To rebuild them from the Kaggle dataset:
+The extracted landmarks (`artifacts/hand_landmarks.csv`, derived from the CC BY-SA 4.0 dataset) are also committed, so you can skip step 1 and retrain directly.
+To rebuild everything from the Kaggle dataset:
 ```
 python -m evaluation_module.data_prep.extract_hand_landmarks --dataset <dataset dir> --model artifacts/hand_landmarker.task --out artifacts/hand_landmarks.csv
 python -m evaluation_module.mudra_mlp.train --csv artifacts/hand_landmarks.csv --out artifacts --include-variants

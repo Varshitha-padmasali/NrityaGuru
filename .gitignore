@@ -6,7 +6,6 @@ __pycache__/
 node_modules/
 .next/
 eval_output/
-artifacts/hand_landmarks*.csv
 artifacts/train.log
 evaluation_module/data/
 backend/local.db
