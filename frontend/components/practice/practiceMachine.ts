@@ -40,6 +40,7 @@ export type PracticeEvent =
   | { type: "START_RECORDING" }
   | { type: "RECORDING_DONE" }
   | { type: "RETAKE" }
+  | { type: "FILE_SELECTED" }
   | { type: "SUBMIT" }
   | { type: "UPLOAD_PROGRESS"; progress: number }
   | { type: "UPLOAD_DONE"; sessionId: number | string }
@@ -58,9 +59,9 @@ export const initialPracticeState: PracticeState = {
 
 /** Which events each phase accepts (FAIL and RESET are handled separately). */
 const ALLOWED: Record<PracticePhase, PracticeEvent["type"][]> = {
-  idle: ["REQUEST_CAMERA"],
+  idle: ["REQUEST_CAMERA", "FILE_SELECTED"],
   requesting_camera: ["CAMERA_READY"],
-  camera_ready: ["START_RECORDING"],
+  camera_ready: ["START_RECORDING", "FILE_SELECTED"],
   recording: ["RECORDING_DONE"],
   recorded: ["RETAKE", "SUBMIT"],
   uploading: ["UPLOAD_PROGRESS", "UPLOAD_DONE"],
@@ -89,6 +90,8 @@ export function practiceReducer(state: PracticeState, event: PracticeEvent): Pra
       return { ...state, phase: "recorded" };
     case "RETAKE":
       return { ...state, phase: "camera_ready", uploadProgress: 0, error: null };
+    case "FILE_SELECTED":
+      return { ...state, phase: "recorded", error: null };
     case "SUBMIT":
       return { ...state, phase: "uploading", uploadProgress: 0, error: null };
     case "UPLOAD_PROGRESS":

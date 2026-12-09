@@ -70,6 +70,10 @@ export function MudraLibrary() {
           ))}
         </ul>
       )}
+      <p className="mt-8 text-xs text-ink-muted">
+        Reference photos: <a href="https://www.kaggle.com/datasets/onkarpathrikar/bharatanatyam-mudra-dataset-master-bm" target="_blank" rel="noreferrer" className="underline">Bharatanatyam Mudra Dataset</a>,{" "}
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer" className="underline">CC BY-SA 4.0</a> (resized). Photo choices await teacher review.
+      </p>
     </div>
   );
 }

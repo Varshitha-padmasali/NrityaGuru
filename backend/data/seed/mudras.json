@@ -19,7 +19,7 @@
     ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
+    "reference_image_path": "reference/mudra_pataka.jpg",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Meaning and usages copied as facts from the Wikipedia list (secondary source). Not yet cross-checked against Abhinaya Darpana or a teacher. Hand-position description and image intentionally left empty until verified. Any legacy model label is retained only as a project spelling alias; dataset folders are mapped separately in dataset_mapping.json and are not teacher-verified."
@@ -43,7 +43,7 @@
     ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
+    "reference_image_path": "reference/mudra_tripataka.jpg",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Same status as Pataka: secondary source only, awaiting cross-check. Any legacy model label is retained only as a project spelling alias; dataset folders are mapped separately in dataset_mapping.json and are not teacher-verified."
@@ -67,7 +67,7 @@
     ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
+    "reference_image_path": "reference/mudra_ardhapataka.jpg",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Same status as Pataka: secondary source only, awaiting cross-check. Any legacy model label is retained only as a project spelling alias; dataset folders are mapped separately in dataset_mapping.json and are not teacher-verified."
@@ -79,14 +79,22 @@
       "kartharimukaham"
     ],
     "category": "Asamyuta Hasta",
-    "meaning": null,
-    "usage": [],
+    "meaning": "Scissors face or arrow shaft face",
+    "usage": [
+      "separation of women and men",
+      "opposition",
+      "stealing",
+      "corner of the eye",
+      "death",
+      "disagreement",
+      "lightning"
+    ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
-    "source_id": "src_ncert_kriti_i_dance",
+    "reference_image_path": "reference/mudra_kartarimukha.jpg",
+    "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
-    "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json. Any legacy model label is retained only as a project spelling alias; dataset folders are mapped separately in dataset_mapping.json and are not teacher-verified."
+    "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
   },
   {
     "id": "mudra_mayura",
@@ -95,14 +103,20 @@
       "mayooram"
     ],
     "category": "Asamyuta Hasta",
-    "meaning": null,
-    "usage": [],
+    "meaning": "Peacock or peacock's beak",
+    "usage": [
+      "bird of omen",
+      "forehead",
+      "stroking the hair",
+      "wiping tears",
+      "argument"
+    ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
-    "source_id": "src_ncert_kriti_i_dance",
+    "reference_image_path": "reference/mudra_mayura.jpg",
+    "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
-    "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json. Any legacy model label is retained only as a project spelling alias; dataset folders are mapped separately in dataset_mapping.json and are not teacher-verified."
+    "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
   },
   {
     "id": "mudra_ardhachandra",
@@ -111,42 +125,55 @@
       "arthachandran"
     ],
     "category": "Asamyuta Hasta",
-    "meaning": null,
-    "usage": [],
+    "meaning": "Half moon",
+    "usage": [
+      "spear",
+      "platter",
+      "anxiety",
+      "meditation",
+      "prayer",
+      "greeting"
+    ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
-    "source_id": "src_ncert_kriti_i_dance",
+    "reference_image_path": "reference/mudra_ardhachandra.jpg",
+    "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
-    "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json. Any legacy model label is retained only as a project spelling alias; dataset folders are mapped separately in dataset_mapping.json and are not teacher-verified."
+    "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
   },
   {
     "id": "mudra_arala",
     "name": "Arala",
     "alternate_names": [],
     "category": "Asamyuta Hasta",
-    "meaning": null,
-    "usage": [],
+    "meaning": "Bent",
+    "usage": [
+      "drinking poison"
+    ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
-    "source_id": "src_ncert_kriti_i_dance",
+    "reference_image_path": "reference/mudra_arala.jpg",
+    "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
-    "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json."
+    "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
   },
   {
     "id": "mudra_sukhatunda",
     "name": "Sukhatunda",
     "alternate_names": [],
     "category": "Asamyuta Hasta",
-    "meaning": null,
-    "usage": [],
+    "meaning": "Parrot head",
+    "usage": [
+      "shooting an arrow",
+      "throwing a spear",
+      "mystery"
+    ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
-    "source_id": "src_ncert_kriti_i_dance",
+    "reference_image_path": "reference/mudra_sukhatunda.jpg",
+    "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
-    "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json."
+    "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
   },
   {
     "id": "mudra_mushti",
@@ -155,14 +182,19 @@
       "mushti"
     ],
     "category": "Asamyuta Hasta",
-    "meaning": null,
-    "usage": [],
+    "meaning": "Closed fist",
+    "usage": [
+      "steadiness",
+      "holding things",
+      "grasping the hair",
+      "wrestling"
+    ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
-    "source_id": "src_ncert_kriti_i_dance",
+    "reference_image_path": "reference/mudra_mushti.jpg",
+    "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
-    "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json. Any legacy model label is retained only as a project spelling alias; dataset folders are mapped separately in dataset_mapping.json and are not teacher-verified."
+    "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
   },
   {
     "id": "mudra_shikhara",
@@ -171,14 +203,24 @@
       "shikaram"
     ],
     "category": "Asamyuta Hasta",
-    "meaning": null,
-    "usage": [],
+    "meaning": "Mountain top or spire",
+    "usage": [
+      "God of Love",
+      "bow",
+      "pillar",
+      "sound of a bell",
+      "silence",
+      "questioning",
+      "husband",
+      "lover",
+      "embrace"
+    ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
-    "source_id": "src_ncert_kriti_i_dance",
+    "reference_image_path": "reference/mudra_shikhara.jpg",
+    "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
-    "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json. Any legacy model label is retained only as a project spelling alias; dataset folders are mapped separately in dataset_mapping.json and are not teacher-verified."
+    "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
   },
   {
     "id": "mudra_kapitha",
@@ -187,28 +229,40 @@
       "kapitham"
     ],
     "category": "Asamyuta Hasta",
-    "meaning": null,
-    "usage": [],
+    "meaning": "Wood apple",
+    "usage": [
+      "Goddess Lakshmi",
+      "Saraswati",
+      "holding cymbals",
+      "holding flowers at the time of flirting",
+      "milking cows"
+    ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
-    "source_id": "src_ncert_kriti_i_dance",
+    "reference_image_path": "reference/mudra_kapitha.jpg",
+    "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
-    "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json. Any legacy model label is retained only as a project spelling alias; dataset folders are mapped separately in dataset_mapping.json and are not teacher-verified."
+    "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
   },
   {
     "id": "mudra_katakamukha",
     "name": "Katakamukha",
     "alternate_names": [],
     "category": "Asamyuta Hasta",
-    "meaning": null,
-    "usage": [],
+    "meaning": "Opening of a bracelet",
+    "usage": [
+      "picking flowers",
+      "holding a pearl necklace or garland of flowers",
+      "drawing a bow slowly",
+      "speech",
+      "glancing"
+    ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
-    "source_id": "src_ncert_kriti_i_dance",
+    "reference_image_path": "reference/mudra_katakamukha.jpg",
+    "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
-    "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json."
+    "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
   },
   {
     "id": "mudra_suchi",
@@ -217,70 +271,103 @@
       "soochi"
     ],
     "category": "Asamyuta Hasta",
-    "meaning": null,
-    "usage": [],
+    "meaning": "Needle",
+    "usage": [
+      "Parabrahma",
+      "one",
+      "one hundred",
+      "sun",
+      "city",
+      "world",
+      "fan",
+      "threatening",
+      "astonishment",
+      "umbrella",
+      "beating the drum"
+    ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
-    "source_id": "src_ncert_kriti_i_dance",
+    "reference_image_path": "reference/mudra_suchi.jpg",
+    "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
-    "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json. Any legacy model label is retained only as a project spelling alias; dataset folders are mapped separately in dataset_mapping.json and are not teacher-verified."
+    "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
   },
   {
     "id": "mudra_chandrakala",
     "name": "Chandrakala",
     "alternate_names": [],
     "category": "Asamyuta Hasta",
-    "meaning": null,
-    "usage": [],
+    "meaning": "Crescent moon",
+    "usage": [
+      "digit of the moon"
+    ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
-    "source_id": "src_ncert_kriti_i_dance",
+    "reference_image_path": "reference/mudra_chandrakala.jpg",
+    "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
-    "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json."
+    "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
   },
   {
     "id": "mudra_padmakosha",
     "name": "Padmakosha",
     "alternate_names": [],
     "category": "Asamyuta Hasta",
-    "meaning": null,
-    "usage": [],
+    "meaning": "Lotus bud",
+    "usage": [
+      "water lily",
+      "fruit",
+      "apple",
+      "mango",
+      "breast"
+    ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
-    "source_id": "src_ncert_kriti_i_dance",
+    "reference_image_path": "reference/mudra_padmakosha.jpg",
+    "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
-    "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json."
+    "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
   },
   {
     "id": "mudra_sarpasirsha",
     "name": "Sarpasirsha",
     "alternate_names": [],
     "category": "Asamyuta Hasta",
-    "meaning": null,
-    "usage": [],
+    "meaning": "Snake head",
+    "usage": [
+      "giving water to Gods and sages",
+      "the flapping of elephant's ears",
+      "slowness"
+    ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
-    "source_id": "src_ncert_kriti_i_dance",
+    "reference_image_path": "reference/mudra_sarpasirsha.jpg",
+    "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
-    "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json."
+    "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
   },
   {
     "id": "mudra_mrigasirsha",
     "name": "Mrigasirsha",
     "alternate_names": [],
     "category": "Asamyuta Hasta",
-    "meaning": null,
-    "usage": [],
+    "meaning": "Deer head",
+    "usage": [
+      "women",
+      "calling the beloved",
+      "cheek",
+      "holding an umbrella",
+      "actor's costume",
+      "house",
+      "fear",
+      "discussion"
+    ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
-    "source_id": "src_ncert_kriti_i_dance",
+    "reference_image_path": "reference/mudra_mrigasirsha.jpg",
+    "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
-    "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json."
+    "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
   },
   {
     "id": "mudra_simhamukham",
@@ -289,140 +376,195 @@
       "simhamugham"
     ],
     "category": "Asamyuta Hasta",
-    "meaning": null,
-    "usage": [],
+    "meaning": "Lion face",
+    "usage": [
+      "elephant",
+      "lotus",
+      "coral",
+      "pearl",
+      "garland",
+      "fragrance",
+      "drop of water",
+      "salvation when placed on the heart"
+    ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
-    "source_id": "src_ncert_kriti_i_dance",
+    "reference_image_path": "reference/mudra_simhamukham.jpg",
+    "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
-    "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json. Any legacy model label is retained only as a project spelling alias; dataset folders are mapped separately in dataset_mapping.json and are not teacher-verified."
+    "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
   },
   {
     "id": "mudra_kangula",
     "name": "Kangula",
     "alternate_names": [],
     "category": "Asamyuta Hasta",
-    "meaning": null,
-    "usage": [],
+    "meaning": "Tail",
+    "usage": [
+      "Lakuce fruit",
+      "water lily",
+      "breast"
+    ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
-    "source_id": "src_ncert_kriti_i_dance",
+    "reference_image_path": "reference/mudra_kangula.jpg",
+    "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
-    "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json."
+    "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
   },
   {
     "id": "mudra_allapadma",
     "name": "Allapadma",
     "alternate_names": [],
     "category": "Asamyuta Hasta",
-    "meaning": null,
-    "usage": [],
+    "meaning": "Lotus in full bloom",
+    "usage": [
+      "yearning for the beloved",
+      "mirror",
+      "moon pavilion",
+      "full moon",
+      "village",
+      "murmuring sound",
+      "praise"
+    ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
-    "source_id": "src_ncert_kriti_i_dance",
+    "reference_image_path": "reference/mudra_allapadma.jpg",
+    "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
-    "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json."
+    "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
   },
   {
     "id": "mudra_chatura",
     "name": "Chatura",
     "alternate_names": [],
     "category": "Asamyuta Hasta",
-    "meaning": null,
-    "usage": [],
+    "meaning": "Square",
+    "usage": [
+      "eyes",
+      "musk",
+      "a little",
+      "breaking to pieces"
+    ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
-    "source_id": "src_ncert_kriti_i_dance",
+    "reference_image_path": "reference/mudra_chatura.jpg",
+    "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
-    "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json."
+    "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
   },
   {
     "id": "mudra_bhramara",
     "name": "Bhramara",
     "alternate_names": [],
     "category": "Asamyuta Hasta",
-    "meaning": null,
-    "usage": [],
+    "meaning": "Bee",
+    "usage": [
+      "parrot",
+      "crane",
+      "cuckoo",
+      "union"
+    ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
-    "source_id": "src_ncert_kriti_i_dance",
+    "reference_image_path": "reference/mudra_bhramara.jpg",
+    "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
-    "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json."
+    "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
   },
   {
     "id": "mudra_hamsasya",
     "name": "Hamsasya",
     "alternate_names": [],
     "category": "Asamyuta Hasta",
-    "meaning": null,
-    "usage": [],
+    "meaning": "Swan beak",
+    "usage": [
+      "tying the marriage thread",
+      "initiation",
+      "painting",
+      "drop of water"
+    ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
-    "source_id": "src_ncert_kriti_i_dance",
+    "reference_image_path": "reference/mudra_hamsasya.jpg",
+    "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
-    "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json."
+    "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
   },
   {
     "id": "mudra_hamsapaksha",
     "name": "Hamsapaksha",
     "alternate_names": [],
     "category": "Asamyuta Hasta",
-    "meaning": null,
-    "usage": [],
+    "meaning": "Swan wing",
+    "usage": [
+      "arranging",
+      "constructing a bridge",
+      "making marks with the nails",
+      "number six"
+    ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
-    "source_id": "src_ncert_kriti_i_dance",
+    "reference_image_path": "reference/mudra_hamsapaksha.jpg",
+    "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
-    "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json."
+    "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
   },
   {
     "id": "mudra_samdamsha",
     "name": "Samdamsha",
     "alternate_names": [],
     "category": "Asamyuta Hasta",
-    "meaning": null,
-    "usage": [],
+    "meaning": "Padmakosha repeatedly opened and closed",
+    "usage": [
+      "generosity",
+      "worship",
+      "offering",
+      "number five"
+    ],
     "description": null,
     "practice_instructions": null,
     "reference_image_path": null,
-    "source_id": "src_ncert_kriti_i_dance",
+    "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
-    "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json."
+    "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
   },
   {
     "id": "mudra_mukula",
     "name": "Mukula",
     "alternate_names": [],
     "category": "Asamyuta Hasta",
-    "meaning": null,
-    "usage": [],
+    "meaning": "Flower bud",
+    "usage": [
+      "water lily",
+      "the God of love",
+      "eating"
+    ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
-    "source_id": "src_ncert_kriti_i_dance",
+    "reference_image_path": "reference/mudra_mukula.jpg",
+    "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
-    "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json."
+    "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
   },
   {
     "id": "mudra_tamrachuda",
     "name": "Tamrachuda",
     "alternate_names": [],
     "category": "Asamyuta Hasta",
-    "meaning": null,
-    "usage": [],
+    "meaning": "Rooster",
+    "usage": [
+      "crane",
+      "camel",
+      "calf",
+      "writing or drawing"
+    ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
-    "source_id": "src_ncert_kriti_i_dance",
+    "reference_image_path": "reference/mudra_tamrachuda.jpg",
+    "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
-    "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json."
+    "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
   },
   {
     "id": "mudra_trishula",
@@ -431,140 +573,143 @@
       "trishoolam"
     ],
     "category": "Asamyuta Hasta",
-    "meaning": null,
-    "usage": [],
+    "meaning": "Trident",
+    "usage": [
+      "three together",
+      "wood apple leaf"
+    ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
-    "source_id": "src_ncert_kriti_i_dance",
+    "reference_image_path": "reference/mudra_trishula.jpg",
+    "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
-    "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json. Any legacy model label is retained only as a project spelling alias; dataset folders are mapped separately in dataset_mapping.json and are not teacher-verified."
+    "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
   },
   {
     "id": "mudra_anjali",
     "name": "Anjali",
     "alternate_names": [],
     "category": "Samyuta Hasta",
-    "meaning": null,
+    "meaning": "Offering",
     "usage": [],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
-    "source_id": "src_ncert_kriti_i_dance",
+    "reference_image_path": "reference/mudra_anjali.jpg",
+    "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
-    "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json."
+    "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
   },
   {
     "id": "mudra_kapota",
     "name": "Kapota",
     "alternate_names": [],
     "category": "Samyuta Hasta",
-    "meaning": null,
+    "meaning": "Dove",
     "usage": [],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
-    "source_id": "src_ncert_kriti_i_dance",
+    "reference_image_path": "reference/mudra_kapota.jpg",
+    "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
-    "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json."
+    "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
   },
   {
     "id": "mudra_karkata",
     "name": "Karkata",
     "alternate_names": [],
     "category": "Samyuta Hasta",
-    "meaning": null,
+    "meaning": "Crab",
     "usage": [],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
-    "source_id": "src_ncert_kriti_i_dance",
+    "reference_image_path": "reference/mudra_karkata.jpg",
+    "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
-    "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json."
+    "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
   },
   {
     "id": "mudra_swastika",
     "name": "Swastika",
     "alternate_names": [],
     "category": "Samyuta Hasta",
-    "meaning": null,
+    "meaning": "Auspicious sign",
     "usage": [],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
-    "source_id": "src_ncert_kriti_i_dance",
+    "reference_image_path": "reference/mudra_swastika.jpg",
+    "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
-    "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json."
+    "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
   },
   {
     "id": "mudra_dola",
     "name": "Dola",
     "alternate_names": [],
     "category": "Samyuta Hasta",
-    "meaning": null,
+    "meaning": "Drummer's hands",
     "usage": [],
     "description": null,
     "practice_instructions": null,
     "reference_image_path": null,
-    "source_id": "src_ncert_kriti_i_dance",
+    "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
-    "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json."
+    "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
   },
   {
     "id": "mudra_puspaputa",
     "name": "Puspaputa",
     "alternate_names": [],
     "category": "Samyuta Hasta",
-    "meaning": null,
+    "meaning": "Bag of flowers",
     "usage": [],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
-    "source_id": "src_ncert_kriti_i_dance",
+    "reference_image_path": "reference/mudra_puspaputa.jpg",
+    "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
-    "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json."
+    "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
   },
   {
     "id": "mudra_utsanga",
     "name": "Utsanga",
     "alternate_names": [],
     "category": "Samyuta Hasta",
-    "meaning": null,
+    "meaning": "Embrace",
     "usage": [],
     "description": null,
     "practice_instructions": null,
     "reference_image_path": null,
-    "source_id": "src_ncert_kriti_i_dance",
+    "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
-    "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json."
+    "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
   },
   {
     "id": "mudra_shivlinga",
     "name": "Shivlinga",
     "alternate_names": [],
     "category": "Samyuta Hasta",
-    "meaning": null,
+    "meaning": "Sign of Shiva",
     "usage": [],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
-    "source_id": "src_ncert_kriti_i_dance",
+    "reference_image_path": "reference/mudra_shivlinga.jpg",
+    "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
-    "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json."
+    "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
   },
   {
     "id": "mudra_katakavardana",
     "name": "Katakavardana",
     "alternate_names": [],
     "category": "Samyuta Hasta",
-    "meaning": null,
+    "meaning": "Chain",
     "usage": [],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
-    "source_id": "src_ncert_kriti_i_dance",
+    "reference_image_path": "reference/mudra_katakavardana.jpg",
+    "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
-    "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json."
+    "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
   },
   {
     "id": "mudra_kartariswastika",
@@ -575,7 +720,7 @@
     "usage": [],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
+    "reference_image_path": "reference/mudra_kartariswastika.jpg",
     "source_id": "src_ncert_kriti_i_dance",
     "verification_status": "source_cited",
     "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json."
@@ -585,182 +730,184 @@
     "name": "Shakata",
     "alternate_names": [],
     "category": "Samyuta Hasta",
-    "meaning": null,
+    "meaning": "Carriage",
     "usage": [],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
-    "source_id": "src_ncert_kriti_i_dance",
+    "reference_image_path": "reference/mudra_shakata.jpg",
+    "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
-    "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json."
+    "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
   },
   {
     "id": "mudra_shanka",
     "name": "Shanka",
     "alternate_names": [],
     "category": "Samyuta Hasta",
-    "meaning": null,
+    "meaning": "Conch shell",
     "usage": [],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
-    "source_id": "src_ncert_kriti_i_dance",
+    "reference_image_path": "reference/mudra_shanka.jpg",
+    "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
-    "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json."
+    "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
   },
   {
     "id": "mudra_chakra",
     "name": "Chakra",
     "alternate_names": [],
     "category": "Samyuta Hasta",
-    "meaning": null,
+    "meaning": "Rotating disc",
     "usage": [],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
-    "source_id": "src_ncert_kriti_i_dance",
+    "reference_image_path": "reference/mudra_chakra.jpg",
+    "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
-    "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json."
+    "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
   },
   {
     "id": "mudra_samputa",
     "name": "Samputa",
     "alternate_names": [],
     "category": "Samyuta Hasta",
-    "meaning": null,
+    "meaning": "Round shaped casket",
     "usage": [],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
-    "source_id": "src_ncert_kriti_i_dance",
+    "reference_image_path": "reference/mudra_samputa.jpg",
+    "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
-    "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json."
+    "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
   },
   {
     "id": "mudra_pasha",
     "name": "Pasha",
     "alternate_names": [],
     "category": "Samyuta Hasta",
-    "meaning": null,
+    "meaning": "Ropes",
     "usage": [],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
-    "source_id": "src_ncert_kriti_i_dance",
+    "reference_image_path": "reference/mudra_pasha.jpg",
+    "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
-    "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json."
+    "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
   },
   {
     "id": "mudra_keelaka",
     "name": "Keelaka",
     "alternate_names": [],
     "category": "Samyuta Hasta",
-    "meaning": null,
+    "meaning": "Bond",
     "usage": [],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
-    "source_id": "src_ncert_kriti_i_dance",
+    "reference_image_path": "reference/mudra_keelaka.jpg",
+    "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
-    "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json."
+    "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
   },
   {
     "id": "mudra_matsya",
     "name": "Matsya",
     "alternate_names": [],
     "category": "Samyuta Hasta",
-    "meaning": null,
+    "meaning": "Fish",
     "usage": [],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
-    "source_id": "src_ncert_kriti_i_dance",
+    "reference_image_path": "reference/mudra_matsya.jpg",
+    "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
-    "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json."
+    "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
   },
   {
     "id": "mudra_kurma",
     "name": "Kurma",
     "alternate_names": [],
     "category": "Samyuta Hasta",
-    "meaning": null,
+    "meaning": "Tortoise",
     "usage": [],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
-    "source_id": "src_ncert_kriti_i_dance",
+    "reference_image_path": "reference/mudra_kurma.jpg",
+    "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
-    "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json."
+    "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
   },
   {
     "id": "mudra_varaha",
     "name": "Varaha",
     "alternate_names": [],
     "category": "Samyuta Hasta",
-    "meaning": null,
+    "meaning": "Boar",
     "usage": [],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
-    "source_id": "src_ncert_kriti_i_dance",
+    "reference_image_path": "reference/mudra_varaha.jpg",
+    "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
-    "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json."
+    "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
   },
   {
     "id": "mudra_garuda",
     "name": "Garuda",
     "alternate_names": [],
     "category": "Samyuta Hasta",
-    "meaning": null,
-    "usage": [],
+    "meaning": "Half-eagle, half-human mount of Vishnu",
+    "usage": [
+      "bird(s) flying"
+    ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
-    "source_id": "src_ncert_kriti_i_dance",
+    "reference_image_path": "reference/mudra_garuda.jpg",
+    "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
-    "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json."
+    "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
   },
   {
     "id": "mudra_nagabandha",
     "name": "Nagabandha",
     "alternate_names": [],
     "category": "Samyuta Hasta",
-    "meaning": null,
+    "meaning": "Snakes entwined",
     "usage": [],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
-    "source_id": "src_ncert_kriti_i_dance",
+    "reference_image_path": "reference/mudra_nagabandha.jpg",
+    "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
-    "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json."
+    "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
   },
   {
     "id": "mudra_khatwa",
     "name": "Khatwa",
     "alternate_names": [],
     "category": "Samyuta Hasta",
-    "meaning": null,
+    "meaning": "Cot",
     "usage": [],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
-    "source_id": "src_ncert_kriti_i_dance",
+    "reference_image_path": "reference/mudra_khatwa.jpg",
+    "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
-    "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json."
+    "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
   },
   {
     "id": "mudra_berunda",
     "name": "Berunda",
     "alternate_names": [],
     "category": "Samyuta Hasta",
-    "meaning": null,
+    "meaning": "Pair of birds",
     "usage": [],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
-    "source_id": "src_ncert_kriti_i_dance",
+    "reference_image_path": "reference/mudra_berunda.jpg",
+    "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
-    "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json."
+    "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
   },
   {
     "id": "mudra_avahitta",

@@ -8,3 +8,4 @@ node_modules/
 eval_output/
 artifacts/
 evaluation_module/data/
+backend/local.db

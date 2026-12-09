@@ -125,7 +125,8 @@ export function ResultsView() {
 }
 
 function EvaluationDetails({ sessionId, result, initialFeedback }: { sessionId: number | string; result: EvaluationResult; initialFeedback: Feedback | null }) {
-  const coverage = result.frames_total > 0 ? result.frames_with_landmarks / result.frames_total : 0;
+  const analysed = result.frames_analysed ?? result.frames_total;
+  const coverage = analysed > 0 ? result.frames_with_landmarks / analysed : 0;
   const topPrediction = [...result.predictions].sort((a, b) => b.frame_end - b.frame_start - (a.frame_end - a.frame_start))[0] ?? null;
 
   return (
@@ -159,12 +160,12 @@ function EvaluationDetails({ sessionId, result, initialFeedback }: { sessionId: 
         <Card className="p-5">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gold">Hands visible</p>
           <p className="mt-2 font-display text-2xl font-semibold text-maroon-dark">
-            {result.frames_with_landmarks} / {result.frames_total} frames
+            {result.frames_with_landmarks} / {analysed} frames
           </p>
           <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-ivory-deep" aria-hidden="true">
             <div className="h-full rounded-full bg-gold" style={{ width: `${Math.round(coverage * 100)}%` }} />
           </div>
-          <p className="mt-1 text-sm text-ink-muted">Frames where hand landmarks were detected.</p>
+          <p className="mt-1 text-sm text-ink-muted">Analysed frames where a hand was detected.</p>
         </Card>
       </div>
 

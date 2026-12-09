@@ -100,7 +100,15 @@ export function PracticeFlow() {
     }
   };
 
+  const chooseFile = (file: File) => {
+    if (state.phase !== "idle" && state.phase !== "camera_ready") return;
+    sessionIdRef.current = null;
+    // A rejected file sets the recorder's error; FAIL is ignored in "idle", so it is shown inline.
+    if (recorder.load(file)) dispatch({ type: "FILE_SELECTED" });
+  };
+
   const retake = () => {
+    sessionIdRef.current = null; // a new clip is a new attempt
     recorder.reset();
     if (camera.stream) dispatch({ type: "RETAKE" });
     else {
@@ -235,6 +243,26 @@ export function PracticeFlow() {
                 <span className="text-sm text-ink-muted">Recording stops automatically after {maxSeconds} seconds.</span>
               </>
             ) : null}
+            {phase === "idle" || phase === "camera_ready" ? (
+              <label className="cursor-pointer rounded text-sm font-semibold text-maroon underline focus-within:outline-2">
+                or upload a video
+                <input
+                  type="file"
+                  accept="video/mp4,video/webm,video/quicktime"
+                  className="sr-only"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    e.target.value = "";
+                    if (file) chooseFile(file);
+                  }}
+                />
+              </label>
+            ) : null}
+            {phase === "idle" && recorder.error ? (
+              <p role="alert" className="w-full text-sm font-medium text-danger">
+                {recorder.error}
+              </p>
+            ) : null}
             {phase === "recording" ? (
               <Button size="lg" variant="danger" onClick={recorder.stop} icon={<IconStop width={18} height={18} />}>
                 Stop recording
@@ -249,7 +277,8 @@ export function PracticeFlow() {
                   Retake
                 </Button>
                 <span className="text-sm text-ink-muted">
-                  {formatDuration(recorder.recording.durationMs)} · {formatBytes(recorder.recording.sizeBytes)}
+                  {recorder.recording.durationMs ? `${formatDuration(recorder.recording.durationMs)} · ` : ""}
+                  {formatBytes(recorder.recording.sizeBytes)}
                 </span>
               </>
             ) : null}
@@ -257,7 +286,7 @@ export function PracticeFlow() {
             {phase === "processing" ? (
               <div className="flex items-center gap-3 rounded-xl bg-gold-soft/60 px-4 py-3 text-maroon" role="status">
                 <Spinner />
-                <span className="font-medium">Analysing your recording against the reference… this can take a little while.</span>
+                <span className="font-medium">Analysing your recording… this can take a little while.</span>
               </div>
             ) : null}
             {phase === "completed" ? (

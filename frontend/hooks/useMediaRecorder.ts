@@ -40,6 +40,8 @@ export interface UseMediaRecorderResult {
   start: (stream: MediaStream) => boolean;
   stop: () => void;
   reset: () => void;
+  /** Use an existing video file instead of a camera recording. Returns false if rejected. */
+  load: (file: File) => boolean;
 }
 
 export function useMediaRecorder({ maxSeconds, maxBytes, minMs = 1000 }: UseMediaRecorderOptions): UseMediaRecorderResult {
@@ -170,6 +172,33 @@ export function useMediaRecorder({ maxSeconds, maxBytes, minMs = 1000 }: UseMedi
     setStatus("idle");
   }, [clearTimers, revokeUrl]);
 
+  const load = useCallback(
+    (file: File) => {
+      if (recorderRef.current && recorderRef.current.state !== "inactive") return false;
+      const problem = !["video/mp4", "video/webm", "video/quicktime"].includes(file.type)
+        ? "Choose an MP4, WebM or MOV video."
+        : file.size === 0
+          ? "That file is empty."
+          : file.size > maxBytes
+            ? "That video is larger than the upload limit. Choose a shorter clip."
+            : null;
+      revokeUrl();
+      setError(problem);
+      if (problem) {
+        setRecording(null);
+        setStatus("error");
+        return false;
+      }
+      const url = URL.createObjectURL(file);
+      urlRef.current = url;
+      setElapsedMs(0);
+      setRecording({ blob: file, url, mimeType: file.type, durationMs: 0, sizeBytes: file.size });
+      setStatus("recorded");
+      return true;
+    },
+    [maxBytes, revokeUrl],
+  );
+
   useEffect(() => {
     return () => {
       discardRef.current = true;
@@ -184,5 +213,5 @@ export function useMediaRecorder({ maxSeconds, maxBytes, minMs = 1000 }: UseMedi
     };
   }, [clearTimers, revokeUrl]);
 
-  return { status, elapsedMs, recording, error, start, stop, reset };
+  return { status, elapsedMs, recording, error, start, stop, reset, load };
 }

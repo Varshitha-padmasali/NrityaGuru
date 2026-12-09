@@ -44,7 +44,7 @@ DEFAULT_CLASSES = None  # Infer all catalogue Asamyuta classes actually represen
 GRID = [{"hidden_layer_sizes": h, "alpha": a} for h in [(64,), (128, 64)] for a in [1e-4, 1e-3, 1e-2]]
 
 
-def load_dataset(csv_path: Path, classes: list[str] | None, *, strict_catalogue: bool = True):
+def load_dataset(csv_path: Path, classes: list[str] | None, *, strict_catalogue: bool = True, include_variants: bool = False):
     df = pd.read_csv(csv_path).copy()
     required = {"label", "n_hands", "md5", "phash", *HAND_COLS}
     missing_columns = sorted(required - set(df.columns))
@@ -94,7 +94,7 @@ def load_dataset(csv_path: Path, classes: list[str] | None, *, strict_catalogue:
 
     # Dataset folders carrying a disputed/teacher-review variant are retained in
     # the extraction CSV for auditability but excluded from classifier training.
-    if "variant_id" in df.columns:
+    if "variant_id" in df.columns and not include_variants:
         variant_ids = df["variant_id"].astype("string").fillna("").str.strip()
         info["excluded_unreviewed_variant_rows"] = int((variant_ids != "").sum())
         info["excluded_unreviewed_variant_folders"] = sorted(
@@ -155,10 +155,11 @@ def train(
     verbose: bool = True,
     *,
     strict_catalogue: bool = True,
+    include_variants: bool = False,
 ) -> dict:
     if classes is not None and (not classes or len({c.strip().casefold() for c in classes}) != len(classes)):
         raise ValueError("classes must be omitted or be a non-empty list of unique labels")
-    raw, y, groups, info = load_dataset(csv_path, classes, strict_catalogue=strict_catalogue)
+    raw, y, groups, info = load_dataset(csv_path, classes, strict_catalogue=strict_catalogue, include_variants=include_variants)
     counts = {label: int(np.sum(y == label)) for label in np.unique(y)}
     too_small = sorted(label for label in np.unique(y) if counts.get(label, 0) < 3)
     if too_small:
@@ -274,8 +275,10 @@ def main() -> None:
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--classes", nargs="+", default=DEFAULT_CLASSES,
                     help="optional subset of catalogue class names/approved aliases (defaults to all represented single-hand classes)")
+    ap.add_argument("--include-variants", action="store_true",
+                    help="train folder variants (e.g. Katakamukha_1/2/3) as their shared mudra")
     args = ap.parse_args()
-    train(args.csv, args.classes, args.out)
+    train(args.csv, args.classes, args.out, include_variants=args.include_variants)
 
 
 if __name__ == "__main__":

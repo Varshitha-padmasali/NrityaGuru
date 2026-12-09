@@ -17,7 +17,7 @@ import { IconSearch } from "@/components/ui/Icons";
 import { ConceptResults } from "./ConceptResults";
 import { TutorExplanation } from "./TutorExplanation";
 
-const EXAMPLES = ["Krishna is singing and dancing in the garden.", "The lotus blooms by the river.", "A peacock dances in the rain."];
+const EXAMPLES = ["A peacock stands near the river under the moon.", "The lotus blooms by the river.", "A bee flies to a flower in the forest."];
 
 export function LearnWorkspace() {
   const [text, setText] = useState("");
@@ -109,7 +109,7 @@ export function LearnWorkspace() {
           maxLength={MAX_QUERY_LENGTH}
           aria-describedby={`learn-help${validationError ? " learn-error" : ""}`}
           aria-invalid={validationError ? true : undefined}
-          placeholder="e.g. Krishna is singing and dancing in the garden."
+          placeholder="e.g. A peacock stands near the river under the moon."
           className="mt-4 w-full resize-y rounded-xl border border-line bg-ivory/60 px-4 py-3 text-lg text-ink placeholder:text-ink-muted/60 focus:border-gold focus:outline-none"
         />
         <div className="mt-2 flex items-center justify-between text-xs text-ink-muted">

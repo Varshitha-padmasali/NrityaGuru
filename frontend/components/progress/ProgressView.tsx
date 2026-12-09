@@ -59,11 +59,44 @@ export function ProgressView() {
     }))
     .filter((g) => g.points.length >= 2);
 
+  // Recognition trend: works for single mudras, which have no DTW sequence to compare with.
+  const recognitionTrends = byReference
+    .map((g) => ({
+      ...g,
+      points: g.entries
+        .filter((e) => e.status === "evaluated" && typeof e.target_match_rate === "number")
+        .sort((a, b) => a.created_at.localeCompare(b.created_at))
+        .map((e) => Math.round((e.target_match_rate as number) * 100)),
+    }))
+    .filter((g) => g.points.length >= 2);
+
   const visible = referenceFilter === "all" ? sessions : sessions.filter((s) => String(s.reference_id) === String(referenceFilter));
 
   return (
     <div className="space-y-10">
       <Notice tone="warning">Development history is shared by everyone using this installation. It is not private user progress.</Notice>
+      {recognitionTrends.length > 0 ? (
+        <section aria-labelledby="recognition-heading">
+          <h2 id="recognition-heading" className="mb-1 font-display text-3xl font-semibold text-maroon-dark">
+            Recognition per attempt
+          </h2>
+          <p className="mb-4 text-sm text-ink-muted">Share of frames with a hand that the model labelled as the mudra you were practising. It is a model output, not a mark for your dancing.</p>
+          <div className="grid gap-4 md:grid-cols-2">
+            {recognitionTrends.map((t) => (
+              <Card key={t.id} className="p-5">
+                <div className="flex items-baseline justify-between gap-3">
+                  <p className="font-semibold text-ink">{t.name}</p>
+                  <span className="text-xs text-ink-muted">{t.points.length} attempts</span>
+                </div>
+                <TrendSparkline points={t.points} label={`Recognition trend for ${t.name}`} />
+                <p className="text-sm text-ink-muted">
+                  Latest {t.points[t.points.length - 1]}% vs first {t.points[0]}%.
+                </p>
+              </Card>
+            ))}
+          </div>
+        </section>
+      ) : null}
       <section aria-labelledby="trends-heading">
         <h2 id="trends-heading" className="mb-1 font-display text-3xl font-semibold text-maroon-dark">
           Trends
@@ -140,6 +173,12 @@ export function ProgressView() {
                         {s.top_label}
                         {s.top_confidence !== null ? <span className="font-normal text-ink-muted"> · {formatProbability(s.top_confidence)}</span> : null}
                       </dd>
+                    </div>
+                  ) : null}
+                  {typeof s.target_match_rate === "number" ? (
+                    <div>
+                      <dt className="text-ink-muted">Matched target</dt>
+                      <dd className="font-semibold text-ink">{Math.round(s.target_match_rate * 100)}% of frames</dd>
                     </div>
                   ) : null}
                   {s.dtw_normalized !== null ? (

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 from functools import lru_cache
+import logging
 from pathlib import Path
 import sys
 
@@ -21,6 +22,7 @@ from app.core.config import Settings
 from app.db.models import Movement, Mudra, PracticeSession, ReferenceSequence
 from app.repositories.session_repository import save_evaluation_result
 from app.schemas.evaluation import (
+    Deviation,
     DtwSummary,
     EvaluationResult,
     FrameInterval,
@@ -28,9 +30,12 @@ from app.schemas.evaluation import (
     PredictedLabel,
 )
 
-PROJECT_ROOT = Path(__file__).resolve().parents[4]
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
+
+
+logger = logging.getLogger(__name__)
 
 
 class PracticeEvaluationUnavailable(RuntimeError):
@@ -48,9 +53,48 @@ def _trusted_evaluation_modules():
 
 
 @lru_cache(maxsize=2)
+def _load_two_hand_cached(path: str, mtime_ns: int):
+    from evaluation_module.mudra_mlp.two_hand import load_bundle
+
+    return load_bundle(path)
+
+
+def two_hand_bundle(settings: Settings) -> dict | None:
+    """The optional double-hand model, stored next to the single-hand one."""
+    if not settings.nrityaguru_mlp_bundle:
+        return None
+    path = Path(settings.nrityaguru_mlp_bundle).with_name("mudra_two_hand.joblib")
+    if not path.is_file():
+        return None
+    try:
+        return _load_two_hand_cached(str(path.resolve()), path.stat().st_mtime_ns)
+    except Exception:
+        return None
+
+
+@lru_cache(maxsize=2)
 def _load_bundle_cached(path: str, mtime_ns: int):
     _, _, load_bundle, _, _ = _trusted_evaluation_modules()
     return load_bundle(path)
+
+
+def loaded_model_info(settings: Settings) -> tuple[set[str], str | None]:
+    """(class names, model version) of a usable evaluator, or (empty set, None)."""
+    if not settings.evaluation_runtime_verified or not settings.nrityaguru_hand_task or not settings.nrityaguru_mlp_bundle:
+        return set(), None
+    task_path = Path(settings.nrityaguru_hand_task)
+    model_path = Path(settings.nrityaguru_mlp_bundle)
+    if not task_path.is_file() or not model_path.is_file():
+        return set(), None
+    try:
+        bundle = _load_bundle_cached(str(model_path.resolve()), model_path.stat().st_mtime_ns)
+        classes = set(bundle["metadata"]["classes"])
+        double = two_hand_bundle(settings)
+        if double is not None:
+            classes |= set(double["metadata"]["classes"])
+        return classes, bundle["metadata"]["model_version"]
+    except Exception:
+        return set(), None
 
 
 def _make_landmarker(task_path: str):
@@ -91,7 +135,14 @@ def evaluate_video(path: str | Path, session: PracticeSession, db: Session, sett
         if session.movement_id:
             raise PracticeEvaluationUnavailable("movement_classifier_not_available")
 
-        reference = db.scalars(
+        double = two_hand_bundle(settings)
+        if double is not None and target.name not in double["metadata"]["classes"]:
+            double = None
+        if double is not None:
+            from evaluation_module.mudra_mlp.two_hand import predict as predict_two_hands
+        model_version = (double or bundle)["metadata"]["model_version"]
+
+        reference = None if double is not None else db.scalars(
             select(ReferenceSequence)
             .where(
                 ReferenceSequence.review_status == "teacher_verified",
@@ -109,7 +160,7 @@ def evaluate_video(path: str | Path, session: PracticeSession, db: Session, sett
             landmarker.close()
             capture.release()
             raise PracticeEvaluationUnavailable("video_decode_failed")
-        fps = float(capture.get(cv2.CAP_PROP_FPS))
+        fps = source_fps  # measured by the upload check; WebM headers are unreliable
         sample_interval = max(1, round(fps / 5))
         frame_index = 0
         analyzed = 0
@@ -137,6 +188,15 @@ def evaluate_video(path: str | Path, session: PracticeSession, db: Session, sett
                     coords = np.asarray([[lm.x * bgr.shape[1], lm.y * bgr.shape[0], lm.z * bgr.shape[1]] for lm in landmarks], dtype=float)
                     score = float(handedness[0].score) if handedness else 0.0
                     hands.append((score, coords))
+                if double is not None:
+                    try:
+                        label, score = predict_two_hands(double, [item[1] for item in hands])
+                    except ValueError:
+                        continue
+                    learner_features.append(None)  # counted as a hand frame; no DTW for two hands
+                    if label:
+                        frame_predictions.append((current, label, score))
+                    continue
                 _, coords = max(hands, key=lambda item: item[0])
                 predicted = predict_hand(bundle, coords)
                 try:
@@ -185,6 +245,28 @@ def evaluate_video(path: str | Path, session: PracticeSession, db: Session, sett
                 path_length=len(aligned.path),
             )
 
+        # Report only what the classifier measured: other labels it saw, and weak coverage.
+        matched = sum(1 for _, label, _ in frame_predictions if label == target.name)
+        deviations = []
+        for number, item in enumerate(
+            sorted((p for p in predictions if p.label != target.name), key=lambda p: p.interval.start_frame - p.interval.end_frame)[:5]
+        ):
+            deviations.append(Deviation(
+                deviation_id=f"label-{number}",
+                kind="hand_pose",
+                description=f"The classifier labelled this stretch {item.label}, not {target.name}.",
+                interval=item.interval,
+                source_module="mlp",
+            ))
+        predictions = sorted(predictions, key=lambda p: p.interval.start_frame - p.interval.end_frame)[:100]
+        predictions.sort(key=lambda p: p.interval.start_frame)
+
+        warnings = [] if reference is not None else ["No compatible teacher-verified reference sequence exists; DTW was not computed."]
+        if not frame_predictions:
+            warnings.append("A hand was detected, but the model was not confident about any mudra.")
+        warnings.append("The model was trained on still photos from one dataset; its accuracy on webcam video has not been measured.")
+        coverage = len(learner_features) / analyzed
+
         result = EvaluationResult(
             schema_version="1.0",
             session_id=session.id,
@@ -193,16 +275,18 @@ def evaluate_video(path: str | Path, session: PracticeSession, db: Session, sett
             expected_labels=expected,
             predicted_labels=predictions,
             dtw=dtw_result,
+            deviations=deviations,
+            target_match_rate=matched / len(learner_features),
             landmark_quality=LandmarkQuality(
-                hand_detection_rate=len(learner_features) / analyzed,
+                hand_detection_rate=coverage,
                 frames_total=frame_index,
                 frames_analysed=analyzed,
                 frames_with_landmarks=len(learner_features),
-                reliable=bool(learner_features),
+                reliable=coverage >= 0.5,
                 notes=["MediaPipe Hands detected one or more hands in analyzed frames."],
             ),
-            warnings=[] if reference is not None else ["No compatible teacher-verified reference sequence exists; DTW was not computed."],
-            mlp_model_version=bundle["metadata"]["model_version"],
+            warnings=warnings,
+            mlp_model_version=model_version,
             source_fps=source_fps,
             created_at=datetime.now(timezone.utc),
         )
@@ -215,5 +299,6 @@ def evaluate_video(path: str | Path, session: PracticeSession, db: Session, sett
         raise
     except Exception as exc:
         db.rollback()
-        # Do not leak native/runtime exception details through the API.
+        # Do not leak native/runtime exception details through the API; keep them in the server log.
+        logger.error("Practice evaluation failed: %s", type(exc).__name__)
         raise PracticeEvaluationUnavailable("evaluator_runtime_error") from exc

@@ -25,6 +25,13 @@ class ProgressEntryOut(BaseModel):
     top_label: str | None = None
     top_confidence: float | None = None
     feedback_summary: str | None = None
+    target_match_rate: float | None = None
+
+
+class SessionFeedbackOut(BaseModel):
+    text: str
+    model_name: str
+    created_at: datetime
 
 
 class ProgressResponse(BaseModel):

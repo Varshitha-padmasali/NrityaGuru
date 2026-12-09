@@ -12,6 +12,8 @@ export interface ProgressEntry {
   top_label: string | null;
   top_confidence: number | null;
   feedback_summary: string | null;
+  /** Share (0..1) of hand frames the model labelled as the practised mudra. */
+  target_match_rate?: number | null;
 }
 
 export interface ProgressResponse {

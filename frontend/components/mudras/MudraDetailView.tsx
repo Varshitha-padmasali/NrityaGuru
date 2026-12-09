@@ -63,6 +63,12 @@ export function MudraDetailView() {
           <div className="overflow-hidden rounded-3xl border border-line bg-paper shadow-[var(--shadow-card)]">
             <MudraImage src={mudra.reference_image_path} name={mudra.name} className="aspect-square w-full" />
           </div>
+          {mudra.reference_image_path ? (
+            <p className="mt-3 text-xs text-ink-muted">
+              Photo: <a href="https://www.kaggle.com/datasets/onkarpathrikar/bharatanatyam-mudra-dataset-master-bm" target="_blank" rel="noreferrer" className="underline">Bharatanatyam Mudra Dataset</a>,{" "}
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer" className="underline">CC BY-SA 4.0</a> (resized). Photo choices await teacher review.
+            </p>
+          ) : null}
           {mudra.source ? <p className="mt-3 text-sm text-ink-muted">Source: {mudra.source.source_name}</p> : null}
         </div>
 

@@ -22,7 +22,7 @@ def test_real_seed_files_are_valid():
     assert len({mudra.id for mudra in bundle.mudras}) == 52
     assert len({mudra.name.casefold() for mudra in bundle.mudras}) == 52
     assert len(bundle.movements) == 0  # nothing verified yet; none invented
-    assert len(bundle.mappings) == 6
+    assert len(bundle.mappings) == 109
 
 
 def test_dataset_crosswalk_maps_observed_folders_without_collapsing_variants():

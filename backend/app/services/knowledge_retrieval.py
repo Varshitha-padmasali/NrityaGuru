@@ -123,7 +123,7 @@ def mudra_to_out(m: Mudra, assets_dir: Path = DEFAULT_ASSETS_DIR) -> MudraOut:
             "image_count": int(row.get("image_count", 0)),
             "mapping_status": row["mapping_status"],
         } for row in dataset_classes],
-        # The repository has a training pipeline but no loaded inference model/API artifact.
+        # The API layer sets this from the installed model.
         recognition_supported=False,
         source=source_to_out(m.source),
         verification_status=m.verification_status,

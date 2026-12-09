@@ -4,11 +4,13 @@ import logging
 from starlette.responses import JSONResponse
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 from app.api import feedback, health, knowledge, practice, tutor
 from app.core.config import Settings, get_settings
 from app.core.errors import register_exception_handlers
 from app.core.logging import configure_logging
+from app.db.seed import DEFAULT_ASSETS_DIR
 
 logger = logging.getLogger(__name__)
 MAX_UPLOAD_REQUEST_BYTES = 101 * 1024 * 1024
@@ -103,6 +105,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(tutor.router)
     app.include_router(feedback.router)
     app.include_router(practice.router)
+
+    # Curated reference photos only (paths stored as "reference/<mudra_id>.jpg").
+    app.mount("/reference", StaticFiles(directory=DEFAULT_ASSETS_DIR / "reference", check_dir=False), name="reference")
 
     logger.info("Started %s (env=%s)", settings.app_name, settings.app_env)
     return app

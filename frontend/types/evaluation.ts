@@ -44,6 +44,8 @@ export interface EvaluationResult {
   predictions: Prediction[];
   dtw: DtwResult | null;
   frames_total: number;
+  /** Frames actually sampled for analysis (a subset of frames_total). */
+  frames_analysed?: number | null;
   frames_with_landmarks: number;
   fps: number | null;
   deviations: Deviation[];

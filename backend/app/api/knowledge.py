@@ -8,6 +8,7 @@ from app.db.database import get_db
 from app.repositories import knowledge_repository as repo
 from app.schemas.knowledge import MovementOut, MudraOut, RetrievalResponse, RetrieveRequest
 from app.services.knowledge_retrieval import movement_to_out, mudra_to_out, retrieve_for_text
+from app.services.practice_evaluator import loaded_model_info
 
 router = APIRouter(prefix="/api", tags=["knowledge"])
 
@@ -46,7 +47,8 @@ def list_mudras(
         limit=limit,
         offset=offset,
     )
-    return [mudra_to_out(m) for m in rows]
+    supported, _ = loaded_model_info(settings)
+    return [mudra_to_out(m).model_copy(update={"recognition_supported": m.name in supported}) for m in rows]
 
 
 @router.get("/mudras/{mudra_id}", response_model=MudraOut)
@@ -63,7 +65,8 @@ def get_mudra(
     if mudra is None:
         # Same answer for "does not exist" and "exists but not verified": no information leak.
         raise HTTPException(status_code=404, detail="Mudra not found.")
-    return mudra_to_out(mudra)
+    supported, _ = loaded_model_info(settings)
+    return mudra_to_out(mudra).model_copy(update={"recognition_supported": mudra.name in supported})
 
 
 @router.get("/movements", response_model=list[MovementOut])

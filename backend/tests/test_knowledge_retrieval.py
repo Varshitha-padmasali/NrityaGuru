@@ -50,7 +50,8 @@ def test_explicit_mapping_returns_reference_with_provenance(db_session):
     assert ref.source.source_name.startswith("List of mudras")
     assert ref.mapping_source.id == "src_wikipedia_mudra_list"
     assert any("not yet cross-checked" in n for n in ref.limitations)
-    assert any("No reference image" in n for n in ref.limitations)
+    assert ref.reference_media_path == "reference/mudra_pataka.jpg"
+    assert not any("No reference image" in n for n in ref.limitations)
     assert _concept(resp, "river").contains_unverified is True
 
 
