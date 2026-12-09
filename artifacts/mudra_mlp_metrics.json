@@ -1,0 +1,1620 @@
+{
+  "metrics": {
+    "test_accuracy": 0.9022591055786077,
+    "test_macro_precision": 0.9029689553325857,
+    "test_macro_recall": 0.9052736622879467,
+    "test_macro_f1": 0.9028471771043044,
+    "test_weighted_f1": 0.9027154024860967,
+    "chance_level_accuracy": 0.037037037037037035,
+    "per_class": {
+      "Allapadma": {
+        "precision": 0.8333333333333334,
+        "recall": 0.8771929824561403,
+        "f1-score": 0.8547008547008547,
+        "support": 57.0
+      },
+      "Arala": {
+        "precision": 0.9066666666666666,
+        "recall": 0.8607594936708861,
+        "f1-score": 0.8831168831168831,
+        "support": 79.0
+      },
+      "Ardhachandra": {
+        "precision": 0.9152542372881356,
+        "recall": 0.9818181818181818,
+        "f1-score": 0.9473684210526315,
+        "support": 55.0
+      },
+      "Ardhapataka": {
+        "precision": 0.7352941176470589,
+        "recall": 0.9090909090909091,
+        "f1-score": 0.8130081300813008,
+        "support": 55.0
+      },
+      "Bhramara": {
+        "precision": 0.8363636363636363,
+        "recall": 0.8846153846153846,
+        "f1-score": 0.8598130841121495,
+        "support": 52.0
+      },
+      "Chandrakala": {
+        "precision": 0.9622641509433962,
+        "recall": 0.8793103448275862,
+        "f1-score": 0.918918918918919,
+        "support": 58.0
+      },
+      "Chatura": {
+        "precision": 0.9696969696969697,
+        "recall": 0.9846153846153847,
+        "f1-score": 0.9770992366412213,
+        "support": 65.0
+      },
+      "Hamsapaksha": {
+        "precision": 0.8518518518518519,
+        "recall": 0.7840909090909091,
+        "f1-score": 0.8165680473372781,
+        "support": 88.0
+      },
+      "Hamsasya": {
+        "precision": 0.8113207547169812,
+        "recall": 0.8958333333333334,
+        "f1-score": 0.8514851485148515,
+        "support": 96.0
+      },
+      "Kangula": {
+        "precision": 0.9295774647887324,
+        "recall": 0.9041095890410958,
+        "f1-score": 0.9166666666666666,
+        "support": 73.0
+      },
+      "Kapitha": {
+        "precision": 0.9090909090909091,
+        "recall": 0.8536585365853658,
+        "f1-score": 0.8805031446540881,
+        "support": 82.0
+      },
+      "Kartarimukha": {
+        "precision": 0.9550561797752809,
+        "recall": 0.9139784946236559,
+        "f1-score": 0.9340659340659341,
+        "support": 93.0
+      },
+      "Katakamukha": {
+        "precision": 0.9310344827586207,
+        "recall": 0.9,
+        "f1-score": 0.9152542372881356,
+        "support": 210.0
+      },
+      "Mayura": {
+        "precision": 0.9841269841269841,
+        "recall": 0.9841269841269841,
+        "f1-score": 0.9841269841269841,
+        "support": 63.0
+      },
+      "Mrigasirsha": {
+        "precision": 0.825,
+        "recall": 0.868421052631579,
+        "f1-score": 0.8461538461538461,
+        "support": 76.0
+      },
+      "Mukula": {
+        "precision": 0.9518072289156626,
+        "recall": 0.9186046511627907,
+        "f1-score": 0.9349112426035503,
+        "support": 86.0
+      },
+      "Mushti": {
+        "precision": 1.0,
+        "recall": 0.9272727272727272,
+        "f1-score": 0.9622641509433962,
+        "support": 55.0
+      },
+      "Padmakosha": {
+        "precision": 0.8793103448275862,
+        "recall": 0.9272727272727272,
+        "f1-score": 0.9026548672566371,
+        "support": 55.0
+      },
+      "Pataka": {
+        "precision": 0.8987341772151899,
+        "recall": 0.9861111111111112,
+        "f1-score": 0.9403973509933775,
+        "support": 72.0
+      },
+      "Sarpasirsha": {
+        "precision": 0.9764705882352941,
+        "recall": 0.9120879120879121,
+        "f1-score": 0.9431818181818182,
+        "support": 91.0
+      },
+      "Shikhara": {
+        "precision": 0.9705882352941176,
+        "recall": 0.9295774647887324,
+        "f1-score": 0.9496402877697842,
+        "support": 71.0
+      },
+      "Simhamukham": {
+        "precision": 0.8349514563106796,
+        "recall": 0.9347826086956522,
+        "f1-score": 0.882051282051282,
+        "support": 92.0
+      },
+      "Suchi": {
+        "precision": 0.8588235294117647,
+        "recall": 0.9125,
+        "f1-score": 0.8848484848484849,
+        "support": 80.0
+      },
+      "Sukhatunda": {
+        "precision": 0.8888888888888888,
+        "recall": 0.8470588235294118,
+        "f1-score": 0.8674698795180723,
+        "support": 85.0
+      },
+      "Tamrachuda": {
+        "precision": 0.8777777777777778,
+        "recall": 0.9294117647058824,
+        "f1-score": 0.9028571428571428,
+        "support": 85.0
+      },
+      "Tripataka": {
+        "precision": 0.9358974358974359,
+        "recall": 0.8295454545454546,
+        "f1-score": 0.8795180722891566,
+        "support": 88.0
+      },
+      "Trishula": {
+        "precision": 0.9509803921568627,
+        "recall": 0.9065420560747663,
+        "f1-score": 0.9282296650717703,
+        "support": 107.0
+      },
+      "accuracy": 0.9022591055786077,
+      "macro avg": {
+        "precision": 0.9029689553325857,
+        "recall": 0.9052736622879467,
+        "f1-score": 0.9028471771043044,
+        "support": 2169.0
+      },
+      "weighted avg": {
+        "precision": 0.9055002715630562,
+        "recall": 0.9022591055786077,
+        "f1-score": 0.9027154024860967,
+        "support": 2169.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        50,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        68,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        54,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        50,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        46,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        3,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        51,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        1,
+        3,
+        0,
+        0,
+        69,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        7,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        86,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        66,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        70,
+        0,
+        5,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        85,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        5,
+        0,
+        0,
+        2,
+        2,
+        1,
+        2,
+        0,
+        189,
+        0,
+        3,
+        0,
+        0,
+        2,
+        0,
+        1,
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        62,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        66,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        3,
+        1,
+        0,
+        1,
+        0,
+        0,
+        79,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        51,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        51,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        71,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        6,
+        83,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        3,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        66,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        86,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        73,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        5,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        72,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        79,
+        0,
+        0
+      ],
+      [
+        3,
+        2,
+        0,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        73,
+        2
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        97
+      ]
+    ],
+    "confusion_matrix_labels": [
+      "Allapadma",
+      "Arala",
+      "Ardhachandra",
+      "Ardhapataka",
+      "Bhramara",
+      "Chandrakala",
+      "Chatura",
+      "Hamsapaksha",
+      "Hamsasya",
+      "Kangula",
+      "Kapitha",
+      "Kartarimukha",
+      "Katakamukha",
+      "Mayura",
+      "Mrigasirsha",
+      "Mukula",
+      "Mushti",
+      "Padmakosha",
+      "Pataka",
+      "Sarpasirsha",
+      "Shikhara",
+      "Simhamukham",
+      "Suchi",
+      "Sukhatunda",
+      "Tamrachuda",
+      "Tripataka",
+      "Trishula"
+    ]
+  },
+  "metadata": {
+    "model_version": "0.2-prototype",
+    "feature_schema_version": "hand-v1",
+    "runtime_versions": {
+      "numpy": "1.26.4",
+      "scikit_learn": "1.5.2",
+      "joblib": "1.4.2"
+    },
+    "trained_utc": "2026-12-08T17:02:31+00:00",
+    "classes": [
+      "Allapadma",
+      "Arala",
+      "Ardhachandra",
+      "Ardhapataka",
+      "Bhramara",
+      "Chandrakala",
+      "Chatura",
+      "Hamsapaksha",
+      "Hamsasya",
+      "Kangula",
+      "Kapitha",
+      "Kartarimukha",
+      "Katakamukha",
+      "Mayura",
+      "Mrigasirsha",
+      "Mukula",
+      "Mushti",
+      "Padmakosha",
+      "Pataka",
+      "Sarpasirsha",
+      "Shikhara",
+      "Simhamukham",
+      "Suchi",
+      "Sukhatunda",
+      "Tamrachuda",
+      "Tripataka",
+      "Trishula"
+    ],
+    "feature_names": [
+      "x0",
+      "y0",
+      "z0",
+      "x1",
+      "y1",
+      "z1",
+      "x2",
+      "y2",
+      "z2",
+      "x3",
+      "y3",
+      "z3",
+      "x4",
+      "y4",
+      "z4",
+      "x5",
+      "y5",
+      "z5",
+      "x6",
+      "y6",
+      "z6",
+      "x7",
+      "y7",
+      "z7",
+      "x8",
+      "y8",
+      "z8",
+      "x9",
+      "y9",
+      "z9",
+      "x10",
+      "y10",
+      "z10",
+      "x11",
+      "y11",
+      "z11",
+      "x12",
+      "y12",
+      "z12",
+      "x13",
+      "y13",
+      "z13",
+      "x14",
+      "y14",
+      "z14",
+      "x15",
+      "y15",
+      "z15",
+      "x16",
+      "y16",
+      "z16",
+      "x17",
+      "y17",
+      "z17",
+      "x18",
+      "y18",
+      "z18",
+      "x19",
+      "y19",
+      "z19",
+      "x20",
+      "y20",
+      "z20",
+      "dist_thumb_wrist",
+      "dist_index_wrist",
+      "dist_middle_wrist",
+      "dist_ring_wrist",
+      "dist_pinky_wrist",
+      "dist_thumb_index",
+      "dist_thumb_middle",
+      "dist_thumb_ring",
+      "dist_thumb_pinky",
+      "dist_index_middle",
+      "dist_index_ring",
+      "dist_index_pinky",
+      "dist_middle_ring",
+      "dist_middle_pinky",
+      "dist_ring_pinky"
+    ],
+    "seed": 42,
+    "class_count": 27,
+    "strict_catalogue": true,
+    "catalogue_digest": "866854b2065b83d8f2abdd9b472091ebad90018a101aaea4fe4f020da85cb1c0",
+    "dataset_mapping_digest": "cb7112f90c188608591613345f425c2e1e8d5bce807161265859657a7371daa8",
+    "catalogue_class_count": 28,
+    "class_mapping": {
+      "Allapadma": {
+        "mudra_id": "mudra_allapadma",
+        "category": "Asamyuta Hasta",
+        "dataset_folders": [
+          "Alapadmam(1)"
+        ]
+      },
+      "Arala": {
+        "mudra_id": "mudra_arala",
+        "category": "Asamyuta Hasta",
+        "dataset_folders": [
+          "Aralam(1)"
+        ]
+      },
+      "Ardhachandra": {
+        "mudra_id": "mudra_ardhachandra",
+        "category": "Asamyuta Hasta",
+        "dataset_folders": [
+          "Ardhachandran(1)"
+        ]
+      },
+      "Ardhapataka": {
+        "mudra_id": "mudra_ardhapataka",
+        "category": "Asamyuta Hasta",
+        "dataset_folders": [
+          "Ardhapathaka(1)"
+        ]
+      },
+      "Bhramara": {
+        "mudra_id": "mudra_bhramara",
+        "category": "Asamyuta Hasta",
+        "dataset_folders": [
+          "Bramaram(1)"
+        ]
+      },
+      "Chandrakala": {
+        "mudra_id": "mudra_chandrakala",
+        "category": "Asamyuta Hasta",
+        "dataset_folders": [
+          "Chandrakala(1)"
+        ]
+      },
+      "Chatura": {
+        "mudra_id": "mudra_chatura",
+        "category": "Asamyuta Hasta",
+        "dataset_folders": [
+          "Chaturam(1)"
+        ]
+      },
+      "Hamsapaksha": {
+        "mudra_id": "mudra_hamsapaksha",
+        "category": "Asamyuta Hasta",
+        "dataset_folders": [
+          "Hamsapaksha(1)"
+        ]
+      },
+      "Hamsasya": {
+        "mudra_id": "mudra_hamsasya",
+        "category": "Asamyuta Hasta",
+        "dataset_folders": [
+          "Hamsasyam(1)"
+        ]
+      },
+      "Kangula": {
+        "mudra_id": "mudra_kangula",
+        "category": "Asamyuta Hasta",
+        "dataset_folders": [
+          "Kangulam(1)"
+        ]
+      },
+      "Kapitha": {
+        "mudra_id": "mudra_kapitha",
+        "category": "Asamyuta Hasta",
+        "dataset_folders": [
+          "Kapith(1)"
+        ]
+      },
+      "Kartarimukha": {
+        "mudra_id": "mudra_kartarimukha",
+        "category": "Asamyuta Hasta",
+        "dataset_folders": [
+          "Katrimukha(1)"
+        ]
+      },
+      "Katakamukha": {
+        "mudra_id": "mudra_katakamukha",
+        "category": "Asamyuta Hasta",
+        "dataset_folders": [
+          "Katakamukha_1",
+          "Katakamukha_2",
+          "Katakamukha_3"
+        ]
+      },
+      "Mayura": {
+        "mudra_id": "mudra_mayura",
+        "category": "Asamyuta Hasta",
+        "dataset_folders": [
+          "Mayura(1)"
+        ]
+      },
+      "Mrigasirsha": {
+        "mudra_id": "mudra_mrigasirsha",
+        "category": "Asamyuta Hasta",
+        "dataset_folders": [
+          "Mrigasirsha(1)"
+        ]
+      },
+      "Mukula": {
+        "mudra_id": "mudra_mukula",
+        "category": "Asamyuta Hasta",
+        "dataset_folders": [
+          "Mukulam(1)"
+        ]
+      },
+      "Mushti": {
+        "mudra_id": "mudra_mushti",
+        "category": "Asamyuta Hasta",
+        "dataset_folders": [
+          "Mushti(1)"
+        ]
+      },
+      "Padmakosha": {
+        "mudra_id": "mudra_padmakosha",
+        "category": "Asamyuta Hasta",
+        "dataset_folders": [
+          "Padmakosha(1)"
+        ]
+      },
+      "Pataka": {
+        "mudra_id": "mudra_pataka",
+        "category": "Asamyuta Hasta",
+        "dataset_folders": [
+          "Pathaka(1)"
+        ]
+      },
+      "Sarpasirsha": {
+        "mudra_id": "mudra_sarpasirsha",
+        "category": "Asamyuta Hasta",
+        "dataset_folders": [
+          "Sarpasirsha(1)"
+        ]
+      },
+      "Shikhara": {
+        "mudra_id": "mudra_shikhara",
+        "category": "Asamyuta Hasta",
+        "dataset_folders": [
+          "Sikharam(1)"
+        ]
+      },
+      "Simhamukham": {
+        "mudra_id": "mudra_simhamukham",
+        "category": "Asamyuta Hasta",
+        "dataset_folders": [
+          "Simhamukham(1)"
+        ]
+      },
+      "Suchi": {
+        "mudra_id": "mudra_suchi",
+        "category": "Asamyuta Hasta",
+        "dataset_folders": [
+          "Suchi(1)"
+        ]
+      },
+      "Sukhatunda": {
+        "mudra_id": "mudra_sukhatunda",
+        "category": "Asamyuta Hasta",
+        "dataset_folders": [
+          "Shukatundam(1)"
+        ]
+      },
+      "Tamrachuda": {
+        "mudra_id": "mudra_tamrachuda",
+        "category": "Asamyuta Hasta",
+        "dataset_folders": [
+          "Tamarachudam(1)"
+        ]
+      },
+      "Tripataka": {
+        "mudra_id": "mudra_tripataka",
+        "category": "Asamyuta Hasta",
+        "dataset_folders": [
+          "Tripathaka(1)"
+        ]
+      },
+      "Trishula": {
+        "mudra_id": "mudra_trishula",
+        "category": "Asamyuta Hasta",
+        "dataset_folders": [
+          "Trishulam(1)"
+        ]
+      }
+    },
+    "training_folders_by_class": {
+      "Allapadma": [
+        "Alapadmam(1)"
+      ],
+      "Arala": [
+        "Aralam(1)"
+      ],
+      "Ardhachandra": [
+        "Ardhachandran(1)"
+      ],
+      "Ardhapataka": [
+        "Ardhapathaka(1)"
+      ],
+      "Bhramara": [
+        "Bramaram(1)"
+      ],
+      "Chandrakala": [
+        "Chandrakala(1)"
+      ],
+      "Chatura": [
+        "Chaturam(1)"
+      ],
+      "Hamsapaksha": [
+        "Hamsapaksha(1)"
+      ],
+      "Hamsasya": [
+        "Hamsasyam(1)"
+      ],
+      "Kangula": [
+        "Kangulam(1)"
+      ],
+      "Kapitha": [
+        "Kapith(1)"
+      ],
+      "Katakamukha": [
+        "Katakamukha_1",
+        "Katakamukha_2",
+        "Katakamukha_3"
+      ],
+      "Kartarimukha": [
+        "Katrimukha(1)"
+      ],
+      "Mayura": [
+        "Mayura(1)"
+      ],
+      "Mrigasirsha": [
+        "Mrigasirsha(1)"
+      ],
+      "Mukula": [
+        "Mukulam(1)"
+      ],
+      "Mushti": [
+        "Mushti(1)"
+      ],
+      "Padmakosha": [
+        "Padmakosha(1)"
+      ],
+      "Pataka": [
+        "Pathaka(1)"
+      ],
+      "Sarpasirsha": [
+        "Sarpasirsha(1)"
+      ],
+      "Sukhatunda": [
+        "Shukatundam(1)"
+      ],
+      "Shikhara": [
+        "Sikharam(1)"
+      ],
+      "Simhamukham": [
+        "Simhamukham(1)"
+      ],
+      "Suchi": [
+        "Suchi(1)"
+      ],
+      "Tamrachuda": [
+        "Tamarachudam(1)"
+      ],
+      "Tripataka": [
+        "Tripathaka(1)"
+      ],
+      "Trishula": [
+        "Trishulam(1)"
+      ]
+    },
+    "excluded_unreviewed_variant_folders": [],
+    "preprocessing_configuration": {
+      "feature_schema_version": "hand-v1",
+      "input_hand_count": 1,
+      "coordinates_per_hand": 63,
+      "feature_count": 78,
+      "training_mirror_augmentation": true,
+      "image_split_group": "64-bit-dct-perceptual-hash"
+    },
+    "low_confidence_raw_score_threshold": 0.5,
+    "best_config": {
+      "hidden_layer_sizes": [
+        128,
+        64
+      ],
+      "alpha": 0.001
+    },
+    "split_sizes": {
+      "train": 6583,
+      "train_with_mirrored": 13166,
+      "validation": 2214,
+      "test": 2169,
+      "train_perceptual_groups": 5863,
+      "validation_perceptual_groups": 1955,
+      "test_perceptual_groups": 1951
+    },
+    "dataset_report": {
+      "images_in_selected_classes": 15396,
+      "excluded_two_hand_class_rows": 13035,
+      "classes_selected": [
+        "Allapadma",
+        "Arala",
+        "Ardhachandra",
+        "Ardhapataka",
+        "Bhramara",
+        "Chandrakala",
+        "Chatura",
+        "Hamsapaksha",
+        "Hamsasya",
+        "Kangula",
+        "Kapitha",
+        "Kartarimukha",
+        "Katakamukha",
+        "Mayura",
+        "Mrigasirsha",
+        "Mukula",
+        "Mushti",
+        "Padmakosha",
+        "Pataka",
+        "Sarpasirsha",
+        "Shikhara",
+        "Simhamukham",
+        "Suchi",
+        "Sukhatunda",
+        "Tamrachuda",
+        "Tripataka",
+        "Trishula"
+      ],
+      "excluded_unreviewed_variant_rows": 0,
+      "excluded_unreviewed_variant_folders": [],
+      "with_detected_hand": 14417,
+      "dropped_same_file_in_two_classes": 18,
+      "dropped_exact_duplicates": 3433,
+      "dropped_invalid_landmarks": 0,
+      "final_samples": 10966,
+      "unique_perceptual_groups": 9769,
+      "training_folders_by_class": {
+        "Allapadma": [
+          "Alapadmam(1)"
+        ],
+        "Arala": [
+          "Aralam(1)"
+        ],
+        "Ardhachandra": [
+          "Ardhachandran(1)"
+        ],
+        "Ardhapataka": [
+          "Ardhapathaka(1)"
+        ],
+        "Bhramara": [
+          "Bramaram(1)"
+        ],
+        "Chandrakala": [
+          "Chandrakala(1)"
+        ],
+        "Chatura": [
+          "Chaturam(1)"
+        ],
+        "Hamsapaksha": [
+          "Hamsapaksha(1)"
+        ],
+        "Hamsasya": [
+          "Hamsasyam(1)"
+        ],
+        "Kangula": [
+          "Kangulam(1)"
+        ],
+        "Kapitha": [
+          "Kapith(1)"
+        ],
+        "Katakamukha": [
+          "Katakamukha_1",
+          "Katakamukha_2",
+          "Katakamukha_3"
+        ],
+        "Kartarimukha": [
+          "Katrimukha(1)"
+        ],
+        "Mayura": [
+          "Mayura(1)"
+        ],
+        "Mrigasirsha": [
+          "Mrigasirsha(1)"
+        ],
+        "Mukula": [
+          "Mukulam(1)"
+        ],
+        "Mushti": [
+          "Mushti(1)"
+        ],
+        "Padmakosha": [
+          "Padmakosha(1)"
+        ],
+        "Pataka": [
+          "Pathaka(1)"
+        ],
+        "Sarpasirsha": [
+          "Sarpasirsha(1)"
+        ],
+        "Sukhatunda": [
+          "Shukatundam(1)"
+        ],
+        "Shikhara": [
+          "Sikharam(1)"
+        ],
+        "Simhamukham": [
+          "Simhamukham(1)"
+        ],
+        "Suchi": [
+          "Suchi(1)"
+        ],
+        "Tamrachuda": [
+          "Tamarachudam(1)"
+        ],
+        "Tripataka": [
+          "Tripathaka(1)"
+        ],
+        "Trishula": [
+          "Trishulam(1)"
+        ]
+      }
+    },
+    "grid_results": [
+      {
+        "hidden_layer_sizes": [
+          64
+        ],
+        "alpha": 0.0001,
+        "val_macro_f1": 0.8814317437509499,
+        "val_accuracy": 0.8789521228545619
+      },
+      {
+        "hidden_layer_sizes": [
+          64
+        ],
+        "alpha": 0.001,
+        "val_macro_f1": 0.8838766481543842,
+        "val_accuracy": 0.8816621499548328
+      },
+      {
+        "hidden_layer_sizes": [
+          64
+        ],
+        "alpha": 0.01,
+        "val_macro_f1": 0.8883044598469151,
+        "val_accuracy": 0.8843721770551038
+      },
+      {
+        "hidden_layer_sizes": [
+          128,
+          64
+        ],
+        "alpha": 0.0001,
+        "val_macro_f1": 0.8913406878526293,
+        "val_accuracy": 0.8879855465221319
+      },
+      {
+        "hidden_layer_sizes": [
+          128,
+          64
+        ],
+        "alpha": 0.001,
+        "val_macro_f1": 0.8933590579646583,
+        "val_accuracy": 0.8888888888888888
+      },
+      {
+        "hidden_layer_sizes": [
+          128,
+          64
+        ],
+        "alpha": 0.01,
+        "val_macro_f1": 0.8917288353478602,
+        "val_accuracy": 0.8879855465221319
+      }
+    ],
+    "versions": {
+      "python": "3.12.2",
+      "scikit-learn": "1.5.2",
+      "numpy": "1.26.4",
+      "pandas": "2.2.3"
+    },
+    "limitations": [
+      "Perceptual-hash group split; no performer ids, so performer generalisation is untested.",
+      "Static images only; not validated on webcam video.",
+      "MLP scores are raw model outputs, not calibrated probabilities."
+    ]
+  }
+}

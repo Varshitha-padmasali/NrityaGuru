@@ -33,7 +33,8 @@ production session endpoints remain disabled until authentication/ownership is i
 4. Run `powershell -ExecutionPolicy Bypass -File .\start.ps1` (website `http://localhost:3001`, API docs `http://127.0.0.1:8010/docs`).
 
 ### Mudra recognition (practice) needs trained models
-Models are not committed (`artifacts/` is git-ignored). To build them from the Kaggle dataset:
+The trained models are committed in `artifacts/` (they only load with numpy 1.26.4 and scikit-learn 1.5.2 from `requirements.txt`).
+To rebuild them from the Kaggle dataset:
 ```
 python -m evaluation_module.data_prep.extract_hand_landmarks --dataset <dataset dir> --model artifacts/hand_landmarker.task --out artifacts/hand_landmarks.csv
 python -m evaluation_module.mudra_mlp.train --csv artifacts/hand_landmarks.csv --out artifacts --include-variants
