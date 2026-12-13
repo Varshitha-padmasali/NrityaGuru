@@ -9,3 +9,23 @@ node_modules/
 eval_output/
 artifacts/
 evaluation_module/data/
+
+# Python virtual environments
+.venv/
+.venv312/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Frontend dependencies
+node_modules/
+.next/
+
+# Environment variables
+.env
+.env.local
+
+# macOS
+.DS_Store
