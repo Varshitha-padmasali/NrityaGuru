@@ -4,6 +4,9 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { config } from "@/lib/config";
+import { MudraImage } from "@/components/mudras/MudraImage";
+import { listPracticeReferences } from "@/services/practice-service";
+import { useApiQuery } from "@/hooks/useApiQuery";
 
 type Prediction = {
   label: string;
@@ -37,6 +40,16 @@ export default function VideoAnalysisPage() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [currentTime, setCurrentTime] = useState(0);
 
+  const references = useApiQuery(
+    (signal) => listPracticeReferences(signal), []
+  );
+
+  function mudraImage(label: string) {
+    return references.data?.find(
+      r => r.name.toLowerCase() === label.toLowerCase()
+    )?.image_url ?? null;
+  }
+
   const activeFrame = result?.frames
     .filter(f => f.timestamp <= currentTime)
     .at(-1);
@@ -56,6 +69,57 @@ export default function VideoAnalysisPage() {
 
     return () => URL.revokeObjectURL(url);
   }, [file]);
+
+  function downloadReport() {
+    if (!result) return;
+
+    const rows = [
+      ["Frame", "Timestamp (s)", "Hands Detected",
+       "Mudra Candidate", "Raw Score (%)", "Type", "Status"]
+    ];
+
+    for (const frame of result.frames) {
+      if (frame.predictions.length === 0) {
+        rows.push([
+          String(frame.frame),
+          String(frame.timestamp),
+          String(frame.hands_detected),
+          "", "", "", frame.status
+        ]);
+      }
+
+      for (const prediction of frame.predictions) {
+        rows.push([
+          String(frame.frame),
+          String(frame.timestamp),
+          String(frame.hands_detected),
+          prediction.label,
+          (prediction.confidence * 100).toFixed(2),
+          prediction.type,
+          frame.status
+        ]);
+      }
+    }
+
+    const csv = rows.map(row =>
+      row.map(value =>
+        '"' + value.replace(/"/g, '""') + '"'
+      ).join(",")
+    ).join("\\n");
+
+    const blob = new Blob([csv], {
+      type: "text/csv;charset=utf-8;"
+    });
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "NrityaGuru_Video_Analysis.csv";
+    link.click();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
 
   async function analyze() {
     if (!file || loading) return;
@@ -162,7 +226,13 @@ export default function VideoAnalysisPage() {
 
               {activeFrame?.predictions.length ? (
                 activeFrame.predictions.map((prediction, i) => (
-                  <div key={i} className="mt-3">
+                  <div key={i} className="mt-3 flex items-center gap-4">
+                    <MudraImage
+                      src={mudraImage(prediction.label)}
+                      name={prediction.label}
+                      className="h-28 w-28 shrink-0 rounded-xl bg-white object-contain"
+                    />
+                    <div>
                     <p className="text-2xl font-bold">
                       {prediction.label}
                     </p>
@@ -170,6 +240,7 @@ export default function VideoAnalysisPage() {
                       Raw score: {(prediction.confidence * 100).toFixed(1)}%
                       {" · "}{prediction.type}
                     </p>
+                    </div>
                   </div>
                 ))
               ) : (
@@ -263,9 +334,18 @@ export default function VideoAnalysisPage() {
       {result && (
         <section className="space-y-6">
 
-          <h2 className="font-display text-3xl text-maroon-dark">
-            Recognition Results
-          </h2>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="font-display text-3xl text-maroon-dark">
+              Recognition Results
+            </h2>
+
+            <button
+              onClick={downloadReport}
+              className="rounded-xl bg-maroon px-5 py-3 font-semibold text-white"
+            >
+              Download CSV Report
+            </button>
+          </div>
 
           <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
             {[
