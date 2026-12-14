@@ -107,7 +107,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(practice.router)
 
     # Curated reference photos only (paths stored as "reference/<mudra_id>.jpg").
+
     app.mount("/reference", StaticFiles(directory=DEFAULT_ASSETS_DIR / "reference", check_dir=False), name="reference")
+    app.mount("/mudras", StaticFiles(directory=DEFAULT_ASSETS_DIR / "mudras", check_dir=False), name="mudra_images")
 
     logger.info("Started %s (env=%s)", settings.app_name, settings.app_env)
     return app

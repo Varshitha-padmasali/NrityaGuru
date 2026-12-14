@@ -19,7 +19,7 @@
     ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_pataka.jpg",
+    "reference_image_path": "mudras/pataka.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Meaning and usages copied as facts from the Wikipedia list (secondary source). Not yet cross-checked against Abhinaya Darpana or a teacher. Hand-position description and image intentionally left empty until verified. Any legacy model label is retained only as a project spelling alias; dataset folders are mapped separately in dataset_mapping.json and are not teacher-verified."
@@ -43,7 +43,7 @@
     ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_tripataka.jpg",
+    "reference_image_path": "mudras/tripataka.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Same status as Pataka: secondary source only, awaiting cross-check. Any legacy model label is retained only as a project spelling alias; dataset folders are mapped separately in dataset_mapping.json and are not teacher-verified."
@@ -67,7 +67,7 @@
     ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_ardhapataka.jpg",
+    "reference_image_path": "mudras/ardhapataka.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Same status as Pataka: secondary source only, awaiting cross-check. Any legacy model label is retained only as a project spelling alias; dataset folders are mapped separately in dataset_mapping.json and are not teacher-verified."
@@ -91,7 +91,7 @@
     ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_kartarimukha.jpg",
+    "reference_image_path": "mudras/kartarimukha.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
@@ -113,7 +113,7 @@
     ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_mayura.jpg",
+    "reference_image_path": "mudras/mayura.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
@@ -136,7 +136,7 @@
     ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_ardhachandra.jpg",
+    "reference_image_path": "mudras/ardhachandra.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
@@ -152,7 +152,7 @@
     ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_arala.jpg",
+    "reference_image_path": "mudras/arala.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
@@ -170,7 +170,7 @@
     ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_sukhatunda.jpg",
+    "reference_image_path": "mudras/shukatunda.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
@@ -191,7 +191,7 @@
     ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_mushti.jpg",
+    "reference_image_path": "mudras/mushti.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
@@ -217,7 +217,7 @@
     ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_shikhara.jpg",
+    "reference_image_path": "mudras/shikhara.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
@@ -239,7 +239,7 @@
     ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_kapitha.jpg",
+    "reference_image_path": "mudras/kapittha.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
@@ -259,7 +259,7 @@
     ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_katakamukha.jpg",
+    "reference_image_path": "mudras/katakamukha.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
@@ -287,7 +287,7 @@
     ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_suchi.jpg",
+    "reference_image_path": "mudras/suchi.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
@@ -303,7 +303,7 @@
     ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_chandrakala.jpg",
+    "reference_image_path": "mudras/chandrakala.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
@@ -323,7 +323,7 @@
     ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_padmakosha.jpg",
+    "reference_image_path": "mudras/padmakosha.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
@@ -341,7 +341,7 @@
     ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_sarpasirsha.jpg",
+    "reference_image_path": "mudras/sarpashirsa.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
@@ -364,7 +364,7 @@
     ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_mrigasirsha.jpg",
+    "reference_image_path": "mudras/mrigashirsha.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
@@ -389,7 +389,7 @@
     ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_simhamukham.jpg",
+    "reference_image_path": "mudras/simhamukha.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
@@ -407,7 +407,7 @@
     ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_kangula.jpg",
+    "reference_image_path": "mudras/kangula.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
@@ -429,7 +429,7 @@
     ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_allapadma.jpg",
+    "reference_image_path": "mudras/alapadma.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
@@ -448,7 +448,7 @@
     ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_chatura.jpg",
+    "reference_image_path": "mudras/chatura.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
@@ -467,7 +467,7 @@
     ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_bhramara.jpg",
+    "reference_image_path": "mudras/bhramara.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
@@ -486,7 +486,7 @@
     ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_hamsasya.jpg",
+    "reference_image_path": "mudras/hamsasya.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
@@ -505,7 +505,7 @@
     ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_hamsapaksha.jpg",
+    "reference_image_path": "mudras/hamsapaksha.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
@@ -524,7 +524,7 @@
     ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
+    "reference_image_path": "mudras/samdamsha.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
@@ -542,7 +542,7 @@
     ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_mukula.jpg",
+    "reference_image_path": "mudras/mukula.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
@@ -561,7 +561,7 @@
     ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_tamrachuda.jpg",
+    "reference_image_path": "mudras/tamrachuda.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
@@ -580,7 +580,7 @@
     ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_trishula.jpg",
+    "reference_image_path": "mudras/trishula.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
@@ -594,7 +594,7 @@
     "usage": [],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_anjali.jpg",
+    "reference_image_path": "mudras/anjali.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
@@ -608,7 +608,7 @@
     "usage": [],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_kapota.jpg",
+    "reference_image_path": "mudras/kapota.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
@@ -622,7 +622,7 @@
     "usage": [],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_karkata.jpg",
+    "reference_image_path": "mudras/karkata.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
@@ -636,7 +636,7 @@
     "usage": [],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_swastika.jpg",
+    "reference_image_path": "mudras/svastika.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
@@ -650,7 +650,7 @@
     "usage": [],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
+    "reference_image_path": "mudras/dola.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
@@ -664,7 +664,7 @@
     "usage": [],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_puspaputa.jpg",
+    "reference_image_path": "mudras/puspaputa.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
@@ -678,7 +678,7 @@
     "usage": [],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
+    "reference_image_path": "mudras/utsanga.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
@@ -692,7 +692,7 @@
     "usage": [],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_shivlinga.jpg",
+    "reference_image_path": "mudras/sivalinga.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
@@ -706,7 +706,7 @@
     "usage": [],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_katakavardana.jpg",
+    "reference_image_path": "mudras/katakavardhana.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
@@ -720,7 +720,7 @@
     "usage": [],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_kartariswastika.jpg",
+    "reference_image_path": "mudras/kartarisvastika.png",
     "source_id": "src_ncert_kriti_i_dance",
     "verification_status": "source_cited",
     "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json."
@@ -734,7 +734,7 @@
     "usage": [],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_shakata.jpg",
+    "reference_image_path": "mudras/sakata.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
@@ -748,7 +748,7 @@
     "usage": [],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_shanka.jpg",
+    "reference_image_path": "mudras/sankha.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
@@ -762,7 +762,7 @@
     "usage": [],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_chakra.jpg",
+    "reference_image_path": "mudras/chakra.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
@@ -776,7 +776,7 @@
     "usage": [],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_samputa.jpg",
+    "reference_image_path": "mudras/samputa.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
@@ -790,7 +790,7 @@
     "usage": [],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_pasha.jpg",
+    "reference_image_path": "mudras/pasa.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
@@ -804,7 +804,7 @@
     "usage": [],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_keelaka.jpg",
+    "reference_image_path": "mudras/kilaka.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
@@ -818,7 +818,7 @@
     "usage": [],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_matsya.jpg",
+    "reference_image_path": "mudras/matsya.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
@@ -832,7 +832,7 @@
     "usage": [],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_kurma.jpg",
+    "reference_image_path": "mudras/kurma.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
@@ -846,7 +846,7 @@
     "usage": [],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_varaha.jpg",
+    "reference_image_path": "mudras/varaha.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
@@ -862,7 +862,7 @@
     ],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_garuda.jpg",
+    "reference_image_path": "mudras/garuda.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
@@ -876,7 +876,7 @@
     "usage": [],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_nagabandha.jpg",
+    "reference_image_path": "mudras/nagabandha.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
@@ -890,7 +890,7 @@
     "usage": [],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_khatwa.jpg",
+    "reference_image_path": "mudras/katva.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
@@ -904,7 +904,7 @@
     "usage": [],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": "reference/mudra_berunda.jpg",
+    "reference_image_path": "mudras/bherunda.png",
     "source_id": "src_wikipedia_mudra_list",
     "verification_status": "source_cited",
     "verification_notes": "Name and category: NCERT Kriti-I, Grade 6, Chapter 12. Meaning and usages: Wikipedia 'List of mudras (dance)' (secondary source, read 2026-12-08). Not cross-checked against a primary text or a teacher; hand form is not described."
@@ -918,7 +918,7 @@
     "usage": [],
     "description": null,
     "practice_instructions": null,
-    "reference_image_path": null,
+    "reference_image_path": "mudras/avahitta.png",
     "source_id": "src_ncert_kriti_i_dance",
     "verification_status": "source_cited",
     "verification_notes": "Name and hasta category listed in NCERT Kriti-I, Grade 6, Chapter 12. The name/category are source-cited; hand form, meanings, usages, teacher verification has not been established; candidate dataset folder mappings are recorded separately in dataset_mapping.json."
