@@ -73,7 +73,7 @@ def build_limitations(
     """Plain-language caveats that travel with every retrieved record."""
     notes: list[str] = []
     if status == VerificationStatus.UNVERIFIED:
-        notes.append("This record has no supporting source and is not verified.")
+        notes.append("This association has not been independently verified.")
     elif status == VerificationStatus.SOURCE_CITED:
         notes.append(
             "Taken from a cited source but not yet cross-checked by an expert or a primary text."

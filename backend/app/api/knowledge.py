@@ -2,7 +2,8 @@
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
-from app.api.deps import check_unverified_allowed
+from app.api.deps import check_unverified_allowed, enforce_tutor_rate_limit
+from app.services.mudra_suggestions import suggest_mudras
 from app.core.config import Settings, get_settings
 from app.db.database import get_db
 from app.repositories import knowledge_repository as repo
@@ -83,3 +84,58 @@ def list_movements(
         db, include_unverified=include_unverified, category=category, limit=limit, offset=offset
     )
     return [movement_to_out(m) for m in rows]
+
+
+@router.post(
+    "/knowledge/suggest",
+    dependencies=[Depends(enforce_tutor_rate_limit)],
+)
+def suggest_missing_mudras(
+    body: RetrieveRequest,
+    db: Session = Depends(get_db),
+    settings: Settings = Depends(get_settings),
+):
+    check_unverified_allowed(body.include_unverified, settings)
+
+    retrieval = retrieve_for_text(
+        db,
+        body.text,
+        include_unverified=body.include_unverified,
+        include_keyword_matches=body.include_keyword_matches,
+    )
+
+    missing = [
+        item.concept.text
+        for item in retrieval.concepts
+        if not item.references
+    ]
+
+    if not missing:
+        return {
+            "suggestions": [],
+            "missing_concepts": [],
+        }
+
+    mudras = repo.list_mudras(
+        db,
+        include_unverified=body.include_unverified,
+        limit=100,
+    )
+
+    suggestions = suggest_mudras(missing, mudras, settings)
+
+    catalogue = {m.id: m for m in mudras}
+
+    for suggestion in suggestions:
+        mudra = mudra_to_out(
+            catalogue[suggestion["mudra_id"]]
+        )
+
+        suggestion["image_url"] = mudra.reference_image_path
+        suggestion["category"] = mudra.category
+        suggestion["meaning"] = mudra.meaning
+
+    return {
+        "suggestions": suggestions,
+        "missing_concepts": missing,
+    }

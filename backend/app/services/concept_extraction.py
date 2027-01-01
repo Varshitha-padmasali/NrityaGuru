@@ -35,6 +35,11 @@ STOPWORDS = frozenset(
 )
 
 # lemma -> inflected forms. Small on purpose; extend as needed.
+
+STOPWORDS = STOPWORDS - frozenset(
+    "i me my you your he him his she her we us our they them their".split()
+)
+
 VERB_FORMS: dict[str, tuple[str, ...]] = {
     "sing": ("sings", "singing", "sang", "sung"),
     "dance": ("dances", "danced", "dancing"),
@@ -146,7 +151,7 @@ def extract_concepts(text: str) -> ExtractionResult:
     merged: dict[str, ExtractedConcept] = {}
     for token in tokenize(text):
         norm = normalize_token(token.text)
-        if len(norm) < 2 or norm in STOPWORDS:
+        if (len(norm) < 2 and norm != "i") or norm in STOPWORDS:
             continue
         ctype, normalized, keys, reason = _classify(token, norm)
         span = Span(start=token.start, end=token.end)

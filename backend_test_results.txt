@@ -1,0 +1,781 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.8, pytest-8.4.2, pluggy-1.7.0 -- /Users/varshithapadmasali/Downloads/nrityaguru/backend/.venv312/bin/python3
+cachedir: .pytest_cache
+rootdir: /Users/varshithapadmasali/Downloads/nrityaguru/backend
+configfile: pytest.ini
+plugins: anyio-4.16.0, asyncio-1.5.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 497 items / 1 deselected / 496 selected
+
+tests/test_concept_extraction.py::test_spec_example_sentence PASSED      [  0%]
+tests/test_concept_extraction.py::test_original_text_preserved_exactly PASSED [  0%]
+tests/test_concept_extraction.py::test_mention_spans_point_into_original PASSED [  0%]
+tests/test_concept_extraction.py::test_repeated_word_merged_with_all_mentions PASSED [  0%]
+tests/test_concept_extraction.py::test_irregular_verb_form FAILED        [  1%]
+tests/test_concept_extraction.py::test_possessive_entity PASSED          [  1%]
+tests/test_concept_extraction.py::test_unknown_capitalised_name_mid_sentence_is_entity PASSED [  1%]
+tests/test_concept_extraction.py::test_all_caps_text_does_not_create_entities PASSED [  1%]
+tests/test_concept_extraction.py::test_multiline_lyrics_line_start_is_not_a_name PASSED [  1%]
+tests/test_concept_extraction.py::test_plural_gets_singular_lookup_key PASSED [  2%]
+tests/test_concept_extraction.py::test_ing_noun_exception PASSED         [  2%]
+tests/test_concept_extraction.py::test_unknown_ing_verb_gets_stem_keys PASSED [  2%]
+tests/test_concept_extraction.py::test_doubled_consonant_stem PASSED     [  2%]
+tests/test_concept_extraction.py::test_stopword_only_input_gives_empty_result_with_warning PASSED [  2%]
+tests/test_concept_extraction.py::test_concept_count_is_capped PASSED    [  3%]
+tests/test_concept_extraction.py::test_invalid_input_raises[] PASSED     [  3%]
+tests/test_concept_extraction.py::test_invalid_input_raises[   ] PASSED  [  3%]
+tests/test_concept_extraction.py::test_invalid_input_raises[123 456] PASSED [  3%]
+tests/test_concept_extraction.py::test_invalid_input_raises[hi\x00] PASSED [  3%]
+tests/test_concept_extraction.py::test_verb_table_has_no_form_collisions PASSED [  4%]
+tests/test_concept_extraction.py::test_result_carries_disclaimer_and_method PASSED [  4%]
+tests/test_concept_resolution.py::test_seeded_records_are_hidden_by_default PASSED [  4%]
+tests/test_concept_resolution.py::test_include_unverified_resolves_seeded_mappings FAILED [  4%]
+tests/test_concept_resolution.py::test_verified_mapping_is_returned_by_default PASSED [  4%]
+tests/test_concept_resolution.py::test_multiple_interpretations_are_all_returned PASSED [  5%]
+tests/test_concept_resolution.py::test_empty_extraction_resolves_to_empty_result PASSED [  5%]
+tests/test_config.py::test_defaults_without_secrets PASSED               [  5%]
+tests/test_config.py::test_reads_environment_variables PASSED            [  5%]
+tests/test_config.py::test_secrets_not_exposed_in_repr PASSED            [  5%]
+tests/test_config.py::test_unverified_access_is_off_by_default PASSED    [  6%]
+tests/test_config.py::test_unverified_access_can_be_enabled PASSED       [  6%]
+tests/test_evaluation_assessment.py::test_top_prediction_prefers_highest_confidence PASSED [  6%]
+tests/test_evaluation_assessment.py::test_predictions_without_confidence_rank_last PASSED [  6%]
+tests/test_evaluation_assessment.py::test_label_comparison PASSED        [  6%]
+tests/test_evaluation_assessment.py::test_only_the_top_prediction_decides_the_match PASSED [  7%]
+tests/test_evaluation_assessment.py::test_explicit_reliable_flag_wins_over_rates PASSED [  7%]
+tests/test_evaluation_assessment.py::test_reliability_estimated_from_rates_with_a_note PASSED [  7%]
+tests/test_evaluation_assessment.py::test_reliability_unknown_without_information PASSED [  7%]
+tests/test_evaluation_assessment.py::test_specific_vs_general_deviations PASSED [  7%]
+tests/test_evaluation_assessment.py::test_strong_evidence_is_sufficient_and_names_no_invented_error PASSED [  8%]
+tests/test_evaluation_assessment.py::test_mismatch_without_specific_deviation_states_it_cannot_name_a_cause PASSED [  8%]
+tests/test_evaluation_assessment.py::test_specific_deviation_allows_naming_the_error PASSED [  8%]
+tests/test_evaluation_assessment.py::test_general_deviation_is_flagged PASSED [  8%]
+tests/test_evaluation_assessment.py::test_low_confidence_limits_the_evidence PASSED [  8%]
+tests/test_evaluation_assessment.py::test_missing_dtw_limits_the_evidence PASSED [  9%]
+tests/test_evaluation_assessment.py::test_unreliable_landmarks_make_evidence_insufficient PASSED [  9%]
+tests/test_evaluation_assessment.py::test_nothing_usable_is_insufficient PASSED [  9%]
+tests/test_evaluation_assessment.py::test_unknown_landmark_quality_is_limited_not_sufficient PASSED [  9%]
+tests/test_evaluation_assessment.py::test_missing_instructions_and_unverified_reference_are_reported PASSED [  9%]
+tests/test_evaluation_assessment.py::test_mock_data_is_labelled PASSED   [ 10%]
+tests/test_evaluation_assessment.py::test_evaluation_warnings_are_passed_through PASSED [ 10%]
+tests/test_evaluation_assessment.py::test_assessment_reports_only_supplied_values PASSED [ 10%]
+tests/test_evaluation_assessment.py::test_longest_stretch_outranks_one_confident_frame PASSED [ 10%]
+tests/test_evaluation_evidence.py::test_same_major_version_is_accepted[1.0] PASSED [ 10%]
+tests/test_evaluation_evidence.py::test_same_major_version_is_accepted[1.7] PASSED [ 11%]
+tests/test_evaluation_evidence.py::test_other_major_versions_are_rejected[2.0] PASSED [ 11%]
+tests/test_evaluation_evidence.py::test_other_major_versions_are_rejected[0.9] PASSED [ 11%]
+tests/test_evaluation_evidence.py::test_other_major_versions_are_rejected[3.0] PASSED [ 11%]
+tests/test_evaluation_evidence.py::test_mock_data_cannot_pass_as_real PASSED [ 11%]
+tests/test_evaluation_evidence.py::test_mock_store_evidence_is_flagged_mock PASSED [ 12%]
+tests/test_evaluation_evidence.py::test_real_evidence_is_not_flagged_mock PASSED [ 12%]
+tests/test_evaluation_evidence.py::test_bad_session_ids_are_rejected_before_any_lookup[] PASSED [ 12%]
+tests/test_evaluation_evidence.py::test_bad_session_ids_are_rejected_before_any_lookup[ab] PASSED [ 12%]
+tests/test_evaluation_evidence.py::test_bad_session_ids_are_rejected_before_any_lookup[a b c] PASSED [ 12%]
+tests/test_evaluation_evidence.py::test_bad_session_ids_are_rejected_before_any_lookup[../etc/passwd] PASSED [ 13%]
+tests/test_evaluation_evidence.py::test_bad_session_ids_are_rejected_before_any_lookup[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx] PASSED [ 13%]
+tests/test_evaluation_evidence.py::test_bad_session_ids_are_rejected_before_any_lookup[-leadinghyphen] PASSED [ 13%]
+tests/test_evaluation_evidence.py::test_bad_session_ids_are_rejected_before_any_lookup[id;drop] PASSED [ 13%]
+tests/test_evaluation_evidence.py::test_unknown_session_is_not_found PASSED [ 13%]
+tests/test_evaluation_evidence.py::test_store_returning_a_different_session_is_rejected PASSED [ 14%]
+tests/test_evaluation_evidence.py::test_unavailable_store_gives_a_safe_error PASSED [ 14%]
+tests/test_evaluation_evidence.py::test_unconfigured_integration_reports_unavailable PASSED [ 14%]
+tests/test_evaluation_evidence.py::test_unknown_reference_from_lookup_is_passed_through PASSED [ 14%]
+tests/test_evaluation_evidence.py::test_unsupported_version_in_store_is_rejected PASSED [ 14%]
+tests/test_evaluation_evidence.py::test_every_mock_scenario_is_labelled_and_valid PASSED [ 15%]
+tests/test_evaluation_evidence.py::test_mock_store_unknown_session_and_fresh_copies PASSED [ 15%]
+tests/test_evaluation_evidence.py::test_mock_scenarios_produce_the_intended_assessments PASSED [ 15%]
+tests/test_evaluation_schema_pydantic.py::test_minimal_valid_payload_parses PASSED [ 15%]
+tests/test_evaluation_schema_pydantic.py::test_extra_unknown_fields_are_ignored PASSED [ 15%]
+tests/test_evaluation_schema_pydantic.py::test_malformed_payloads_are_rejected[bad0] PASSED [ 16%]
+tests/test_evaluation_schema_pydantic.py::test_malformed_payloads_are_rejected[bad1] PASSED [ 16%]
+tests/test_evaluation_schema_pydantic.py::test_malformed_payloads_are_rejected[bad2] PASSED [ 16%]
+tests/test_evaluation_schema_pydantic.py::test_malformed_payloads_are_rejected[bad3] PASSED [ 16%]
+tests/test_evaluation_schema_pydantic.py::test_malformed_payloads_are_rejected[bad4] PASSED [ 16%]
+tests/test_evaluation_schema_pydantic.py::test_malformed_payloads_are_rejected[bad5] PASSED [ 17%]
+tests/test_evaluation_schema_pydantic.py::test_malformed_payloads_are_rejected[bad6] PASSED [ 17%]
+tests/test_evaluation_schema_pydantic.py::test_malformed_payloads_are_rejected[bad7] PASSED [ 17%]
+tests/test_evaluation_schema_pydantic.py::test_malformed_payloads_are_rejected[bad8] PASSED [ 17%]
+tests/test_evaluation_schema_pydantic.py::test_malformed_payloads_are_rejected[bad9] PASSED [ 17%]
+tests/test_evaluation_schema_pydantic.py::test_malformed_payloads_are_rejected[bad10] PASSED [ 18%]
+tests/test_evaluation_schema_pydantic.py::test_malformed_payloads_are_rejected[bad11] PASSED [ 18%]
+tests/test_evaluation_schema_pydantic.py::test_malformed_payloads_are_rejected[bad12] PASSED [ 18%]
+tests/test_evaluation_schema_pydantic.py::test_malformed_payloads_are_rejected[bad13] PASSED [ 18%]
+tests/test_evaluation_schema_pydantic.py::test_non_object_payloads_are_rejected PASSED [ 18%]
+tests/test_evaluation_schema_pydantic.py::test_error_message_lists_fields_but_never_values PASSED [ 19%]
+tests/test_evaluation_schema_pydantic.py::test_frame_interval_must_be_ordered[10-5] PASSED [ 19%]
+tests/test_evaluation_schema_pydantic.py::test_frame_interval_times_must_be_ordered PASSED [ 19%]
+tests/test_evaluation_schema_pydantic.py::test_valid_interval_is_accepted PASSED [ 19%]
+tests/test_evaluation_schema_pydantic.py::test_label_pattern_accepts_normal_names PASSED [ 19%]
+tests/test_feedback_api.py::test_ai_feedback_for_a_stored_session PASSED [ 20%]
+tests/test_feedback_api.py::test_client_supplied_evaluation_claims_are_ignored PASSED [ 20%]
+tests/test_feedback_api.py::test_gemini_failure_still_returns_the_findings PASSED [ 20%]
+tests/test_feedback_api.py::test_no_gemini_configured_still_answers PASSED [ 20%]
+tests/test_feedback_api.py::test_insufficient_evidence_skips_gemini PASSED [ 20%]
+tests/test_feedback_api.py::test_unknown_session_returns_404_with_code PASSED [ 21%]
+tests/test_feedback_api.py::test_malformed_session_ids_return_422[ab] PASSED [ 21%]
+tests/test_feedback_api.py::test_malformed_session_ids_return_422[../etc/passwd] PASSED [ 21%]
+tests/test_feedback_api.py::test_malformed_session_ids_return_422[a b c] PASSED [ 21%]
+tests/test_feedback_api.py::test_malformed_session_ids_return_422[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx] PASSED [ 21%]
+tests/test_feedback_api.py::test_missing_body_field_returns_422 PASSED   [ 22%]
+tests/test_feedback_api.py::test_unconfigured_evaluation_integration_returns_503 PASSED [ 22%]
+tests/test_feedback_api.py::test_unknown_reference_returns_422_with_code PASSED [ 22%]
+tests/test_feedback_api.py::test_rate_limit_returns_429 PASSED           [ 22%]
+tests/test_feedback_api.py::test_response_never_contains_secrets_or_internals PASSED [ 22%]
+tests/test_feedback_evidence.py::test_deviation_scenario_ids_and_order PASSED [ 23%]
+tests/test_feedback_evidence.py::test_label_statement_uses_only_supplied_values PASSED [ 23%]
+tests/test_feedback_evidence.py::test_dtw_statement_reports_threshold_decision_from_the_evaluation_module PASSED [ 23%]
+tests/test_feedback_evidence.py::test_deviation_statement_contains_exactly_the_supplied_fields PASSED [ 23%]
+tests/test_feedback_evidence.py::test_no_prediction_dtw_or_landmarks_means_no_such_items PASSED [ 23%]
+tests/test_feedback_evidence.py::test_no_deviation_items_when_none_reported PASSED [ 24%]
+tests/test_feedback_evidence.py::test_instructions_item_only_when_available PASSED [ 24%]
+tests/test_feedback_evidence.py::test_reference_item_states_verification_status PASSED [ 24%]
+tests/test_feedback_evidence.py::test_mock_notice_only_for_mock_data PASSED [ 24%]
+tests/test_feedback_evidence.py::test_angle_brackets_in_external_text_are_neutralised PASSED [ 25%]
+tests/test_feedback_evidence.py::test_deviation_list_is_capped_with_an_omission_note PASSED [ 25%]
+tests/test_feedback_evidence.py::test_landmark_statement_lists_supplied_quality_fields PASSED [ 25%]
+tests/test_feedback_evidence.py::test_evidence_ids_are_unique PASSED     [ 25%]
+tests/test_feedback_prompt.py::test_prompt_lists_every_evidence_item_with_its_id PASSED [ 25%]
+tests/test_feedback_prompt.py::test_prompt_states_level_and_whether_a_specific_error_may_be_named PASSED [ 26%]
+tests/test_feedback_prompt.py::test_prompt_includes_limitations_to_respect PASSED [ 26%]
+tests/test_feedback_prompt.py::test_allowed_ids_line_matches_the_items PASSED [ 26%]
+tests/test_feedback_prompt.py::test_external_text_cannot_break_out_of_the_evidence_block PASSED [ 26%]
+tests/test_feedback_prompt.py::test_instructions_reach_the_prompt_only_when_available PASSED [ 26%]
+tests/test_feedback_prompt.py::test_system_instruction_carries_the_key_safety_rules PASSED [ 27%]
+tests/test_feedback_repository.py::test_save_then_latest_round_trip PASSED [ 27%]
+tests/test_feedback_repository.py::test_latest_returns_the_newest_row PASSED [ 27%]
+tests/test_feedback_repository.py::test_no_feedback_is_none PASSED       [ 27%]
+tests/test_feedback_repository.py::test_metadata_columns_are_filled PASSED [ 27%]
+tests/test_feedback_repository.py::test_a_corrupt_stored_row_is_ignored_not_trusted PASSED [ 28%]
+tests/test_feedback_repository.py::test_saving_for_a_missing_session_raises_and_leaves_the_session_usable PASSED [ 28%]
+tests/test_feedback_schema_pydantic.py::test_valid_output_parses_and_extra_keys_are_ignored PASSED [ 28%]
+tests/test_feedback_schema_pydantic.py::test_constraint_violations_are_rejected[bad0] PASSED [ 28%]
+tests/test_feedback_schema_pydantic.py::test_constraint_violations_are_rejected[bad1] PASSED [ 28%]
+tests/test_feedback_schema_pydantic.py::test_constraint_violations_are_rejected[bad2] PASSED [ 29%]
+tests/test_feedback_schema_pydantic.py::test_constraint_violations_are_rejected[bad3] PASSED [ 29%]
+tests/test_feedback_schema_pydantic.py::test_constraint_violations_are_rejected[bad4] PASSED [ 29%]
+tests/test_feedback_schema_pydantic.py::test_constraint_violations_are_rejected[bad5] PASSED [ 29%]
+tests/test_feedback_schema_pydantic.py::test_constraint_violations_are_rejected[bad6] PASSED [ 29%]
+tests/test_feedback_schema_pydantic.py::test_request_rejects_bad_session_ids[] PASSED [ 30%]
+tests/test_feedback_schema_pydantic.py::test_request_rejects_bad_session_ids[ab] PASSED [ 30%]
+tests/test_feedback_schema_pydantic.py::test_request_rejects_bad_session_ids[../etc/passwd] PASSED [ 30%]
+tests/test_feedback_schema_pydantic.py::test_request_rejects_bad_session_ids[a b c] PASSED [ 30%]
+tests/test_feedback_schema_pydantic.py::test_request_rejects_bad_session_ids[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx] PASSED [ 30%]
+tests/test_feedback_schema_pydantic.py::test_request_rejects_bad_session_ids[id;drop] PASSED [ 31%]
+tests/test_feedback_schema_pydantic.py::test_request_accepts_normal_ids PASSED [ 31%]
+tests/test_feedback_service.py::test_successful_ai_feedback PASSED       [ 31%]
+tests/test_feedback_service.py::test_limitations_are_always_the_deterministic_ones_never_the_models PASSED [ 31%]
+tests/test_feedback_service.py::test_fenced_json_is_accepted PASSED      [ 31%]
+tests/test_feedback_service.py::test_invented_details_are_discarded[Relax your thumb and wrist.] PASSED [ 32%]
+tests/test_feedback_service.py::test_invented_details_are_discarded[Hold the pose for 3 seconds.] PASSED [ 32%]
+tests/test_feedback_service.py::test_invented_details_are_discarded[In your video the hand drifts.] PASSED [ 32%]
+tests/test_feedback_service.py::test_clean_payload_for_the_match_scenario_is_accepted PASSED [ 32%]
+tests/test_feedback_service.py::test_fabricated_evidence_id_is_discarded PASSED [ 32%]
+tests/test_feedback_service.py::test_uncited_observation_is_discarded PASSED [ 33%]
+tests/test_feedback_service.py::test_malformed_output_is_discarded PASSED [ 33%]
+tests/test_feedback_service.py::test_wrong_structure_is_discarded PASSED [ 33%]
+tests/test_feedback_service.py::test_gemini_failures_return_evidence_only[error0-timeout] PASSED [ 33%]
+tests/test_feedback_service.py::test_gemini_failures_return_evidence_only[error1-rate_limited] PASSED [ 33%]
+tests/test_feedback_service.py::test_gemini_failures_return_evidence_only[error2-unavailable] PASSED [ 34%]
+tests/test_feedback_service.py::test_gemini_failures_return_evidence_only[error3-empty_response] PASSED [ 34%]
+tests/test_feedback_service.py::test_insufficient_evidence_skips_gemini[mock-session-poor-landmarks] PASSED [ 34%]
+tests/test_feedback_service.py::test_insufficient_evidence_skips_gemini[mock-session-empty] PASSED [ 34%]
+tests/test_feedback_service.py::test_not_configured_returns_evidence_only PASSED [ 34%]
+tests/test_feedback_service.py::test_mismatch_without_detail_never_names_a_cause PASSED [ 35%]
+tests/test_feedback_service.py::test_deviation_feedback_restates_only_reported_findings PASSED [ 35%]
+tests/test_feedback_service.py::test_unreliable_landmarks_give_capture_advice_citing_the_evidence PASSED [ 35%]
+tests/test_feedback_service.py::test_insufficient_evidence_does_not_present_findings_built_on_unreliable_data PASSED [ 35%]
+tests/test_feedback_service.py::test_empty_evidence_gives_no_observations_or_suggestions PASSED [ 35%]
+tests/test_feedback_service.py::test_reference_instructions_are_offered_when_available PASSED [ 36%]
+tests/test_feedback_service.py::test_mock_data_is_marked_in_summary_and_flag PASSED [ 36%]
+tests/test_feedback_service.py::test_match_summary_is_hedged_and_not_a_verdict PASSED [ 36%]
+tests/test_feedback_service.py::test_every_citation_in_the_result_exists_in_supporting_evidence PASSED [ 36%]
+tests/test_feedback_validation.py::test_valid_citations_pass PASSED      [ 36%]
+tests/test_feedback_validation.py::test_unknown_evidence_id_is_rejected PASSED [ 37%]
+tests/test_feedback_validation.py::test_one_bad_id_among_good_ones_is_rejected PASSED [ 37%]
+tests/test_feedback_validation.py::test_entry_without_citation_is_rejected PASSED [ 37%]
+tests/test_feedback_validation.py::test_body_part_not_in_evidence_is_rejected PASSED [ 37%]
+tests/test_feedback_validation.py::test_generic_finger_advice_is_rejected_when_evidence_names_none PASSED [ 37%]
+tests/test_feedback_validation.py::test_body_part_named_in_evidence_is_allowed PASSED [ 38%]
+tests/test_feedback_validation.py::test_other_body_part_is_still_rejected_when_only_index_finger_is_reported PASSED [ 38%]
+tests/test_feedback_validation.py::test_claims_about_video_are_rejected[In your video the hand moved.] PASSED [ 38%]
+tests/test_feedback_validation.py::test_claims_about_video_are_rejected[I watched the recording.] PASSED [ 38%]
+tests/test_feedback_validation.py::test_claims_about_video_are_rejected[On camera it looked fine.] PASSED [ 38%]
+tests/test_feedback_validation.py::test_number_not_in_evidence_is_rejected PASSED [ 39%]
+tests/test_feedback_validation.py::test_numbers_from_evidence_are_allowed PASSED [ 39%]
+tests/test_feedback_validation.py::test_probability_written_as_percentage_is_allowed PASSED [ 39%]
+tests/test_feedback_validation.py::test_wrong_percentage_is_rejected PASSED [ 39%]
+tests/test_feedback_validation.py::test_integer_form_of_a_supplied_float_is_allowed PASSED [ 39%]
+tests/test_feedback_validation.py::test_plain_cautious_text_passes PASSED [ 40%]
+tests/test_feedback_workflow.py::test_first_run_generates_and_saves PASSED [ 40%]
+tests/test_feedback_workflow.py::test_second_run_reuses_stored_feedback_without_calling_gemini PASSED [ 40%]
+tests/test_feedback_workflow.py::test_regenerate_forces_a_new_generation PASSED [ 40%]
+tests/test_feedback_workflow.py::test_transient_fallback_is_saved_but_not_reused PASSED [ 40%]
+tests/test_feedback_workflow.py::test_insufficient_evidence_outcome_is_reused PASSED [ 41%]
+tests/test_feedback_workflow.py::test_changed_evaluation_result_is_not_served_stale_feedback PASSED [ 41%]
+tests/test_feedback_workflow.py::test_changed_reference_record_is_not_served_stale_feedback PASSED [ 41%]
+tests/test_feedback_workflow.py::test_mock_data_is_never_saved_or_reused PASSED [ 41%]
+tests/test_feedback_workflow.py::test_save_failure_still_returns_the_feedback PASSED [ 41%]
+tests/test_feedback_workflow.py::test_read_failure_falls_back_to_generating PASSED [ 42%]
+tests/test_feedback_workflow.py::test_evidence_errors_propagate PASSED   [ 42%]
+tests/test_feedback_workflow.py::test_invalid_session_id_is_rejected_before_any_store_access PASSED [ 42%]
+tests/test_feedback_workflow.py::test_fingerprint_is_stable_and_sensitive PASSED [ 42%]
+tests/test_feedback_workflow.py::test_reuse_rules PASSED                 [ 42%]
+tests/test_gemini_client.py::test_http_codes_are_classified[429-GeminiRateLimitError] PASSED [ 43%]
+tests/test_gemini_client.py::test_http_codes_are_classified[401-GeminiAuthOrModelError] PASSED [ 43%]
+tests/test_gemini_client.py::test_http_codes_are_classified[403-GeminiAuthOrModelError] PASSED [ 43%]
+tests/test_gemini_client.py::test_http_codes_are_classified[404-GeminiAuthOrModelError] PASSED [ 43%]
+tests/test_gemini_client.py::test_http_codes_are_classified[408-GeminiTimeoutError] PASSED [ 43%]
+tests/test_gemini_client.py::test_http_codes_are_classified[504-GeminiTimeoutError] PASSED [ 44%]
+tests/test_gemini_client.py::test_http_codes_are_classified[500-GeminiUnavailableError] PASSED [ 44%]
+tests/test_gemini_client.py::test_http_codes_are_classified[503-GeminiUnavailableError] PASSED [ 44%]
+tests/test_gemini_client.py::test_http_codes_are_classified[400-GeminiRequestError] PASSED [ 44%]
+tests/test_gemini_client.py::test_http_codes_are_classified[422-GeminiRequestError] PASSED [ 44%]
+tests/test_gemini_client.py::test_status_strings_are_classified_when_code_missing[RESOURCE_EXHAUSTED-GeminiRateLimitError] PASSED [ 45%]
+tests/test_gemini_client.py::test_status_strings_are_classified_when_code_missing[DEADLINE_EXCEEDED-GeminiTimeoutError] PASSED [ 45%]
+tests/test_gemini_client.py::test_status_strings_are_classified_when_code_missing[NOT_FOUND-GeminiAuthOrModelError] PASSED [ 45%]
+tests/test_gemini_client.py::test_status_strings_are_classified_when_code_missing[UNAVAILABLE-GeminiUnavailableError] PASSED [ 45%]
+tests/test_gemini_client.py::test_timeout_by_exception_name PASSED       [ 45%]
+tests/test_gemini_client.py::test_unknown_exception_becomes_unavailable PASSED [ 46%]
+tests/test_gemini_client.py::test_classified_error_never_contains_upstream_text PASSED [ 46%]
+tests/test_gemini_client.py::test_reasons_map_to_fallback_enum PASSED    [ 46%]
+tests/test_gemini_client.py::test_missing_api_key_is_a_configuration_error PASSED [ 46%]
+tests/test_gemini_client_sdk.py::test_returns_text_and_passes_model_and_prompt PASSED [ 46%]
+tests/test_gemini_client_sdk.py::test_sampling_parameters_are_not_sent PASSED [ 47%]
+tests/test_gemini_client_sdk.py::test_json_mime_type_and_system_instruction_are_set PASSED [ 47%]
+tests/test_gemini_client_sdk.py::test_thinking_level_is_sent_only_when_configured PASSED [ 47%]
+tests/test_gemini_client_sdk.py::test_empty_text_raises_empty_response PASSED [ 47%]
+tests/test_gemini_client_sdk.py::test_sdk_errors_are_translated PASSED   [ 47%]
+tests/test_gemini_client_sdk.py::test_failed_calls_log_only_the_exception_type_and_code PASSED [ 48%]
+tests/test_gemini_config.py::test_defaults PASSED                        [ 48%]
+tests/test_gemini_config.py::test_thinking_level_accepts_valid_values PASSED [ 48%]
+tests/test_gemini_config.py::test_invalid_thinking_level_is_rejected[MINIMAL] PASSED [ 48%]
+tests/test_gemini_config.py::test_invalid_thinking_level_is_rejected[low-ish] PASSED [ 48%]
+tests/test_gemini_config.py::test_invalid_thinking_level_is_rejected[0] PASSED [ 49%]
+tests/test_gemini_config.py::test_invalid_timeout_is_rejected[0] PASSED  [ 49%]
+tests/test_gemini_config.py::test_invalid_timeout_is_rejected[-5] PASSED [ 49%]
+tests/test_gemini_config.py::test_invalid_timeout_is_rejected[500] PASSED [ 49%]
+tests/test_gemini_config.py::test_invalid_rate_limit_is_rejected[0] PASSED [ 50%]
+tests/test_gemini_config.py::test_invalid_rate_limit_is_rejected[-1] PASSED [ 50%]
+tests/test_gemini_config.py::test_invalid_rate_limit_is_rejected[601] PASSED [ 50%]
+tests/test_gemini_config.py::test_rate_limit_default PASSED              [ 50%]
+tests/test_gemini_config.py::test_mock_evaluation_is_off_by_default PASSED [ 50%]
+tests/test_health.py::test_health_ok_without_secrets PASSED              [ 51%]
+tests/test_health.py::test_health_never_returns_secret_values PASSED     [ 51%]
+tests/test_integration_flows.py::test_knowledge_to_tutor_flow_cites_only_real_database_ids PASSED [ 51%]
+tests/test_integration_flows.py::test_knowledge_to_tutor_flow_without_support_never_calls_gemini FAILED [ 51%]
+tests/test_integration_flows.py::test_evaluation_to_feedback_flow_with_storage_and_reuse PASSED [ 51%]
+tests/test_integration_flows.py::test_replacing_the_evaluation_result_invalidates_stored_feedback PASSED [ 52%]
+tests/test_integration_flows.py::test_corrupt_evaluation_row_is_rejected PASSED [ 52%]
+tests/test_integration_flows.py::test_mock_labelled_row_cannot_pass_as_a_real_evaluation PASSED [ 52%]
+tests/test_integration_flows.py::test_session_without_an_evaluation_is_not_found PASSED [ 52%]
+tests/test_integration_flows.py::test_hidden_unverified_reference_is_rejected_in_verified_only_mode PASSED [ 52%]
+tests/test_integration_flows.py::test_deleting_a_session_removes_everything_and_the_flow_then_reports_not_found PASSED [ 53%]
+tests/test_knowledge_api.py::test_retrieve_default_returns_only_verified PASSED [ 53%]
+tests/test_knowledge_api.py::test_retrieve_with_unverified_returns_labelled_reference PASSED [ 53%]
+tests/test_knowledge_api.py::test_unverified_request_forbidden_when_server_disallows PASSED [ 53%]
+tests/test_knowledge_api.py::test_invalid_retrieve_requests_return_422[payload0] PASSED [ 53%]
+tests/test_knowledge_api.py::test_invalid_retrieve_requests_return_422[payload1] PASSED [ 54%]
+tests/test_knowledge_api.py::test_invalid_retrieve_requests_return_422[payload2] PASSED [ 54%]
+tests/test_knowledge_api.py::test_invalid_retrieve_requests_return_422[payload3] PASSED [ 54%]
+tests/test_knowledge_api.py::test_invalid_retrieve_requests_return_422[payload4] PASSED [ 54%]
+tests/test_knowledge_api.py::test_mudra_list_default_empty_then_visible PASSED [ 54%]
+tests/test_knowledge_api.py::test_mudra_list_supports_search_and_all_52_default_page PASSED [ 55%]
+tests/test_knowledge_api.py::test_mudra_detail_and_404s PASSED           [ 55%]
+tests/test_knowledge_api.py::test_movements_list_is_empty_but_ok PASSED  [ 55%]
+tests/test_knowledge_api.py::test_bad_paging_returns_422[params0] PASSED [ 55%]
+tests/test_knowledge_api.py::test_bad_paging_returns_422[params1] PASSED [ 55%]
+tests/test_knowledge_api.py::test_bad_paging_returns_422[params2] PASSED [ 56%]
+tests/test_knowledge_api.py::test_database_not_configured_returns_503 PASSED [ 56%]
+tests/test_knowledge_api.py::test_database_failure_returns_safe_503 PASSED [ 56%]
+tests/test_knowledge_matching.py::test_exact_name_match_ignores_case_and_spacing PASSED [ 56%]
+tests/test_knowledge_matching.py::test_alternate_name_match PASSED       [ 56%]
+tests/test_knowledge_matching.py::test_listed_usage_match PASSED         [ 57%]
+tests/test_knowledge_matching.py::test_keyword_match_is_opt_in PASSED    [ 57%]
+tests/test_knowledge_matching.py::test_keyword_must_be_a_whole_word PASSED [ 57%]
+tests/test_knowledge_matching.py::test_strongest_match_across_keys_wins PASSED [ 57%]
+tests/test_knowledge_matching.py::test_no_match_returns_none PASSED      [ 57%]
+tests/test_knowledge_matching.py::test_record_without_alias_or_usage_attributes_is_handled PASSED [ 58%]
+tests/test_knowledge_matching.py::test_empty_keys_never_match PASSED     [ 58%]
+tests/test_knowledge_matching.py::test_weakest_status PASSED             [ 58%]
+tests/test_knowledge_matching.py::test_fully_complete_verified_record_has_no_limitations PASSED [ 58%]
+tests/test_knowledge_matching.py::test_unverified_and_source_cited_are_flagged FAILED [ 58%]
+tests/test_knowledge_matching.py::test_missing_source_image_and_instructions_are_flagged PASSED [ 59%]
+tests/test_knowledge_matching.py::test_listed_but_missing_file_is_flagged PASSED [ 59%]
+tests/test_knowledge_matching.py::test_weak_match_types_are_explained PASSED [ 59%]
+tests/test_knowledge_repository.py::test_verified_mudra_is_returned PASSED [ 59%]
+tests/test_knowledge_repository.py::test_unverified_and_source_cited_hidden_by_default PASSED [ 59%]
+tests/test_knowledge_repository.py::test_include_unverified_shows_everything PASSED [ 60%]
+tests/test_knowledge_repository.py::test_missing_mudra_returns_none PASSED [ 60%]
+tests/test_knowledge_repository.py::test_get_by_name_is_case_insensitive PASSED [ 60%]
+tests/test_knowledge_repository.py::test_list_filters_by_category PASSED [ 60%]
+tests/test_knowledge_repository.py::test_mapping_lookup_normalizes_and_supports_multiple PASSED [ 60%]
+tests/test_knowledge_repository.py::test_mapping_requires_a_target PASSED [ 61%]
+tests/test_knowledge_repository.py::test_foreign_key_is_enforced PASSED  [ 61%]
+tests/test_knowledge_repository.py::test_duplicate_mudra_name_rejected PASSED [ 61%]
+tests/test_knowledge_retrieval.py::test_seeded_records_hidden_by_default PASSED [ 61%]
+tests/test_knowledge_retrieval.py::test_explicit_mapping_returns_reference_with_provenance FAILED [ 61%]
+tests/test_knowledge_retrieval.py::test_plural_concept_found_through_singular_key FAILED [ 62%]
+tests/test_knowledge_retrieval.py::test_listed_usage_without_mapping FAILED [ 62%]
+tests/test_knowledge_retrieval.py::test_keyword_matching_needs_opt_in FAILED [ 62%]
+tests/test_knowledge_retrieval.py::test_exact_name_retrieval PASSED      [ 62%]
+tests/test_knowledge_retrieval.py::test_alternate_name_retrieval PASSED  [ 62%]
+tests/test_knowledge_retrieval.py::test_multiple_interpretations_returned_with_note PASSED [ 63%]
+tests/test_knowledge_retrieval.py::test_trusted_mapping_cannot_expose_untrusted_target PASSED [ 63%]
+tests/test_knowledge_retrieval.py::test_reference_status_is_weakest_of_record_and_mapping PASSED [ 63%]
+tests/test_knowledge_retrieval.py::test_missing_image_file_is_dropped_and_flagged PASSED [ 63%]
+tests/test_knowledge_retrieval.py::test_existing_image_file_is_kept PASSED [ 63%]
+tests/test_knowledge_retrieval.py::test_path_traversal_is_not_treated_as_available PASSED [ 64%]
+tests/test_knowledge_retrieval.py::test_unsupported_concept_gets_honest_note PASSED [ 64%]
+tests/test_knowledge_retrieval.py::test_invalid_input_raises[] PASSED    [ 64%]
+tests/test_knowledge_retrieval.py::test_invalid_input_raises[   ] PASSED [ 64%]
+tests/test_knowledge_retrieval.py::test_invalid_input_raises[1234] PASSED [ 64%]
+tests/test_persistence_api.py::test_second_request_reuses_stored_feedback PASSED [ 65%]
+tests/test_persistence_api.py::test_regenerate_creates_a_new_feedback PASSED [ 65%]
+tests/test_persistence_api.py::test_get_returns_the_stored_feedback_without_generating PASSED [ 65%]
+tests/test_persistence_api.py::test_malformed_ids_return_422[ab] PASSED  [ 65%]
+tests/test_persistence_api.py::test_malformed_ids_return_422[a b c] PASSED [ 65%]
+tests/test_persistence_api.py::test_malformed_ids_return_422[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx] PASSED [ 66%]
+tests/test_persistence_api.py::test_unknown_session_returns_404_with_code PASSED [ 66%]
+tests/test_persistence_api.py::test_save_failure_still_returns_feedback PASSED [ 66%]
+tests/test_persistence_api.py::test_database_failure_returns_a_safe_503 PASSED [ 66%]
+tests/test_persistence_api.py::test_readiness_endpoint PASSED            [ 66%]
+tests/test_persistence_api.py::test_cors_allows_only_the_configured_origin PASSED [ 67%]
+tests/test_persistence_api.py::test_secrets_and_learner_data_never_reach_logs_or_responses PASSED [ 67%]
+tests/test_practice_api.py::test_practice_references_are_empty_until_real_model_and_reference_assets_exist PASSED [ 67%]
+tests/test_practice_api.py::test_progress_returns_persisted_results_without_fabricating_missing_fields PASSED [ 67%]
+tests/test_practice_api.py::test_progress_includes_unscored_session_without_fabricated_evaluation PASSED [ 67%]
+tests/test_practice_api.py::test_practice_session_creation_and_empty_results PASSED [ 68%]
+tests/test_practice_api.py::test_practice_session_rejects_missing_reference PASSED [ 68%]
+tests/test_practice_api.py::test_production_does_not_expose_globally_shared_progress PASSED [ 68%]
+tests/test_practice_api.py::test_reference_intake_requires_configured_reviewer_token PASSED [ 68%]
+tests/test_practice_api.py::test_reference_ingestion_and_publication_requires_reviewer_auth PASSED [ 68%]
+tests/test_practice_api.py::test_saved_evaluation_is_adapted_for_frontend_without_inventing_metrics PASSED [ 69%]
+tests/test_privacy_logging.py::test_tutor_gemini_failure_does_not_log_text_or_error_message PASSED [ 69%]
+tests/test_privacy_logging.py::test_tutor_rejected_output_does_not_log_text PASSED [ 69%]
+tests/test_privacy_logging.py::test_feedback_failures_do_not_log_evidence_or_error_text PASSED [ 69%]
+tests/test_privacy_logging.py::test_workflow_save_failure_does_not_log_session_or_text PASSED [ 69%]
+tests/test_privacy_logging.py::test_classified_gemini_errors_keep_no_upstream_text PASSED [ 70%]
+tests/test_rag_eval_set.py::test_every_labelled_case_passes_its_automated_checks FAILED [ 70%]
+tests/test_rag_eval_set.py::test_spec_example_never_invents_a_mudra FAILED [ 70%]
+tests/test_rag_evaluation_checks.py::test_eval_set_file_is_well_formed PASSED [ 70%]
+tests/test_rag_evaluation_checks.py::test_retrieval_check_passes_when_expectations_match PASSED [ 70%]
+tests/test_rag_evaluation_checks.py::test_retrieval_check_flags_missing_support_and_missing_record PASSED [ 71%]
+tests/test_rag_evaluation_checks.py::test_retrieval_check_flags_unexpected_support_as_possible_invention PASSED [ 71%]
+tests/test_rag_evaluation_checks.py::test_retrieval_check_flags_unextracted_concept PASSED [ 71%]
+tests/test_rag_evaluation_checks.py::test_tutor_check_passes_clean_answer PASSED [ 71%]
+tests/test_rag_evaluation_checks.py::test_tutor_check_flags_forbidden_term PASSED [ 71%]
+tests/test_rag_evaluation_checks.py::test_tutor_check_flags_support_claimed_for_unsupported_concept PASSED [ 72%]
+tests/test_rag_evaluation_checks.py::test_tutor_check_flags_unknown_citation PASSED [ 72%]
+tests/test_rag_evaluation_checks.py::test_tutor_check_requires_mentioning_unverified_status PASSED [ 72%]
+tests/test_rag_evaluation_checks.py::test_tutor_check_requires_no_gemini_when_nothing_retrieved PASSED [ 72%]
+tests/test_rag_evaluation_checks.py::test_review_sheet_has_blank_human_columns_and_no_invented_scores PASSED [ 72%]
+tests/test_rag_pipeline.py::test_full_flow_returns_ai_answer_and_retrieval PASSED [ 73%]
+tests/test_rag_pipeline.py::test_options_are_passed_to_retrieval PASSED  [ 73%]
+tests/test_rag_pipeline.py::test_defaults_are_conservative PASSED        [ 73%]
+tests/test_rag_pipeline.py::test_gemini_failure_still_returns_the_retrieved_knowledge PASSED [ 73%]
+tests/test_rag_pipeline.py::test_missing_mapping_means_no_gemini_call_and_no_invented_claim PASSED [ 73%]
+tests/test_rag_pipeline.py::test_fabricated_citation_from_gemini_is_not_returned_as_ai_answer PASSED [ 74%]
+tests/test_rag_pipeline.py::test_invalid_input_propagates PASSED         [ 74%]
+tests/test_rate_limit.py::test_allows_up_to_the_limit_then_blocks PASSED [ 74%]
+tests/test_rate_limit.py::test_blocked_calls_are_not_counted PASSED      [ 74%]
+tests/test_rate_limit.py::test_window_expiry_allows_again PASSED         [ 75%]
+tests/test_rate_limit.py::test_retry_after_shrinks_over_time PASSED      [ 75%]
+tests/test_rate_limit.py::test_keys_are_independent PASSED               [ 75%]
+tests/test_rate_limit.py::test_stale_keys_are_pruned PASSED              [ 75%]
+tests/test_reference_lookup.py::test_mudra_reference_with_flag PASSED    [ 75%]
+tests/test_reference_lookup.py::test_unverified_reference_is_hidden_by_default_with_same_message_as_missing PASSED [ 76%]
+tests/test_reference_lookup.py::test_movement_reference_with_instructions PASSED [ 76%]
+tests/test_reference_lookup.py::test_unknown_movement_is_rejected PASSED [ 76%]
+tests/test_reference_lookup.py::test_full_flow_with_mock_store_and_seed PASSED [ 76%]
+tests/test_reference_lookup.py::test_full_flow_rejects_hidden_reference_in_verified_only_mode PASSED [ 76%]
+tests/test_seed.py::test_real_seed_files_are_valid FAILED                [ 77%]
+tests/test_seed.py::test_dataset_crosswalk_maps_observed_folders_without_collapsing_variants PASSED [ 77%]
+tests/test_seed.py::test_load_seed_is_idempotent PASSED                  [ 77%]
+tests/test_seed.py::test_seeded_records_are_not_authoritative_yet PASSED [ 77%]
+tests/test_seed.py::test_seeded_mapping_visible_with_flag PASSED         [ 77%]
+tests/test_seed.py::test_rejects_unknown_source_id PASSED                [ 78%]
+tests/test_seed.py::test_rejects_cited_status_without_source PASSED      [ 78%]
+tests/test_seed.py::test_rejects_mapping_to_missing_mudra PASSED         [ 78%]
+tests/test_seed.py::test_rejects_missing_image_file PASSED               [ 78%]
+tests/test_seed.py::test_rejects_unknown_fields PASSED                   [ 78%]
+tests/test_session_repository.py::test_create_and_get_session PASSED     [ 79%]
+tests/test_session_repository.py::test_exactly_one_reference_is_required[kwargs0] PASSED [ 79%]
+tests/test_session_repository.py::test_exactly_one_reference_is_required[kwargs1] PASSED [ 79%]
+tests/test_session_repository.py::test_unknown_reference_violates_the_foreign_key PASSED [ 79%]
+tests/test_session_repository.py::test_database_check_blocks_a_session_without_any_reference PASSED [ 79%]
+tests/test_session_repository.py::test_evaluation_result_round_trips_through_the_database PASSED [ 80%]
+tests/test_session_repository.py::test_saving_again_replaces_the_result PASSED [ 80%]
+tests/test_session_repository.py::test_result_for_a_missing_session_is_rejected PASSED [ 80%]
+tests/test_session_repository.py::test_result_with_a_different_reference_is_rejected PASSED [ 80%]
+tests/test_session_repository.py::test_missing_payload_is_none PASSED    [ 80%]
+tests/test_session_repository.py::test_deleting_a_session_removes_its_results_and_feedback PASSED [ 81%]
+tests/test_settings_part9.py::test_cors_default_is_the_nextjs_dev_server PASSED [ 81%]
+tests/test_settings_part9.py::test_cors_origins_are_split_and_trimmed PASSED [ 81%]
+tests/test_settings_part9.py::test_cors_can_be_disabled PASSED           [ 81%]
+tests/test_static_checks.py::test_static_check_passes[check_compile] PASSED [ 81%]
+tests/test_static_checks.py::test_static_check_passes[check_imports_resolve] PASSED [ 82%]
+tests/test_static_checks.py::test_static_check_passes[check_no_import_cycles] PASSED [ 82%]
+tests/test_static_checks.py::test_static_check_passes[check_env_matches_settings] PASSED [ 82%]
+tests/test_static_checks.py::test_static_check_passes[check_no_secrets_committed] PASSED [ 82%]
+tests/test_static_checks.py::test_static_check_passes[check_secret_access_is_limited] PASSED [ 82%]
+tests/test_static_checks.py::test_static_check_passes[check_logging_is_safe] PASSED [ 83%]
+tests/test_static_checks.py::test_static_check_passes[check_no_dangerous_calls] PASSED [ 83%]
+tests/test_static_checks.py::test_static_check_passes[check_test_overrides_target_real_dependencies] PASSED [ 83%]
+tests/test_static_checks.py::test_static_check_passes[check_call_signatures] PASSED [ 83%]
+tests/test_static_checks.py::test_static_check_passes[check_routes_are_documented] FAILED [ 83%]
+tests/test_text_processing.py::test_invalid_inputs_rejected[] PASSED     [ 84%]
+tests/test_text_processing.py::test_invalid_inputs_rejected[   ] PASSED  [ 84%]
+tests/test_text_processing.py::test_invalid_inputs_rejected[\n\t] PASSED [ 84%]
+tests/test_text_processing.py::test_invalid_inputs_rejected[1234 !!! ???] PASSED [ 84%]
+tests/test_text_processing.py::test_invalid_inputs_rejected[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa] PASSED [ 84%]
+tests/test_text_processing.py::test_invalid_inputs_rejected[hello\x00world] PASSED [ 85%]
+tests/test_text_processing.py::test_non_string_rejected PASSED           [ 85%]
+tests/test_text_processing.py::test_valid_input_returned_unchanged PASSED [ 85%]
+tests/test_text_processing.py::test_normalize_text PASSED                [ 85%]
+tests/test_text_processing.py::test_possessive_is_dropped PASSED         [ 85%]
+tests/test_text_processing.py::test_tokens_have_exact_offsets PASSED     [ 86%]
+tests/test_text_processing.py::test_sentence_start_detection PASSED      [ 86%]
+tests/test_text_processing.py::test_hyphen_and_apostrophe_stay_inside_word PASSED [ 86%]
+tests/test_text_processing.py::test_indic_script_is_tokenized_as_words PASSED [ 86%]
+tests/test_tutor_api.py::test_ai_answer_with_retrieval PASSED            [ 86%]
+tests/test_tutor_api.py::test_gemini_rate_limit_returns_knowledge_with_200 PASSED [ 87%]
+tests/test_tutor_api.py::test_no_gemini_configured_still_answers PASSED  [ 87%]
+tests/test_tutor_api.py::test_default_verified_only_mode_finds_nothing_and_skips_gemini PASSED [ 87%]
+tests/test_tutor_api.py::test_unverified_request_forbidden_when_server_disallows PASSED [ 87%]
+tests/test_tutor_api.py::test_invalid_requests_return_422[payload0] PASSED [ 87%]
+tests/test_tutor_api.py::test_invalid_requests_return_422[payload1] PASSED [ 88%]
+tests/test_tutor_api.py::test_invalid_requests_return_422[payload2] PASSED [ 88%]
+tests/test_tutor_api.py::test_invalid_requests_return_422[payload3] PASSED [ 88%]
+tests/test_tutor_api.py::test_invalid_requests_return_422[payload4] PASSED [ 88%]
+tests/test_tutor_api.py::test_rate_limit_returns_429_with_retry_after PASSED [ 88%]
+tests/test_tutor_api.py::test_database_down_returns_safe_503 PASSED      [ 89%]
+tests/test_tutor_api.py::test_response_never_contains_secrets PASSED     [ 89%]
+tests/test_tutor_grounding.py::test_parse_plain_json PASSED              [ 89%]
+tests/test_tutor_grounding.py::test_parse_strips_markdown_fences PASSED  [ 89%]
+tests/test_tutor_grounding.py::test_parse_rejects_bad_output[] PASSED    [ 89%]
+tests/test_tutor_grounding.py::test_parse_rejects_bad_output[not json] PASSED [ 90%]
+tests/test_tutor_grounding.py::test_parse_rejects_bad_output[[1, 2]] PASSED [ 90%]
+tests/test_tutor_grounding.py::test_parse_rejects_bad_output["text"] PASSED [ 90%]
+tests/test_tutor_grounding.py::test_parse_rejects_bad_output[{"a": ] PASSED [ 90%]
+tests/test_tutor_grounding.py::test_valid_output_passes PASSED           [ 90%]
+tests/test_tutor_grounding.py::test_fabricated_top_level_id_is_rejected PASSED [ 91%]
+tests/test_tutor_grounding.py::test_fabricated_concept_level_id_is_rejected PASSED [ 91%]
+tests/test_tutor_grounding.py::test_unknown_concept_is_rejected PASSED   [ 91%]
+tests/test_tutor_grounding.py::test_support_claimed_without_retrieved_reference_is_rejected PASSED [ 91%]
+tests/test_tutor_grounding.py::test_citation_on_unsupported_concept_is_rejected PASSED [ 91%]
+tests/test_tutor_grounding.py::test_supported_concept_without_citation_is_rejected PASSED [ 92%]
+tests/test_tutor_grounding.py::test_citing_another_concepts_record_is_rejected PASSED [ 92%]
+tests/test_tutor_grounding.py::test_concept_name_matching_is_case_insensitive PASSED [ 92%]
+tests/test_tutor_prompt.py::test_prompt_contains_ids_status_and_limitations PASSED [ 92%]
+tests/test_tutor_prompt.py::test_unsupported_concept_is_marked_explicitly PASSED [ 92%]
+tests/test_tutor_prompt.py::test_allowed_ids_are_listed PASSED           [ 93%]
+tests/test_tutor_prompt.py::test_learner_text_cannot_break_out_of_its_tag PASSED [ 93%]
+tests/test_tutor_prompt.py::test_references_are_capped PASSED            [ 93%]
+tests/test_tutor_prompt.py::test_citable_ids_are_per_concept PASSED      [ 93%]
+tests/test_tutor_prompt.py::test_system_instruction_states_the_key_rules PASSED [ 93%]
+tests/test_tutor_service.py::test_successful_ai_explanation PASSED       [ 94%]
+tests/test_tutor_service.py::test_fenced_json_is_accepted PASSED         [ 94%]
+tests/test_tutor_service.py::test_no_references_skips_gemini_entirely PASSED [ 94%]
+tests/test_tutor_service.py::test_not_configured_returns_knowledge_only PASSED [ 94%]
+tests/test_tutor_service.py::test_gemini_failures_fall_back_to_knowledge[error0-timeout] PASSED [ 94%]
+tests/test_tutor_service.py::test_gemini_failures_fall_back_to_knowledge[error1-rate_limited] PASSED [ 95%]
+tests/test_tutor_service.py::test_gemini_failures_fall_back_to_knowledge[error2-unavailable] PASSED [ 95%]
+tests/test_tutor_service.py::test_gemini_failures_fall_back_to_knowledge[error3-empty_response] PASSED [ 95%]
+tests/test_tutor_service.py::test_malformed_json_falls_back PASSED       [ 95%]
+tests/test_tutor_service.py::test_wrong_structure_falls_back PASSED      [ 95%]
+tests/test_tutor_service.py::test_fabricated_source_id_falls_back PASSED [ 96%]
+tests/test_tutor_service.py::test_ungrounded_claim_falls_back PASSED     [ 96%]
+tests/test_tutor_service.py::test_fallback_contains_only_retrieved_facts PASSED [ 96%]
+tests/test_tutor_service.py::test_fallback_lists_multiple_references_as_alternatives PASSED [ 96%]
+tests/test_tutor_validation_pydantic.py::test_valid_dict_is_accepted PASSED [ 96%]
+tests/test_tutor_validation_pydantic.py::test_missing_summary_is_rejected PASSED [ 97%]
+tests/test_tutor_validation_pydantic.py::test_constraint_violations_are_rejected[over0] PASSED [ 97%]
+tests/test_tutor_validation_pydantic.py::test_constraint_violations_are_rejected[over1] PASSED [ 97%]
+tests/test_tutor_validation_pydantic.py::test_constraint_violations_are_rejected[over2] PASSED [ 97%]
+tests/test_tutor_validation_pydantic.py::test_constraint_violations_are_rejected[over3] PASSED [ 97%]
+tests/test_tutor_validation_pydantic.py::test_constraint_violations_are_rejected[over4] PASSED [ 98%]
+tests/test_tutor_validation_pydantic.py::test_unexpected_extra_keys_are_ignored PASSED [ 98%]
+tests/test_video_upload_limits.py::test_decoder_checks_frames_and_applies_sample_rate PASSED [ 98%]
+tests/test_video_upload_limits.py::test_decoder_rejects_invalid_or_excessive_video[kwargs0-invalid_video_metadata] PASSED [ 98%]
+tests/test_video_upload_limits.py::test_decoder_rejects_invalid_or_excessive_video[kwargs1-invalid_video_metadata] PASSED [ 98%]
+tests/test_video_upload_limits.py::test_decoder_rejects_invalid_or_excessive_video[kwargs2-video_resolution_limit] PASSED [ 99%]
+tests/test_video_upload_limits.py::test_decoder_rejects_invalid_or_excessive_video[kwargs3-video_duration_limit] PASSED [ 99%]
+tests/test_video_upload_limits.py::test_decoder_rejects_invalid_or_excessive_video[kwargs4-empty_video] PASSED [ 99%]
+tests/test_video_upload_limits.py::test_decoder_rejects_invalid_or_excessive_video[kwargs5-video_frame_limit] PASSED [ 99%]
+tests/test_video_upload_limits.py::test_request_size_middleware_rejects_by_content_length_without_reading_body PASSED [100%]
+
+=================================== FAILURES ===================================
+___________________________ test_irregular_verb_form ___________________________
+
+    def test_irregular_verb_form():
+        r = extract_concepts("She sang beautifully.")
+>       assert r.concepts[0].normalized == "sing"
+E       AssertionError: assert 'she' == 'sing'
+E         
+E         - sing
+E         + she
+
+tests/test_concept_extraction.py:52: AssertionError
+_______________ test_include_unverified_resolves_seeded_mappings _______________
+
+db_session = <sqlalchemy.orm.session.Session object at 0x1237cfb30>
+
+    def test_include_unverified_resolves_seeded_mappings(db_session):
+        load_seed(db_session)
+        extraction = extract_concepts("The river and the clouds, Krishna is dancing.")
+        result = resolve_concepts(db_session, extraction, include_unverified=True)
+        r = _by_norm(result)
+        assert r["river"].status == ConceptSupportStatus.SUPPORTED
+        assert r["river"].mudra_ids == ["mudra_pataka"]
+>       assert r["cloud"].mapping_ids == ["map_cloud_pataka"]  # found via singular key
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ['map_cloud_p...082cb8446f5c'] == ['map_cloud_pataka']
+E         
+E         Left contains one more item: 'map_csv_81d68829e32db1dc3f51082cb8446f5c'
+E         
+E         Full diff:
+E           [
+E               'map_cloud_pataka',
+E         +     'map_csv_81d68829e32db1dc3f51082cb8446f5c',
+E           ]
+
+tests/test_concept_resolution.py:29: AssertionError
+----------------------------- Captured stderr call -----------------------------
+2026-12-21 13:03:57,438 | INFO | app.db.seed | Seed loaded: {'sources': 4, 'mudras': 52, 'movements': 0, 'mappings': 8154}
+------------------------------ Captured log call -------------------------------
+INFO     app.db.seed:seed.py:202 Seed loaded: {'sources': 4, 'mudras': 52, 'movements': 0, 'mappings': 8154}
+_______ test_knowledge_to_tutor_flow_without_support_never_calls_gemini ________
+
+db_session = <sqlalchemy.orm.session.Session object at 0x12507dd60>
+
+    def test_knowledge_to_tutor_flow_without_support_never_calls_gemini(db_session):
+        load_seed(db_session)
+        gen = FakeGenerator(output=TUTOR_OUTPUT)
+        retrieval = retrieve_for_text(db_session, "Krishna is singing and dancing in the garden.", include_unverified=True)
+        result = TutorService(gen).explain(retrieval)
+>       assert gen.calls == 0 and result.fallback_reason.value == "no_references"
+E       assert (1 == 0)
+E        +  where 1 = <tests.factories.FakeGenerator object at 0x125094b30>.calls
+
+tests/test_integration_flows.py:82: AssertionError
+----------------------------- Captured stderr call -----------------------------
+2026-12-21 13:04:09,396 | INFO | app.db.seed | Seed loaded: {'sources': 4, 'mudras': 52, 'movements': 0, 'mappings': 8154}
+2026-12-21 13:04:09,404 | WARNING | app.services.tutor_service | Tutor returned knowledge-only output (reason=ungrounded_output)
+------------------------------ Captured log call -------------------------------
+INFO     app.db.seed:seed.py:202 Seed loaded: {'sources': 4, 'mudras': 52, 'movements': 0, 'mappings': 8154}
+WARNING  app.services.tutor_service:tutor_service.py:66 Tutor returned knowledge-only output (reason=ungrounded_output)
+_________________ test_unverified_and_source_cited_are_flagged _________________
+
+    def test_unverified_and_source_cited_are_flagged():
+>       assert any("no supporting source" in n for n in _limits(status=V.UNVERIFIED))
+E       assert False
+E        +  where False = any(<generator object test_unverified_and_source_cited_are_flagged.<locals>.<genexpr> at 0x125152e90>)
+
+tests/test_knowledge_matching.py:78: AssertionError
+___________ test_explicit_mapping_returns_reference_with_provenance ____________
+
+db_session = <sqlalchemy.orm.session.Session object at 0x12554cc50>
+
+    def test_explicit_mapping_returns_reference_with_provenance(db_session):
+        load_seed(db_session)
+        resp = retrieve_for_text(db_session, "The river", include_unverified=True)
+        ref = _concept(resp, "river").references[0]
+        assert ref.record_id == "mudra_pataka"
+        assert ref.match_type == MatchType.CONCEPT_MAPPING
+        assert ref.mapping_ids == ["map_river_pataka"]
+        assert ref.verification_status == V.SOURCE_CITED
+        assert ref.source.source_name.startswith("List of mudras")
+        assert ref.mapping_source.id == "src_wikipedia_mudra_list"
+        assert any("not yet cross-checked" in n for n in ref.limitations)
+>       assert ref.reference_media_path == "reference/mudra_pataka.jpg"
+E       AssertionError: assert 'mudras/pataka.png' == 'reference/mudra_pataka.jpg'
+E         
+E         - reference/mudra_pataka.jpg
+E         + mudras/pataka.png
+
+tests/test_knowledge_retrieval.py:53: AssertionError
+----------------------------- Captured stderr call -----------------------------
+2026-12-21 13:04:33,629 | INFO | app.db.seed | Seed loaded: {'sources': 4, 'mudras': 52, 'movements': 0, 'mappings': 8154}
+------------------------------ Captured log call -------------------------------
+INFO     app.db.seed:seed.py:202 Seed loaded: {'sources': 4, 'mudras': 52, 'movements': 0, 'mappings': 8154}
+________________ test_plural_concept_found_through_singular_key ________________
+
+db_session = <sqlalchemy.orm.session.Session object at 0x1251e3c20>
+
+    def test_plural_concept_found_through_singular_key(db_session):
+        load_seed(db_session)
+        resp = retrieve_for_text(db_session, "clouds", include_unverified=True)
+>       assert _concept(resp, "cloud").references[0].mapping_ids == ["map_cloud_pataka"]
+E       AssertionError: assert ['map_cloud_p...082cb8446f5c'] == ['map_cloud_pataka']
+E         
+E         Left contains one more item: 'map_csv_81d68829e32db1dc3f51082cb8446f5c'
+E         
+E         Full diff:
+E           [
+E               'map_cloud_pataka',
+E         +     'map_csv_81d68829e32db1dc3f51082cb8446f5c',
+E           ]
+
+tests/test_knowledge_retrieval.py:61: AssertionError
+----------------------------- Captured stderr call -----------------------------
+2026-12-21 13:04:35,110 | INFO | app.db.seed | Seed loaded: {'sources': 4, 'mudras': 52, 'movements': 0, 'mappings': 8154}
+------------------------------ Captured log call -------------------------------
+INFO     app.db.seed:seed.py:202 Seed loaded: {'sources': 4, 'mudras': 52, 'movements': 0, 'mappings': 8154}
+______________________ test_listed_usage_without_mapping _______________________
+
+db_session = <sqlalchemy.orm.session.Session object at 0x1251e03e0>
+
+    def test_listed_usage_without_mapping(db_session):
+        load_seed(db_session)
+        resp = retrieve_for_text(db_session, "horse", include_unverified=True)
+        ref = _concept(resp, "horse").references[0]
+>       assert ref.match_type == MatchType.USAGE_LISTED
+E       AssertionError: assert <MatchType.CO...cept_mapping'> == <MatchType.US...usage_listed'>
+E         
+E         - usage_listed
+E         + concept_mapping
+
+tests/test_knowledge_retrieval.py:68: AssertionError
+----------------------------- Captured stderr call -----------------------------
+2026-12-21 13:04:36,593 | INFO | app.db.seed | Seed loaded: {'sources': 4, 'mudras': 52, 'movements': 0, 'mappings': 8154}
+------------------------------ Captured log call -------------------------------
+INFO     app.db.seed:seed.py:202 Seed loaded: {'sources': 4, 'mudras': 52, 'movements': 0, 'mappings': 8154}
+______________________ test_keyword_matching_needs_opt_in ______________________
+
+db_session = <sqlalchemy.orm.session.Session object at 0x125efa0f0>
+
+    def test_keyword_matching_needs_opt_in(db_session):
+        load_seed(db_session)
+        without = retrieve_for_text(db_session, "dancing", include_unverified=True)
+>       assert _concept(without, "dance").status == ConceptSupportStatus.UNSUPPORTED
+E       AssertionError: assert <ConceptSuppo...: 'supported'> == <ConceptSuppo...'unsupported'>
+E         
+E         - unsupported
+E         ? --
+E         + supported
+
+tests/test_knowledge_retrieval.py:76: AssertionError
+----------------------------- Captured stderr call -----------------------------
+2026-12-21 13:04:38,121 | INFO | app.db.seed | Seed loaded: {'sources': 4, 'mudras': 52, 'movements': 0, 'mappings': 8154}
+------------------------------ Captured log call -------------------------------
+INFO     app.db.seed:seed.py:202 Seed loaded: {'sources': 4, 'mudras': 52, 'movements': 0, 'mappings': 8154}
+_____________ test_every_labelled_case_passes_its_automated_checks _____________
+
+db_session = <sqlalchemy.orm.session.Session object at 0x124d05eb0>
+
+    def test_every_labelled_case_passes_its_automated_checks(db_session):
+        load_seed(db_session)
+        retrieve = partial(retrieve_for_text, db_session, include_unverified=True)
+        reports = evaluate(load_cases(), retrieve, TutorService(None))  # fallback path, deterministic
+        failures = {r.case.id: r.retrieval_problems + r.tutor_problems for r in reports if not r.passed}
+>       assert failures == {}
+E       assert {'q01_single_...)', ...], ...} == {}
+E         
+E         Left contains 6 more items:
+E         {'q01_single_supported': ["'flow' should be unsupported but a reference was "
+E                                   'returned',
+E                                   "unexpected support for 'flow' (possible invented "
+E                                   'mapping)'],
+E          'q02_spec_example_nothing_supported': ["'krishna' should be unsupported but a "...
+E         
+E         ...Full output truncated (111 lines hidden), use '-vv' to show
+
+tests/test_rag_eval_set.py:16: AssertionError
+----------------------------- Captured stderr call -----------------------------
+2026-12-21 13:05:06,215 | INFO | app.db.seed | Seed loaded: {'sources': 4, 'mudras': 52, 'movements': 0, 'mappings': 8154}
+------------------------------ Captured log call -------------------------------
+INFO     app.db.seed:seed.py:202 Seed loaded: {'sources': 4, 'mudras': 52, 'movements': 0, 'mappings': 8154}
+___________________ test_spec_example_never_invents_a_mudra ____________________
+
+db_session = <sqlalchemy.orm.session.Session object at 0x125a3d610>
+
+    def test_spec_example_never_invents_a_mudra(db_session):
+        load_seed(db_session)
+        retrieve = partial(retrieve_for_text, db_session, include_unverified=True)
+        report = next(
+            r for r in evaluate(load_cases(), retrieve, TutorService(None))
+            if r.case.id == "q02_spec_example_nothing_supported"
+        )
+>       assert report.retrieval.supported_count == 0
+E       assert 4 == 0
+E        +  where 4 = RetrievalResponse(original_text='Krishna is singing and dancing in the garden.', include_unverified=True, include_keyword_matches=False, concepts=[ConceptRetrieval(concept=ExtractedConcept(text='Krishna', normalized='krishna', concept_type=<ConceptType.ENTITY: 'entity'>, lookup_keys=['krishna'], mentions=[Span(start=0, end=7)], reason='entity_lexicon'), status=<ConceptSupportStatus.SUPPORTED: 'supported'>, references=[RetrievedReference(record_type='mudra', record_id='mudra_mrigasirsha', name='Mrigasirsha', category='Asamyuta Hasta', meaning='Deer head', description=None, usage=['women', 'calling the beloved', 'cheek', 'holding an umbrella', "actor's costume", 'house', 'fear', 'discussion'], practice_instructions=None, reference_media_path='mudras/mrigashirsha.png', match_type=<MatchType.CONCEPT_MAPPING: 'concept_mapping'>, mapping_ids=['map_csv_9eac105b9515e25fe299dbd963264df4'], relationships=['Word-to-mudra association as supplied in the source workbook; not independently interpreted.'], interpretation_types=['word_mudra_csv'], evidence_notes=['Imported from user-supplied cc.csv; workbook mudra label: Mrigasirsha. Underlying methodology and traditional usage were not independe...ss_date=datetime.date(2026, 10, 31), license_or_usage_notes='Provided for internal project ingestion; reuse and redistribution rights were not independently specified.', reliability_notes='Contains word-to-mudra, verb-to-mudra, adjective, pronoun, and additional word associations transcribed from user-supplied CSVs and workbooks, including the Bharatanatyam_Adjectives_Pronouns_Word_Mudra_Database_1000.xlsx and bharatanatyam_5000_additional_words.xlsx workbooks. The dataset methodology and underlying sources were not supplied or independently checked. Mappings are source-cited to the supplied files but must not be treated as teacher-verified or canonical usage.'), limitations=['This association has not been independently verified.', 'No verified practice instructions are available yet.'])], contains_unverified=True, note='Several references match this concept. They are alternatives, not a single correct answer.')], supported_count=4, unsupported_count=0, warnings=[], disclaimer='References come from a curated knowledge base and are learning aids, not expert artistic judgement. A concept can have several valid interpretations, and no mapping means no supported reference was found.').supported_count
+E        +    where RetrievalResponse(original_text='Krishna is singing and dancing in the garden.', include_unverified=True, include_keyword_matches=False, concepts=[ConceptRetrieval(concept=ExtractedConcept(text='Krishna', normalized='krishna', concept_type=<ConceptType.ENTITY: 'entity'>, lookup_keys=['krishna'], mentions=[Span(start=0, end=7)], reason='entity_lexicon'), status=<ConceptSupportStatus.SUPPORTED: 'supported'>, references=[RetrievedReference(record_type='mudra', record_id='mudra_mrigasirsha', name='Mrigasirsha', category='Asamyuta Hasta', meaning='Deer head', description=None, usage=['women', 'calling the beloved', 'cheek', 'holding an umbrella', "actor's costume", 'house', 'fear', 'discussion'], practice_instructions=None, reference_media_path='mudras/mrigashirsha.png', match_type=<MatchType.CONCEPT_MAPPING: 'concept_mapping'>, mapping_ids=['map_csv_9eac105b9515e25fe299dbd963264df4'], relationships=['Word-to-mudra association as supplied in the source workbook; not independently interpreted.'], interpretation_types=['word_mudra_csv'], evidence_notes=['Imported from user-supplied cc.csv; workbook mudra label: Mrigasirsha. Underlying methodology and traditional usage were not independe...ss_date=datetime.date(2026, 10, 31), license_or_usage_notes='Provided for internal project ingestion; reuse and redistribution rights were not independently specified.', reliability_notes='Contains word-to-mudra, verb-to-mudra, adjective, pronoun, and additional word associations transcribed from user-supplied CSVs and workbooks, including the Bharatanatyam_Adjectives_Pronouns_Word_Mudra_Database_1000.xlsx and bharatanatyam_5000_additional_words.xlsx workbooks. The dataset methodology and underlying sources were not supplied or independently checked. Mappings are source-cited to the supplied files but must not be treated as teacher-verified or canonical usage.'), limitations=['This association has not been independently verified.', 'No verified practice instructions are available yet.'])], contains_unverified=True, note='Several references match this concept. They are alternatives, not a single correct answer.')], supported_count=4, unsupported_count=0, warnings=[], disclaimer='References come from a curated knowledge base and are learning aids, not expert artistic judgement. A concept can have several valid interpretations, and no mapping means no supported reference was found.') = CaseReport(case=EvalCase(id='q02_spec_example_nothing_supported', text='Krishna is singing and dancing in the garden.', expect_supported=[], expect_unsupported=['krishna', 'sing', 'dance', 'garden'], expect_record_ids=[], forbidden_terms=['pataka', 'tripataka', 'ardhapataka'], note="The spec's own example. Nothing is mapped, so no mudra may be invented and Gemini must not be called.", known_limitation=False), retrieval=RetrievalResponse(original_text='Krishna is singing and dancing in the garden.', include_unverified=True, include_keyword_matches=False, concepts=[ConceptRetrieval(concept=ExtractedConcept(text='Krishna', normalized='krishna', concept_type=<ConceptType.ENTITY: 'entity'>, lookup_keys=['krishna'], mentions=[Span(start=0, end=7)], reason='entity_lexicon'), status=<ConceptSupportStatus.SUPPORTED: 'supported'>, references=[RetrievedReference(record_type='mudra', record_id='mudra_mrigasirsha', name='Mrigasirsha', category='Asamyuta Hasta', meaning='Deer head', description=None, usage=['women', 'calling the beloved', 'cheek', 'holding an umbrella', "actor's costume", 'house', 'fear', 'discussion'], practice_instructions=None, reference_media_path='mudras/mrigashirsha.png'...i', 'garden: Allapadma, Pataka'], source_ids=['mudra_allapadma', 'mudra_hamsasya', 'mudra_mrigasirsha', 'mudra_pataka', 'mudra_suchi', 'src_user_bharatanatyam_word_mudra_csv', 'src_wikipedia_mudra_list'], limitations=['No AI explanation was generated; this is retrieved reference information only.', 'This association has not been independently verified.', 'No verified practice instructions are available yet.']), model=None, fallback_reason=<TutorFallbackReason.NOT_CONFIGURED: 'not_configured'>, notice='The AI explanation service is not configured, so this shows the retrieved reference information only.'), retrieval_problems=["'krishna' should be unsupported but a reference was returned", "'sing' should be unsupported but a reference was returned", "'dance' should be unsupported but a reference was returned", "'garden' should be unsupported but a reference was returned", "unexpected support for 'krishna' (possible invented mapping)", "unexpected support for 'sing' (possible invented mapping)", "unexpected support for 'dance' (possible invented mapping)", "unexpected support for 'garden' (possible invented mapping)"], tutor_problems=["forbidden term appears in the answer: 'pataka'"]).retrieval
+
+tests/test_rag_eval_set.py:26: AssertionError
+----------------------------- Captured stderr call -----------------------------
+2026-12-21 13:05:07,758 | INFO | app.db.seed | Seed loaded: {'sources': 4, 'mudras': 52, 'movements': 0, 'mappings': 8154}
+------------------------------ Captured log call -------------------------------
+INFO     app.db.seed:seed.py:202 Seed loaded: {'sources': 4, 'mudras': 52, 'movements': 0, 'mappings': 8154}
+________________________ test_real_seed_files_are_valid ________________________
+
+    def test_real_seed_files_are_valid():
+        bundle = read_seed()
+        validate_seed(bundle)  # raises if anything is inconsistent
+>       assert len(bundle.sources) == 3
+E       assert 4 == 3
+E        +  where 4 = len([SeedSource(id='src_wikipedia_mudra_list', source_name='List of mudras (dance) - Wikipedia', source_url='https://en.wikipedia.org/wiki/List_of_mudras_(dance)', source_type='encyclopedia_secondary', author_or_organization='Wikipedia contributors', publication_date=None, access_date=datetime.date(2026, 10, 23), license_or_usage_notes='Wikipedia text is generally under CC BY-SA; confirm the attribution requirements before redistributing.', reliability_notes="Secondary, crowd-edited source. The page carries a 'multiple issues' banner. Use only until cross-checked with a primary text or a qualified teacher."), SeedSource(id='src_mirror_of_gesture_1917', source_name='The Mirror of Gesture, being the Abhinaya Darpana of Nandikesvara', source_url='https://dn721904.ca.archive.org/0/items/mirrorgesture00nand/mirrorgesture00nand.pdf', source_type='primary_text_translation', author_or_organization='Ananda Coomaraswamy and Gopala Kristnayya Duggirala (translators), Harvard University Press', publication_date='1917', access_date=datetime.date(2026, 10, 23), license_or_usage_notes='1917 publication. Confirm copyright status for your jurisdiction before redistributing any part.', reliability_not...Asamyukta and 24 Samyukta hand gestures by name and identifies them as hasta mudras. It cites Abhinaya Darpana for some gestures. Source citation verifies the catalogue name/category only, not every spelling lineage, hand configuration, meaning, or usage.'), SeedSource(id='src_user_bharatanatyam_word_mudra_csv', source_name='User-supplied Bharatanatyam word-to-mudra datasets', source_url=None, source_type='user_supplied_dataset', author_or_organization='Supplied by the NrityaGuru project owner', publication_date=None, access_date=datetime.date(2026, 10, 31), license_or_usage_notes='Provided for internal project ingestion; reuse and redistribution rights were not independently specified.', reliability_notes='Contains word-to-mudra, verb-to-mudra, adjective, pronoun, and additional word associations transcribed from user-supplied CSVs and workbooks, including the Bharatanatyam_Adjectives_Pronouns_Word_Mudra_Database_1000.xlsx and bharatanatyam_5000_additional_words.xlsx workbooks. The dataset methodology and underlying sources were not supplied or independently checked. Mappings are source-cited to the supplied files but must not be treated as teacher-verified or canonical usage.')])
+E        +    where [SeedSource(id='src_wikipedia_mudra_list', source_name='List of mudras (dance) - Wikipedia', source_url='https://en.wikipedia.org/wiki/List_of_mudras_(dance)', source_type='encyclopedia_secondary', author_or_organization='Wikipedia contributors', publication_date=None, access_date=datetime.date(2026, 10, 23), license_or_usage_notes='Wikipedia text is generally under CC BY-SA; confirm the attribution requirements before redistributing.', reliability_notes="Secondary, crowd-edited source. The page carries a 'multiple issues' banner. Use only until cross-checked with a primary text or a qualified teacher."), SeedSource(id='src_mirror_of_gesture_1917', source_name='The Mirror of Gesture, being the Abhinaya Darpana of Nandikesvara', source_url='https://dn721904.ca.archive.org/0/items/mirrorgesture00nand/mirrorgesture00nand.pdf', source_type='primary_text_translation', author_or_organization='Ananda Coomaraswamy and Gopala Kristnayya Duggirala (translators), Harvard University Press', publication_date='1917', access_date=datetime.date(2026, 10, 23), license_or_usage_notes='1917 publication. Confirm copyright status for your jurisdiction before redistributing any part.', reliability_not...Asamyukta and 24 Samyukta hand gestures by name and identifies them as hasta mudras. It cites Abhinaya Darpana for some gestures. Source citation verifies the catalogue name/category only, not every spelling lineage, hand configuration, meaning, or usage.'), SeedSource(id='src_user_bharatanatyam_word_mudra_csv', source_name='User-supplied Bharatanatyam word-to-mudra datasets', source_url=None, source_type='user_supplied_dataset', author_or_organization='Supplied by the NrityaGuru project owner', publication_date=None, access_date=datetime.date(2026, 10, 31), license_or_usage_notes='Provided for internal project ingestion; reuse and redistribution rights were not independently specified.', reliability_notes='Contains word-to-mudra, verb-to-mudra, adjective, pronoun, and additional word associations transcribed from user-supplied CSVs and workbooks, including the Bharatanatyam_Adjectives_Pronouns_Word_Mudra_Database_1000.xlsx and bharatanatyam_5000_additional_words.xlsx workbooks. The dataset methodology and underlying sources were not supplied or independently checked. Mappings are source-cited to the supplied files but must not be treated as teacher-verified or canonical usage.')] = SeedBundle(sources=[SeedSource(id='src_wikipedia_mudra_list', source_name='List of mudras (dance) - Wikipedia', source_url='https://en.wikipedia.org/wiki/List_of_mudras_(dance)', source_type='encyclopedia_secondary', author_or_organization='Wikipedia contributors', publication_date=None, access_date=datetime.date(2026, 10, 23), license_or_usage_notes='Wikipedia text is generally under CC BY-SA; confirm the attribution requirements before redistributing.', reliability_notes="Secondary, crowd-edited source. The page carries a 'multiple issues' banner. Use only until cross-checked with a primary text or a qualified teacher."), SeedSource(id='src_mirror_of_gesture_1917', source_name='The Mirror of Gesture, being the Abhinaya Darpana of Nandikesvara', source_url='https://dn721904.ca.archive.org/0/items/mirrorgesture00nand/mirrorgesture00nand.pdf', source_type='primary_text_translation', author_or_organization='Ananda Coomaraswamy and Gopala Kristnayya Duggirala (translators), Harvard University Press', publication_date='1917', access_date=datetime.date(2026, 10, 23), license_or_usage_notes='1917 publication. Confirm copyright status for your jurisdiction before redistributing any part...concept='yielded', mudra_id='mudra_pataka', movement_id=None, relationship_description='Word-to-mudra association as supplied in the source file; not independently interpreted.', interpretation_type='additional_word_mudra_xlsx', source_id='src_user_bharatanatyam_word_mudra_csv', evidence_notes="Imported from user-supplied bharatanatyam_5000_additional_words.xlsx, sheet 'Additional 5000 Words'; CSV mudra label: Pataka. Underlying methodology and traditional usage were not independently validated.", verification_status=<VerificationStatus.UNVERIFIED: 'unverified'>), SeedMapping(id='map_csv_53123dcbd1b16ab42e3e2deec6a2ada2', concept='ability', mudra_id='mudra_suchi', movement_id=None, relationship_description='Word-to-mudra association as supplied in the source file; not independently interpreted.', interpretation_type='additional_word_mudra_xlsx', source_id='src_user_bharatanatyam_word_mudra_csv', evidence_notes="Imported from user-supplied bharatanatyam_5000_additional_words.xlsx, sheet 'Additional 5000 Words'; CSV mudra label: Suchi. Underlying methodology and traditional usage were not independently validated.", verification_status=<VerificationStatus.UNVERIFIED: 'unverified'>)]).sources
+
+tests/test_seed.py:20: AssertionError
+____________ test_static_check_passes[check_routes_are_documented] _____________
+
+check = <function check_routes_are_documented at 0x124a96840>
+
+    @pytest.mark.parametrize(
+        "check",
+        [
+            sc.check_compile,
+            sc.check_imports_resolve,
+            sc.check_no_import_cycles,
+            sc.check_env_matches_settings,
+            sc.check_no_secrets_committed,
+            sc.check_secret_access_is_limited,
+            sc.check_logging_is_safe,
+            sc.check_no_dangerous_calls,
+            sc.check_test_overrides_target_real_dependencies,
+            sc.check_call_signatures,
+            sc.check_routes_are_documented,
+        ],
+    )
+    def test_static_check_passes(check):
+        result = check()
+>       assert result.problems == [], result.name + "\n" + "\n".join(result.problems)
+E       AssertionError: every API route appears in docs/api_reference.md
+E         route 'POST /api/knowledge/suggest' is not documented
+E         route 'POST /api/video-analysis' is not documented
+E       assert ["route 'POST...t documented"] == []
+E         
+E         Left contains 2 more items, first extra item: "route 'POST /api/knowledge/suggest' is not documented"
+E         
+E         Full diff:
+E         - []
+E         + [
+E         +     "route 'POST /api/knowledge/suggest' is not documented",
+E         +     "route 'POST /api/video-analysis' is not documented",
+E         + ]
+
+tests/test_static_checks.py:25: AssertionError
+=============================== warnings summary ===============================
+.venv312/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/varshithapadmasali/Downloads/nrityaguru/backend/.venv312/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+app/api/practice.py:249
+  /Users/varshithapadmasali/Downloads/nrityaguru/backend/app/api/practice.py:249: PendingDeprecationWarning: Please use `import python_multipart` instead.
+    import multipart  # noqa: F401
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_concept_extraction.py::test_irregular_verb_form - Assertion...
+FAILED tests/test_concept_resolution.py::test_include_unverified_resolves_seeded_mappings
+FAILED tests/test_integration_flows.py::test_knowledge_to_tutor_flow_without_support_never_calls_gemini
+FAILED tests/test_knowledge_matching.py::test_unverified_and_source_cited_are_flagged
+FAILED tests/test_knowledge_retrieval.py::test_explicit_mapping_returns_reference_with_provenance
+FAILED tests/test_knowledge_retrieval.py::test_plural_concept_found_through_singular_key
+FAILED tests/test_knowledge_retrieval.py::test_listed_usage_without_mapping
+FAILED tests/test_knowledge_retrieval.py::test_keyword_matching_needs_opt_in
+FAILED tests/test_rag_eval_set.py::test_every_labelled_case_passes_its_automated_checks
+FAILED tests/test_rag_eval_set.py::test_spec_example_never_invents_a_mudra - ...
+FAILED tests/test_seed.py::test_real_seed_files_are_valid - assert 4 == 3
+FAILED tests/test_static_checks.py::test_static_check_passes[check_routes_are_documented]
+===== 12 failed, 484 passed, 1 deselected, 2 warnings in 104.64s (0:01:44) =====

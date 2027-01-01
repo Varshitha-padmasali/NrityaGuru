@@ -1,0 +1,74 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.8, pytest-8.4.2, pluggy-1.7.0 -- /Users/varshithapadmasali/Downloads/nrityaguru/backend/.venv312/bin/python3
+cachedir: .pytest_cache
+rootdir: /Users/varshithapadmasali/Downloads/nrityaguru
+plugins: anyio-4.16.0, asyncio-1.5.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 56 items
+
+evaluation_module/tests/test_build_result.py::test_correct_performance_is_valid_and_has_no_deviation PASSED [  1%]
+evaluation_module/tests/test_build_result.py::test_wrong_mudra_gives_label_deviation_and_larger_dtw PASSED [  3%]
+evaluation_module/tests/test_build_result.py::test_slower_performance_still_aligns PASSED [  5%]
+evaluation_module/tests/test_build_result.py::test_missing_hands_are_dropped_and_flagged PASSED [  7%]
+evaluation_module/tests/test_build_result.py::test_no_usable_frames_still_returns_valid_result PASSED [  8%]
+evaluation_module/tests/test_build_result.py::test_needs_exactly_one_reference_id PASSED [ 10%]
+evaluation_module/tests/test_dtw.py::test_identical_sequences_have_zero_cost PASSED [ 12%]
+evaluation_module/tests/test_dtw.py::test_hand_computed_example PASSED   [ 14%]
+evaluation_module/tests/test_dtw.py::test_same_shape_at_different_speed_is_cheap_and_different_shape_is_not PASSED [ 16%]
+evaluation_module/tests/test_dtw.py::test_different_lengths_are_handled PASSED [ 17%]
+evaluation_module/tests/test_dtw.py::test_path_is_monotonic_with_valid_steps PASSED [ 19%]
+evaluation_module/tests/test_dtw.py::test_normalized_cost_is_raw_over_path_length PASSED [ 21%]
+evaluation_module/tests/test_dtw.py::test_result_is_reproducible PASSED  [ 23%]
+evaluation_module/tests/test_dtw.py::test_empty_sequences_rejected[bad0] PASSED [ 25%]
+evaluation_module/tests/test_dtw.py::test_empty_sequences_rejected[bad1] PASSED [ 26%]
+evaluation_module/tests/test_dtw.py::test_empty_sequences_rejected[bad2] PASSED [ 28%]
+evaluation_module/tests/test_dtw.py::test_dimension_mismatch_rejected PASSED [ 30%]
+evaluation_module/tests/test_dtw.py::test_nan_and_inf_rejected[nan] PASSED [ 32%]
+evaluation_module/tests/test_dtw.py::test_nan_and_inf_rejected[inf] PASSED [ 33%]
+evaluation_module/tests/test_dtw.py::test_nan_and_inf_rejected[-inf] PASSED [ 35%]
+evaluation_module/tests/test_dtw.py::test_one_dimensional_input_rejected PASSED [ 37%]
+evaluation_module/tests/test_extract_hand_landmarks.py::test_extraction_counts_pixels_and_missing_values PASSED [ 39%]
+evaluation_module/tests/test_extract_hand_landmarks.py::test_duplicates_are_counted PASSED [ 41%]
+evaluation_module/tests/test_mudra_mlp.py::test_feature_length_and_invariance PASSED [ 42%]
+evaluation_module/tests/test_mudra_mlp.py::test_mirrored_features_match_flipped_input PASSED [ 44%]
+evaluation_module/tests/test_mudra_mlp.py::test_bad_landmarks_rejected[bad0] PASSED [ 46%]
+evaluation_module/tests/test_mudra_mlp.py::test_bad_landmarks_rejected[bad1] PASSED [ 48%]
+evaluation_module/tests/test_mudra_mlp.py::test_bad_landmarks_rejected[bad2] PASSED [ 50%]
+evaluation_module/tests/test_mudra_mlp.py::test_bad_landmarks_rejected[abc] PASSED [ 51%]
+evaluation_module/tests/test_mudra_mlp.py::test_bad_landmarks_rejected[bad4] PASSED [ 53%]
+evaluation_module/tests/test_mudra_mlp.py::test_train_save_load_predict PASSED [ 55%]
+evaluation_module/tests/test_mudra_mlp.py::test_model_bundle_rejects_dependency_version_mismatch PASSED [ 57%]
+evaluation_module/tests/test_mudra_mlp.py::test_prediction_distinguishes_unavailable_and_low_confidence PASSED [ 58%]
+evaluation_module/tests/test_mudra_mlp.py::test_predict_invalid_input_returns_status PASSED [ 60%]
+evaluation_module/tests/test_mudra_mlp.py::test_unknown_class_is_reported PASSED [ 62%]
+evaluation_module/tests/test_mudra_mlp.py::test_unreviewed_dataset_variants_are_excluded_from_training PASSED [ 64%]
+evaluation_module/tests/test_mudra_mlp.py::test_strict_model_metadata_lists_only_folders_contributing_valid_rows PASSED [ 66%]
+evaluation_module/tests/test_prepare_reference_sequence.py::test_candidate_sequence_is_never_marked_verified PASSED [ 67%]
+evaluation_module/tests/test_prepare_reference_sequence.py::test_candidate_rejects_missing_or_invalid_provenance_and_features[kwargs0] PASSED [ 69%]
+evaluation_module/tests/test_prepare_reference_sequence.py::test_candidate_rejects_missing_or_invalid_provenance_and_features[kwargs1] PASSED [ 71%]
+evaluation_module/tests/test_prepare_reference_sequence.py::test_candidate_rejects_missing_or_invalid_provenance_and_features[kwargs2] PASSED [ 73%]
+evaluation_module/tests/test_prepare_reference_sequence.py::test_candidate_rejects_missing_or_invalid_provenance_and_features[kwargs3] PASSED [ 75%]
+evaluation_module/tests/test_reference_sequence.py::test_valid_reference_is_accepted_and_detached PASSED [ 76%]
+evaluation_module/tests/test_reference_sequence.py::test_invalid_references_are_rejected[<lambda>-teacher_verified] PASSED [ 78%]
+evaluation_module/tests/test_reference_sequence.py::test_invalid_references_are_rejected[<lambda>-feature_dimensions] PASSED [ 80%]
+evaluation_module/tests/test_reference_sequence.py::test_invalid_references_are_rejected[<lambda>-NaN] PASSED [ 82%]
+evaluation_module/tests/test_reference_sequence.py::test_invalid_references_are_rejected[<lambda>-non-empty] PASSED [ 83%]
+evaluation_module/tests/test_reference_sequence.py::test_invalid_references_are_rejected[<lambda>-provenance] PASSED [ 85%]
+evaluation_module/tests/test_reference_sequence.py::test_feature_schema_mismatch_is_rejected PASSED [ 87%]
+evaluation_module/tests/test_reference_sequence.py::test_evaluator_version_and_dimensions_must_match PASSED [ 89%]
+evaluation_module/tests/test_two_hand.py::test_one_and_two_hands_share_a_feature_length PASSED [ 91%]
+evaluation_module/tests/test_two_hand.py::test_detection_order_does_not_matter PASSED [ 92%]
+evaluation_module/tests/test_two_hand.py::test_no_hands_is_rejected PASSED [ 94%]
+evaluation_module/tests/test_validate_dataset.py::test_manifest_uses_exact_mapping_counts_duplicates_and_dims PASSED [ 96%]
+evaluation_module/tests/test_validate_dataset.py::test_manifest_reports_unmapped_corrupt_and_unsupported PASSED [ 98%]
+evaluation_module/tests/test_validate_dataset.py::test_katakamukha_variants_keep_distinct_source_labels_and_one_root_id PASSED [100%]
+
+=============================== warnings summary ===============================
+<frozen importlib._bootstrap>:488
+  <frozen importlib._bootstrap>:488: DeprecationWarning: Type google._upb._message.MessageMapContainer uses PyType_Spec with a metaclass that has custom tp_new. This is deprecated and will no longer be allowed in Python 3.14.
+
+<frozen importlib._bootstrap>:488
+  <frozen importlib._bootstrap>:488: DeprecationWarning: Type google._upb._message.ScalarMapContainer uses PyType_Spec with a metaclass that has custom tp_new. This is deprecated and will no longer be allowed in Python 3.14.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 56 passed, 2 warnings in 12.67s ========================
